@@ -2,6 +2,7 @@
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: frame-ancestors 'self'; object-src 'none'; base-uri 'self'
   Permissions-Policy: geolocation=(self), camera=(), microphone=()
 
 /assets/*
@@ -19,3 +20,8 @@
 /llms.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=86400
+
+# Keep non-production Workers preview URLs out of search indexes.
+# This hostname rule does not apply to prolocksmith-tech.com.
+https://:worker.prolocksmithtech.workers.dev/*
+  X-Robots-Tag: noindex
