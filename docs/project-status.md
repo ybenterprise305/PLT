@@ -11,9 +11,9 @@
 | V | Content and topical authority | See Phase V editorial scope |
 | VI | Advanced local SEO and verified completed-job evidence | See Phase VI local implementation |
 | VII | Premium design and user experience | Approved Phase VII-B merged into main via PR #35 (commit 4012500); confirm Cloudflare release independently |
-| VIII | Superior conversion optimization | In development on optimization/phase-viii-conversion; no production publication |
-| IX | Enterprise security and reliability | In development: header hardening and release security checks, no publication |
-| X | Automated enterprise quality control | Awaiting explicit approval |
+| VIII | Superior conversion optimization | Approved PR #36 merged to main at abd6e802; production release subsequently verified |
+| IX | Enterprise security and reliability | Approved PR #37 merged to main at 583e13f; Cloudflare rollout independently verified separately |
+| X | Automated enterprise quality control | In development on quality/phase-x-release-gates; draft PR, no publication |
 | XI | External authority and competitive intelligence | Awaiting explicit approval |
 | XII | Measurement and continuous improvement | Awaiting explicit approval |
 | XIII | Final independent acceptance audit | Separate explicit approval after Phase XII |
@@ -64,3 +64,7 @@ See [Phase VIII conversion optimization and acceptance gates](phase-viii-convers
 ## Phase IX (in development)
 
 See [Phase IX security and reliability implementation and acceptance](phase-ix-security.md). GitHub-only draft. Do not treat configuration tests as evidence of current Cloudflare production response headers or account-level protections. Owner will handle external PageSpeed Insights testing.
+
+## Phase X (in development)
+
+See [Phase X automated quality control](phase-x-quality-control.md). Release source guards and evidence artifacts are in a draft branch; no live advertising, tracking or website configuration changes are approved. Final browser/Cloudflare preview verification and owner-approved release remain pending.
