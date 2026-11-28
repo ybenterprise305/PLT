@@ -50,6 +50,7 @@ jobs:
           node scripts/check-phase-i.mjs
           node scripts/check-phase-ix.mjs
           node scripts/check-phase-x.mjs
+          node scripts/check-phase-xii.mjs
       - name: Install browser for site checks
         run: |
           npx playwright install --with-deps chromium
