@@ -80,6 +80,8 @@ Use a report filename with an explicit `as_of` date in the private organization 
 | Contribution (after tracked spend) | collected revenue – parts – technician payments – ad spend | Not full net profit; excludes overhead, other fees and taxes |
 | Return on advertising spend | collected attributable revenue / ad spend | Undefined without attribution; ROAS is not profit |
 
+The local reporter calculates paid cost ratios and ROAS from Google Ads Search and LSA rows only. Keep spends and attributed outcomes aligned within those rows and report unsupported paid sources separately. Funnel inequalities still apply across missing intermediate stages.
+
 Cohort fractions are undefined when the denominator is zero or either input is unknown. Round percentages to two decimals. Show absolute counts next to rates. Do not report financial performance as precise without a settled source of truth.
 
 ## Quality and privacy gates
