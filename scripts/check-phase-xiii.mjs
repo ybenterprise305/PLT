@@ -27,14 +27,14 @@ assert.equal(listed.size,indexed.length,'Sitemap entry count differs from indexa
 const sourceIdentity='https://prolocksmith-tech.com';
 for(const page of indexed){
   assert(listed.has(page.canonical),'Indexable route missing in sitemap: '+page.path);
-  assert.equal(page.canonical,sourceIdentity+page.path,'Unexpected canonical: '+page.path);
+  assert.equal(page.canonical,sourceIdentity+(page.path.endsWith('/') ? page.path : page.path+'/'),'Unexpected canonical: '+page.path);
 }
 const outputPaidHashes={};
 for(const page of paid){
   const file=path.join(root,page.path,'index.html');
   const html=fs.readFileSync(file,'utf8');
   assert.match(html,/<meta\b[^>]*name="robots"[^>]*content="[^"]*\bnoindex\b/i,'Paid robots directive missing: '+page.path);
-  assert(!listed.has(sourceIdentity+page.path),'Paid URL accidentally in sitemap: '+page.path);
+  assert(!listed.has(sourceIdentity+(page.path.endsWith('/') ? page.path : page.path+'/')),'Paid URL accidentally in sitemap: '+page.path);
   assert(html.includes('tel:+17542616528'),'Base phone missing from paid route: '+page.path);
   outputPaidHashes[page.path]=crypto.createHash('sha256').update(html).digest('hex');
 }
