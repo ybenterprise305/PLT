@@ -1,5 +1,7 @@
 # Phase XI — External Authority & Competitive Intelligence
-Research baseline: November 28, 2026. Owner review required before any external profile mutations, outreach, purchases or production merges.
+Research baseline: November 28, 2026. See the execution record below for owner-approved profile updates. Owner approval is required for outreach, purchases or production merges.
+
+**Owner instruction:** Apple Maps is out of scope. Do not open, audit, claim, report, or edit its listing or Apple Business account unless the owner explicitly requests it. Previous Apple Maps findings are historical and their proposed actions are withdrawn.
 
 ## Objective and guardrails
 
@@ -99,3 +101,17 @@ Google desktop snapshots included local packs in the five target markets. The au
 Prioritize the Apple Maps privacy correction and Nextdoor About refresh, then restore access to the existing Bing record. After these, standardize Trustpilot/EZlocal descriptions and HTTPS profile links. Explore [free BBB listing](https://www.bbb.org/get-listed) only after a name/phone duplicate search and address privacy check. Consider the [Coral Springs Coconut Creek Regional Chamber](https://www.csccrchamber.com/why-join/), [ALOA](https://www.aloa.org/join), [SEFAA supplier membership](https://www.sefaa.org/membership-information) and relationship-based partner opportunities only where genuine business value and eligibility are established. Obtain approval for account edits, verification submissions, outreach and spending as distinct decisions.
 
 The rendered English and Spanish homepages use current same-day, on-site and tri-county positioning. No website code change was identified by this external identity comparison. The review and photograph permanently excluded from website use remain excluded. Do not import platform photo galleries, customer attachments or social feeds. Preserve all paid URLs, destinations, attribution, call routing and bilingual navigation. Keep PR #39 in draft.
+
+## Owner-approved listing updates — November 28, 2026
+
+| Platform | Outcome |
+|---|---|
+| Nextdoor | Updated About and Owner Spotlight with the approved service and contact wording. Both were visible on the business page after saving. |
+| Yelp | Updated Specialties and verified the replacement on the public profile. The History entry remains as entered pending a verified business establishment date. |
+| EZlocal | Updated the existing Business Description and verified the replacement on the public profile. |
+| Trustpilot | Saved and submitted the Company Description through the existing business account. Trustpilot confirmed the save and indicated up to 20 minutes for the public update. The public profile still displayed the prior text during the verification window. |
+| Bing Places | Accessed the existing authenticated business listing. It shows Verification in progress and requires a PIN mailed to the business. No alternate method was offered on the listing screen or in its settings. No PIN was submitted and no listing was created or deleted. |
+| Instagram | The desktop editor disables the website field and directs owners to the mobile app for link changes. |
+| Pinterest | The profile save acknowledged the submitted HTTPS URL and reverted the field to HTTP. The public profile still linked to HTTP after the attempt. |
+
+The profile refresh covered the editable descriptions and links above. Existing social posts, Google Business Profile and LSA were left in place. No purchases, outreach, new listings or production changes were made.
