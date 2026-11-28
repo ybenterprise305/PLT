@@ -14,8 +14,8 @@
 | VIII | Superior conversion optimization | Approved PR #36 merged to main at abd6e802; production release subsequently verified |
 | IX | Enterprise security and reliability | Approved PR #37 merged to main at 583e13f; Cloudflare rollout independently verified separately |
 | X | Automated enterprise quality control | Approved PR #38 merged to main at 701ef95; Cloudflare version requires independent release verification |
-| XI | External authority and competitive intelligence | Research and prioritization underway on authority/phase-xi-research; no external account edits or live publication |
-| XII | Measurement and continuous improvement | Awaiting explicit approval |
+| XI | External authority and competitive intelligence | Approved PR #39 merged to main at 45e4888; profile updates audited with unresolved follow-ups documented |
+| XII | Measurement and continuous improvement | Development on measurement/phase-xii-foundation; read-only audit and aggregate-only tools, not published |
 | XIII | Final independent acceptance audit | Separate explicit approval after Phase XII |
 
 ## Baseline and recovery
@@ -72,3 +72,7 @@ See [Phase X automated quality control](phase-x-quality-control.md). Release sou
 ## Phase XI (research and planning)
 
 See [Phase XI external authority and competitor research](phase-xi-external-authority.md). Initial research prioritizes current listings, business identity consistency, ethical earned links, and public copy cleanup. This branch does not add or modify any production website feature. External listings, outreach, paid subscriptions, GBP/LSA edits and website publication remain separately permissioned.
+
+## Phase XII (in development)
+
+See [Phase XII measurement contract and privacy-safe reporting](phase-xii-measurement.md). This branch adds only a local aggregate parser, unit tests and measurement architecture. No new tracking, Google/LSA/GBP/Apple interactions, customer data, financial exports, account integrations or live publication are authorized.
