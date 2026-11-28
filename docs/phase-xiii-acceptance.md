@@ -1,6 +1,32 @@
 # Phase XIII — Final Independent Acceptance Audit
 
-Audit initiated November 28, 2026. **Read-only acceptance and evidence gathering.** This document records independent source/build observations and outstanding live verification. **It is not final production sign-off.** Do not merge, deploy, modify accounts or change the site without an explicit separate approval.
+Audit initiated and final owner acceptance authorized November 28, 2026. **Final decision: accept the existing deployed Phase XII production website without a corrective site release.** The completed independent browser/HTTP report supplements the initial source/build evidence recorded below. PR #41 adds acceptance checks and documentation only; merge requires the final CI gate. No external account or live production setting changes are authorized.
+
+## Final independent production acceptance — November 28, 2026
+
+**Owner decision:** The current production website is accepted. No confirmed production defect requires a source correction, redesign or deployment. The report and evidence are retained in the owner's private Phase XIII library artifacts; the public repository records their aggregate conclusions without sensitive screenshots or customer data.
+
+| Gate | Outcome and evidence |
+|---|---|
+| Live Cloudflare identity | Worker `pro-locksmith-tech`, version `2363add3-d992-4430-8c59-c3d5c2792dd3`, deployed November 28 at 17:56:21 EST, serving 100% of traffic; matches GitHub main `ceb94a8aa5a23c5d09bc27c3b5d18a6dc2d24661` |
+| Documented rollback candidate | Prior Worker `2d36155c-ae2a-41b6-ae78-360cc9a6d3f5` (Phase XI version); no rollback was initiated |
+| Live pages/build parity | 280 HTML responses matched approved build byte for byte: 235 indexable organic URLs (including 162 geographic) and 45 paid HTML pages with `noindex` |
+| SEO and routing | 235 sitemap URLs; 9,318 valid internal links, zero broken or redirected links, zero orphans and zero reported SEO warnings; matching canonical/hreflang/JSON-LD; all 11 legacy 301 redirects and a real 404 verified |
+| Content exclusions | Current homepage content confirmed; older web crawl excerpt was stale or otherwise not the current production HTML; excluded review markers absent; all 14 revoked asset URLs returned 404 |
+| Security/index protection | Production had approved CSP, framing, MIME, referrer and permissions headers; no global preview `X-Robots-Tag: noindex`; versioned preview retained `noindex`. HSTS was not present on sampled production response and was not part of prior approved scope |
+| Device experience | 30 matching-build page/width combinations at 390/768/1440px passed; live desktop Spanish switch and keyboard FAQ checks passed; 41 automated user journeys and six mocked paid-forwarding/attribution routes passed in CI |
+| Performance | PageSpeed on November 28: English homepage, Spanish homepage and automotive page each **98 mobile / 100 desktop**; Accessibility, Best Practices and SEO 100 in all six lab runs. Field data unavailable |
+| GitHub audit baseline | PR #41 audit revision `cd64b15f371831f314aa82822bab66675709c039` passed [CI 46199600767](https://github.com/ybenterprise305/PLT/actions/runs/46199600767); 458 generated files matched approved baseline, release digest `f2a5010e8864d38303532eae8dc80df723f4817c511d33bdc27a52541e35ad54` |
+
+**Explicit limitations, not website defects:** Full assistive-device/screen-reader coverage and field Core Web Vitals were not demonstrated. Real forwarding/call delivery, dispatch qualification, completed jobs, collected revenue and channel profitability are not verified from a joined source system. Do not infer them from `phone_click` or synthetic forwarding tests.
+
+**Final release policy:** PR #41 documents the independent audit and adds a local compiled-asset CI attestation. It must not alter generated website content, advertising tracking, call routing, business identity, or external account state. Owner has approved one merge after final CI passes, not a manual Cloudflare deployment. Preserve the Cloudflare production/rollback identifiers for future incident response.
+
+---
+
+## Historical audit framework and pre-acceptance verification requirements
+
+The sections below retain the earlier audit plan and its pre-acceptance limitations for provenance. Their pending verification language has been superseded where the final results above explicitly record a pass; operational limitations remain open.
 
 ## Release being audited
 
