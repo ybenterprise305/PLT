@@ -15,8 +15,8 @@
 | IX | Enterprise security and reliability | Approved PR #37 merged to main at 583e13f; Cloudflare rollout independently verified separately |
 | X | Automated enterprise quality control | Approved PR #38 merged to main at 701ef95; Cloudflare version requires independent release verification |
 | XI | External authority and competitive intelligence | Approved PR #39 merged to main at 45e4888; profile updates audited with unresolved follow-ups documented |
-| XII | Measurement and continuous improvement | Development on measurement/phase-xii-foundation; read-only audit and aggregate-only tools, not published |
-| XIII | Final independent acceptance audit | Separate explicit approval after Phase XII |
+| XII | Measurement and continuous improvement | Approved PR #40 merged to main at ceb94a8; aggregate validation published; call/CRM/revenue reconciliation remains unverified |
+| XIII | Final independent acceptance audit | Owner-authorized independent acceptance audit on audit/phase-xiii-independent-acceptance; draft, no publication |
 
 ## Baseline and recovery
 
@@ -76,3 +76,7 @@ See [Phase XI external authority and competitor research](phase-xi-external-auth
 ## Phase XII (in development)
 
 See [Phase XII measurement contract and privacy-safe reporting](phase-xii-measurement.md). This branch adds only a local aggregate parser, unit tests and measurement architecture. No new tracking, Google/LSA/GBP/Apple interactions, customer data, financial exports, account integrations or live publication are authorized.
+
+## Phase XIII (independent audit in progress)
+
+See [Phase XIII acceptance criteria and current findings](phase-xiii-acceptance.md). This audit uses source inspection, independent compiled-artifact assertions and the existing CI suite. Live production Cloudflare, device/manual accessibility and PageSpeed verification must be evidenced separately; no production, advertising, GBP/LSA, Apple Maps, analytics or CRM changes are authorized by this audit.
