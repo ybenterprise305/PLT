@@ -16,6 +16,13 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Protect advertising and call-tracking source files
+        if: github.event_name == 'pull_request'
+        env:
+          PHASE_X_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: node scripts/check-protected-changes.mjs
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -42,6 +49,7 @@ jobs:
         run: |
           node scripts/check-phase-i.mjs
           node scripts/check-phase-ix.mjs
+          node scripts/check-phase-x.mjs
       - name: Install browser for site checks
         run: |
           npx playwright install --with-deps chromium
@@ -54,3 +62,13 @@ jobs:
           node scripts/check-agent-journeys.mjs
           node scripts/check-tracking.mjs
           node scripts/check-phase-viii.mjs
+      - name: Upload CI quality evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-quality-${{ github.run_id }}
+          if-no-files-found: warn
+          retention-days: 14
+          path: |
+            reports/phase-x-quality.json
+            src/generated/technical-seo-report.json
