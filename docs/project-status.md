@@ -13,8 +13,8 @@
 | VII | Premium design and user experience | Approved Phase VII-B merged into main via PR #35 (commit 4012500); confirm Cloudflare release independently |
 | VIII | Superior conversion optimization | Approved PR #36 merged to main at abd6e802; production release subsequently verified |
 | IX | Enterprise security and reliability | Approved PR #37 merged to main at 583e13f; Cloudflare rollout independently verified separately |
-| X | Automated enterprise quality control | In development on quality/phase-x-release-gates; draft PR, no publication |
-| XI | External authority and competitive intelligence | Awaiting explicit approval |
+| X | Automated enterprise quality control | Approved PR #38 merged to main at 701ef95; Cloudflare version requires independent release verification |
+| XI | External authority and competitive intelligence | Research and prioritization underway on authority/phase-xi-research; no external account edits or live publication |
 | XII | Measurement and continuous improvement | Awaiting explicit approval |
 | XIII | Final independent acceptance audit | Separate explicit approval after Phase XII |
 
@@ -68,3 +68,7 @@ See [Phase IX security and reliability implementation and acceptance](phase-ix-s
 ## Phase X (in development)
 
 See [Phase X automated quality control](phase-x-quality-control.md). Release source guards and evidence artifacts are in a draft branch; no live advertising, tracking or website configuration changes are approved. Final browser/Cloudflare preview verification and owner-approved release remain pending.
+
+## Phase XI (research and planning)
+
+See [Phase XI external authority and competitor research](phase-xi-external-authority.md). Initial research prioritizes current listings, business identity consistency, ethical earned links, and public copy cleanup. This branch does not add or modify any production website feature. External listings, outreach, paid subscriptions, GBP/LSA edits and website publication remain separately permissioned.
