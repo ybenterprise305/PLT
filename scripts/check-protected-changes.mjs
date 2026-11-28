@@ -11,7 +11,6 @@ const protectedPaths = [
   'src/components/MobileCallBar.tsx',
 ];
 const base = process.env.PHASE_X_BASE_SHA;
-const approved = process.env.PHASE_X_PAID_APPROVED === 'true';
 assert(base && /^[a-f0-9]{40}$/i.test(base), 'PHASE_X_BASE_SHA must be the actual target branch commit SHA');
 
 const changed = execFileSync('git', ['diff', '--name-only', '--diff-filter=ACMRTD', base, 'HEAD'], {
@@ -27,7 +26,7 @@ const summary = [
   ...touched.map(file => '- ' + file),
   '',
   touched.length
-    ? approved ? 'Explicit override label found: review these approved changes carefully.' : 'BLOCKED: protected source files require explicit owner approval.'
+    ? 'BLOCKED: protected source files require a separate owner-approved change and release process.'
     : 'PASS: no revenue-critical paid source files were modified.',
 ].join('\n');
 
@@ -36,5 +35,5 @@ if (process.env.GITHUB_STEP_SUMMARY) {
   fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
 }
 console.log(summary);
-assert(!touched.length || approved,
-  'Revenue-critical paid landing/tracking file changed without the approved-paid-tracking-change label');
+assert.equal(touched.length, 0,
+  'Revenue-critical paid landing/tracking sources must not change in an ordinary release');
