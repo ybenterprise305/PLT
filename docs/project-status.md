@@ -12,7 +12,7 @@
 | VI | Advanced local SEO and verified completed-job evidence | See Phase VI local implementation |
 | VII | Premium design and user experience | Approved Phase VII-B merged into main via PR #35 (commit 4012500); confirm Cloudflare release independently |
 | VIII | Superior conversion optimization | In development on optimization/phase-viii-conversion; no production publication |
-| IX | Enterprise security and reliability | Awaiting explicit approval |
+| IX | Enterprise security and reliability | In development: header hardening and release security checks, no publication |
 | X | Automated enterprise quality control | Awaiting explicit approval |
 | XI | External authority and competitive intelligence | Awaiting explicit approval |
 | XII | Measurement and continuous improvement | Awaiting explicit approval |
@@ -60,3 +60,7 @@ See [local coverage and completed work](phase-vi-local.md).
 ## Phase VIII (in development)
 
 See [Phase VIII conversion optimization and acceptance gates](phase-viii-conversion.md). Changes remain in a draft feature branch; owner will supply PageSpeed Insights measurements. No live tracking, CRM, advertising or LSA account changes are authorized by this phase's work here.
+
+## Phase IX (in development)
+
+See [Phase IX security and reliability implementation and acceptance](phase-ix-security.md). GitHub-only draft. Do not treat configuration tests as evidence of current Cloudflare production response headers or account-level protections. Owner will handle external PageSpeed Insights testing.
