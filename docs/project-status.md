@@ -16,7 +16,7 @@
 | X | Automated enterprise quality control | Approved PR #38 merged to main at 701ef95; Cloudflare version requires independent release verification |
 | XI | External authority and competitive intelligence | Approved PR #39 merged to main at 45e4888; profile updates audited with unresolved follow-ups documented |
 | XII | Measurement and continuous improvement | Approved PR #40 merged to main at ceb94a8; aggregate validation published; call/CRM/revenue reconciliation remains unverified |
-| XIII | Final independent acceptance audit | Owner-authorized independent acceptance audit on audit/phase-xiii-independent-acceptance; draft, no publication |
+| XIII | Final independent acceptance audit | Final independent live audit accepted by owner November 28, 2026; PR #41 documentation and CI attestation approved for one merge after passing CI |
 
 ## Baseline and recovery
 
@@ -77,6 +77,6 @@ See [Phase XI external authority and competitor research](phase-xi-external-auth
 
 See [Phase XII measurement contract and privacy-safe reporting](phase-xii-measurement.md). This branch adds only a local aggregate parser, unit tests and measurement architecture. No new tracking, Google/LSA/GBP/Apple interactions, customer data, financial exports, account integrations or live publication are authorized.
 
-## Phase XIII (independent audit in progress)
+## Phase XIII (final owner acceptance)
 
-See [Phase XIII acceptance criteria and current findings](phase-xiii-acceptance.md). This audit uses source inspection, independent compiled-artifact assertions and the existing CI suite. Live production Cloudflare, device/manual accessibility and PageSpeed verification must be evidenced separately; no production, advertising, GBP/LSA, Apple Maps, analytics or CRM changes are authorized by this audit.
+See [Phase XIII final acceptance record](phase-xiii-acceptance.md). The November 28 independent audit confirmed the approved Phase XII website at Cloudflare version `2363add3-d992-4430-8c59-c3d5c2792dd3` (100% traffic) and GitHub main `ceb94a8`, with no production defect requiring corrective deployment. The owner explicitly accepted the existing production website and authorized a single documentation/CI attestation merge once final CI passes. No site resources, paid routes, advertising, GBP/LSA, Apple Maps, live tracking, CRM or billing changes are authorized. Operational call-to-revenue reconciliation, field Web Vitals and full assistive-technology coverage are outside the completed acceptance evidence.
