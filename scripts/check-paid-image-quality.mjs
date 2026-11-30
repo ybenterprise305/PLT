@@ -11,17 +11,14 @@ const enhanced = [
   'car-key-replacement','house-lockout','lock-rekeying','commercial-locksmith',
   'emergency-locksmith','smart-lock-installation','ignition-repair',
   'broken-key-extraction','deadbolt-installation','storage-unit-lockout',
-  'car-key-fob-programming','lost-car-keys'
+  'car-key-fob-programming','lost-car-keys','car-lockout','lock-change','safe-lockout'
 ];
-const legacy = ['car-lockout','lock-change','safe-lockout'];
 const masters = (await readdir(masterDir)).filter(x => x.endsWith('.webp')).sort();
 assert.deepEqual(masters,enhanced.map(x=>x+'.webp').sort(),'All upgraded services require a standalone original');
 let responsiveBytes = 0;
-for(const slug of [...enhanced,...legacy]){
-  if(enhanced.includes(slug)){
-    const source = await sharp(path.join(masterDir,slug+'.webp')).metadata();
-    assert(source.width>=1200 && source.height>=800,slug+': insufficient native master resolution');
-  }
+for(const slug of enhanced){
+  const source = await sharp(path.join(masterDir,slug+'.webp')).metadata();
+  assert(source.format==='webp' && source.width>=1200 && source.height>=800,slug+': invalid format or insufficient native master resolution');
   for(const width of [480,960]){
     const file = path.join(output,slug+'-'+width+'.webp');
     const meta = await sharp(file).metadata();
@@ -34,4 +31,4 @@ for(const slug of [...enhanced,...legacy]){
   }
 }
 assert((await stat(path.join(output,'car-lockout-lishi.webp'))).size>0,'Protected car-lockout photo missing');
-console.log(JSON.stringify({enhanced:enhanced.length,legacy:legacy.length,responsiveAssets:30,totalResponsiveKilobytes:Math.round(responsiveBytes/1024),protectedCarLockout:true}));
+console.log(JSON.stringify({enhanced:enhanced.length,legacy:0,responsiveAssets:30,totalResponsiveKilobytes:Math.round(responsiveBytes/1024),protectedCarLockout:true}));
