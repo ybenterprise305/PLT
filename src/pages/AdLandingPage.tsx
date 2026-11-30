@@ -18,6 +18,42 @@ type ServiceCopy = [headline: string, summary: string, services: string[], quest
 const REVIEWS = 'https://maps.google.com/maps?cid=16992150185739281311';
 
 const copy: Record<string, { en: ServiceCopy; es: ServiceCopy; image: string; alt: [string, string] }> = {
+  "truck-lockout": {
+    en: [
+      "Locked out of your truck cab?",
+      "Call Pro Locksmith Tech for mobile commercial truck and semi-truck lockout help in South Florida. We come to your rig to help you get back into the cab.",
+      ["Keys locked inside commercial trucks, semis and tractor-trailers", "Mobile help at a truck stop, depot or job site", "Emergency and same-day truck cab lockout service"],
+      "Can you help if my keys are locked inside a semi?",
+      "Call for mobile cab access for a commercial truck, semi or tractor-trailer. Tell us the truck type and where it is parked so we can arrange the right help.",
+    ],
+    es: [
+      "¿Se quedó fuera de la cabina de su camión?",
+      "Llame a Pro Locksmith Tech para solicitar ayuda móvil con la apertura de camiones comerciales y tractocamiones en el sur de Florida. Vamos hasta su vehículo para ayudarle a recuperar el acceso a la cabina.",
+      ["Llaves dentro de camiones comerciales, tractocamiones y vehículos articulados", "Servicio móvil en paradas de camiones, depósitos y lugares de trabajo", "Apertura de cabinas de emergencia y servicio el mismo día"],
+      "¿Pueden ayudar si dejé las llaves dentro de un tractocamión?",
+      "Llame para solicitar asistencia en el lugar. Díganos qué tipo de camión tiene y dónde está estacionado para coordinar el servicio.",
+    ],
+    image: "/brand/mobile-locksmith-service-720.webp",
+    alt: ["Illustration of a locksmith with a mobile service van", "Ilustración de un cerrajero junto a una camioneta de servicio móvil"],
+  },
+  "lock-repair": {
+    en: [
+      "Get your door lock working again",
+      "A sticking deadbolt or jammed door lock can disrupt your day. A Pro Locksmith Tech technician comes to your home, checks the hardware and explains your repair or replacement options.",
+      ["Residential door locks that stick, jam or fail to latch", "Deadbolt and cylinder assessment and repair where practical", "On-site lock replacement when repair is unsuitable"],
+      "Can you repair my lock without replacing it?",
+      "Many faults can be repaired if the hardware and parts are suitable. We inspect the lock and explain the options before you decide on the work.",
+    ],
+    es: [
+      "Haga que la cerradura de su puerta vuelva a funcionar",
+      "Un cerrojo duro o una cerradura atascada puede interrumpir su día. Un técnico de Pro Locksmith Tech va a su vivienda, revisa los herrajes y le explica las opciones de reparación o reemplazo.",
+      ["Cerraduras residenciales atascadas, duras o que no cierran bien", "Revisión y reparación de cerrojos y cilindros cuando sea viable", "Reemplazo en el lugar si la reparación no conviene"],
+      "¿Pueden reparar mi cerradura sin reemplazarla?",
+      "Muchas fallas se pueden reparar si los herrajes y las piezas son compatibles. Revisamos la cerradura y le explicamos las opciones antes de que decida.",
+    ],
+    image: "/brand/residential-lock-service-720.webp",
+    alt: ["Illustration of a locksmith checking a residential door lock", "Ilustración de una cerrajera revisando una cerradura residencial"],
+  },
   "car-lockout": {
     "en": [
       "Locked out of your car?",
@@ -461,15 +497,36 @@ const reviews = {
   general: { name: 'Nick Manning', text: 'Shawn did a Great job. Quick service and very friendly.' },
 };
 
-const emergency = new Set(['car-lockout', 'house-lockout', 'emergency-locksmith', 'lost-car-keys', 'broken-key-extraction', 'safe-lockout', 'storage-unit-lockout']);
+const emergency = new Set(['car-lockout', 'house-lockout', 'emergency-locksmith', 'lost-car-keys', 'broken-key-extraction', 'safe-lockout', 'storage-unit-lockout', 'truck-lockout']);
 
 // Include each destination used by the Search ads or their sitelinks.
 const trackedSearchPages = new Set([
   'car-lockout', 'house-lockout', 'car-key-replacement',
   'lost-car-keys', 'car-key-fob-programming', 'emergency-locksmith',
+  'truck-lockout', 'lock-repair',
 ]);
 
 const serviceDetails: Record<string, { en: [string, string][]; es: [string, string][] }> = {
+  'truck-lockout': {
+    en: [
+      ['Do you offer towing or mechanical roadside service?', 'This service is for professional truck cab access. For a tow, a breakdown or a mechanical problem, contact a provider that handles that service.'],
+      ['Where can a mobile locksmith meet my truck?', 'We serve Broward, Palm Beach and Miami-Dade. Call for emergency or same-day service at a safe location where you and the technician can access the truck.'],
+    ],
+    es: [
+      ['¿Ofrecen grúa o asistencia mecánica?', 'Este servicio es para recuperar el acceso a la cabina. Si necesita una grúa o tiene una avería, comuníquese con un proveedor de ese servicio.'],
+      ['¿Dónde pueden atender mi camión?', 'Atendemos Broward, Palm Beach y Miami-Dade. Llame para coordinar un servicio de emergencia o para el mismo día en un lugar seguro y accesible.'],
+    ],
+  },
+  'lock-repair': {
+    en: [
+      ['What if my deadbolt is jammed or my door will not latch?', 'A mobile locksmith can check whether the problem comes from the lock, the latch or door alignment. The technician will discuss what can be repaired at your home.'],
+      ['Can I request emergency or same-day lock repair?', 'Call for same-day or emergency residential service in Broward, Palm Beach or Miami-Dade. If your lock is preventing you from securing the door, tell the dispatch team when you call.'],
+    ],
+    es: [
+      ['¿Qué hago si el cerrojo se atasca o la puerta no cierra bien?', 'Un cerrajero móvil puede revisar la cerradura, el pestillo y la alineación de la puerta, y explicarle qué se puede reparar en su vivienda.'],
+      ['¿Puedo solicitar reparación de emergencia o para el mismo día?', 'Llame para pedir un servicio residencial en Broward, Palm Beach o Miami-Dade. Si no puede cerrar la puerta con llave, dígaselo al equipo cuando llame.'],
+    ],
+  },
   'car-lockout': {
     en: [
       ['Can you unlock a car with keys in the trunk?', 'Yes. Our mobile locksmiths handle car door and trunk lockouts. The approach depends on the vehicle and where the keys are.'],
@@ -519,6 +576,7 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
   const details = serviceDetails[slug];
   const questions: [string, string][] = [[question, answer], ...(details ? (isSpanish ? details.es : details.en) : [])];
   const pagePath = '/lp/' + slug;
+  const isNewPaidPage = campaign.canonicalOnly === true;
   const isCarLockout = slug === 'car-lockout';
   const isUrgent = emergency.has(slug);
   const review = slug === 'house-lockout' ? reviews.house
@@ -576,23 +634,23 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
               <ul className="mt-4 grid gap-x-4 gap-y-2 text-sm font-semibold text-slate-100 sm:flex sm:flex-wrap">
                 <li className="flex items-center gap-2">
                   <MapPin className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
-                  {isSpanish ? 'Técnicos cerca de usted, listos para salir' : 'Nearby technicians ready to go'}
+                  {isNewPaidPage ? (isSpanish ? 'Servicio móvil en su ubicación' : 'Mobile help at your location') : (isSpanish ? 'Técnicos cerca de usted, listos para salir' : 'Nearby technicians ready to go')}
                 </li>
                 <li className="flex items-center gap-2">
                   <Clock className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
-                  {isSpanish ? 'Llegada promedio de 10–15 minutos' : '10–15 min average arrival'}
+                  {isNewPaidPage ? (isSpanish ? 'Servicio de emergencia disponible' : 'Emergency service available') : (isSpanish ? 'Llegada promedio de 10–15 minutos' : '10–15 min average arrival')}
                 </li>
                 <li className="flex items-center gap-2">
                   <Star className="h-4 w-4 shrink-0 fill-current text-amber-300" aria-hidden="true" />
-                  {isSpanish ? 'Calificación de 5 estrellas en Google' : '5-star Google rating'}
+                  {isNewPaidPage ? (isSpanish ? 'Cerrajería móvil desde 2000' : 'Serving South Florida since 2000') : (isSpanish ? 'Calificación de 5 estrellas en Google' : '5-star Google rating')}
                 </li>
               </ul>
             </div>
             <div className="overflow-hidden rounded-3xl border border-slate-700 shadow-2xl shadow-black/25">
               <img src={item.image}
-                srcSet={isCarLockout ? "/ppc-images/car-lockout-lishi-420.webp 420w, /ppc-images/car-lockout-lishi.webp 640w" : `/ppc-images/${slug}-480.webp 480w, /ppc-images/${slug}-960.webp 960w`}
+                srcSet={isNewPaidPage ? item.image.replace('-720.webp', '-360.webp') + ' 360w, ' + item.image + ' 720w' : isCarLockout ? "/ppc-images/car-lockout-lishi-420.webp 420w, /ppc-images/car-lockout-lishi.webp 640w" : `/ppc-images/${slug}-480.webp 480w, /ppc-images/${slug}-960.webp 960w`}
                 sizes="(max-width: 1023px) calc(100vw - 32px), 540px"
-                width={isCarLockout ? 640 : 960} height={isCarLockout ? 427 : 660}
+                width={isNewPaidPage ? 720 : isCarLockout ? 640 : 960} height={isNewPaidPage ? 480 : isCarLockout ? 427 : 660}
                 alt={item.alt[isSpanish ? 1 : 0]} className="aspect-[2/1] w-full object-cover lg:aspect-[16/11]"
                 fetchPriority="high" decoding="async" />
             </div>
@@ -609,7 +667,15 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
               </li>)}
             </ul>
           </div>
-          <figure className="flex flex-col justify-center rounded-3xl border border-amber-300/20 bg-slate-900 px-5 py-6 sm:px-7 lg:p-8">
+          {isNewPaidPage ? (
+            <aside className="flex flex-col justify-center rounded-3xl border border-slate-700 bg-slate-900 p-5 sm:p-7">
+              <h2 className="font-heading text-2xl font-extrabold">{isSpanish ? 'Pro Locksmith Tech desde 2000' : 'Pro Locksmith Tech since 2000'}</h2>
+              <p className="mt-2 leading-7 text-slate-200">{isSpanish ? 'Cerrajería móvil en Broward, Palm Beach y Miami-Dade.' : 'Professional mobile locksmith service in Broward, Palm Beach and Miami-Dade.'}</p>
+              <a href={REVIEWS} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-11 w-fit items-center text-sm font-semibold text-amber-300 underline underline-offset-4">
+                {isSpanish ? 'Ver reseñas de clientes en Google' : 'Read customer reviews on Google'}
+              </a>
+            </aside>
+          ) : <figure className="flex flex-col justify-center rounded-3xl border border-amber-300/20 bg-slate-900 px-5 py-6 sm:px-7 lg:p-8">
             <p className="flex items-center gap-2 text-sm font-bold text-amber-300">
               <span className="flex gap-0.5" aria-hidden="true">{Array.from({ length: 5 }, (_, i) =>
                 <Star key={i} className="size-3.5 fill-current" />)}</span>
@@ -620,7 +686,7 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
             <a href={REVIEWS} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-11 w-fit items-center text-sm font-semibold text-amber-300 underline underline-offset-4">
               {isSpanish ? 'Ver reseñas de clientes' : 'Read customer reviews'}
             </a>
-          </figure>
+          </figure>}
         </section>
 
         <section className="border-y border-slate-800 bg-slate-900/60">

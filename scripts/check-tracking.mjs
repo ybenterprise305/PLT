@@ -3,7 +3,7 @@ import { chromium } from 'playwright';
 
 const base = process.env.BASE_URL || 'http://127.0.0.1:4173';
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE });
-const routes = ['car-lockout', 'house-lockout', 'car-key-replacement', 'lost-car-keys', 'car-key-fob-programming', 'emergency-locksmith'];
+const routes = ['car-lockout', 'house-lockout', 'car-key-replacement', 'lost-car-keys', 'car-key-fob-programming', 'emergency-locksmith', 'truck-lockout', 'lock-repair'];
 const attribution = {
   gclid: 'synthetic-click', gbraid: 'synthetic-gbraid', wbraid: 'synthetic-wbraid',
   utm_campaign: 'phase-i-test', utm_source: 'local-test',
@@ -51,7 +51,7 @@ try {
   assert.equal((await page.goto(base + '/missing-phase-i-route/')).status(), 404);
   assert.equal(await page.locator('h1').textContent(), 'Page Not Found');
   await noScript.close();
-  console.log('Verified all six paid routes with mocked forwarding and attribution, plus public HTML without JavaScript and a true 404.');
+  console.log('Verified all eight paid routes with mocked forwarding and attribution, plus public HTML without JavaScript and a true 404.');
 } finally {
   await browser.close();
 }

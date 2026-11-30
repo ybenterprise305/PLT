@@ -76,7 +76,7 @@ export function getRouteRegistry() {
 
   for (const campaign of AD_CAMPAIGNS) {
     const canonical = SITE + canonicalSitePath('/lp/' + campaign.slug);
-    for (const prefix of ['lp', 'landing', 'ad']) {
+    for (const prefix of campaign.canonicalOnly ? ['lp'] : ['lp', 'landing', 'ad']) {
       records.push({
         path: '/' + prefix + '/' + campaign.slug, page: 'AdLandingPage', slug: campaign.slug,
         type: 'paid', parent: null, source: 'adLandingPagesData', status: 200,

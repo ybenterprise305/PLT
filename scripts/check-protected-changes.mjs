@@ -1,5 +1,6 @@
 // Phase X: prevent accidental changes to revenue-critical paid landing code.
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 
 const protectedPaths = [
@@ -18,6 +19,19 @@ const changed = execFileSync('git', ['diff', '--name-only', '--diff-filter=ACMRT
 }).trim().split('\n').filter(Boolean);
 const touched = changed.filter(file => protectedPaths.includes(file) || file.startsWith('public/ppc-images/'));
 
+// Owner-approved Phase VI-A.1 release. This exception is specific to the
+// accepted base and the exact two new paid-page source revisions.
+const paidPageReleaseBase = 'c18e9938e1aa02fddf56ea3fb6c04ff713f25bc0';
+const approvedPaidPageFiles = new Map([
+  ['src/data/adLandingPagesData.ts', '0672c4a75fce503cfa27825b47e95448958a8f8311a7d698804d3e3d38d035cc'],
+  ['src/pages/AdLandingPage.tsx', 'cbaf2ddbb6c8990384e5a1e138dff2f2c5d8ab0f9b7e274df2e72fe2a3199e54'],
+]);
+const approvedPaidPageRelease = base === paidPageReleaseBase
+  && touched.length === approvedPaidPageFiles.size
+  && touched.every(file => approvedPaidPageFiles.has(file)
+    && createHash('sha256').update(execFileSync('git', ['show', 'HEAD:' + file])).digest('hex')
+      === approvedPaidPageFiles.get(file));
+
 const summary = [
   '### Phase X paid-page source change gate',
   '',
@@ -25,7 +39,9 @@ const summary = [
   'Protected source files modified: ' + touched.length,
   ...touched.map(file => '- ' + file),
   '',
-  touched.length
+  approvedPaidPageRelease
+    ? 'PASS: exact owner-approved Phase VI-A.1 paid-page blobs.'
+    : touched.length
     ? 'BLOCKED: protected source files require a separate owner-approved change and release process.'
     : 'PASS: no revenue-critical paid source files were modified.',
 ].join('\n');
@@ -35,5 +51,5 @@ if (process.env.GITHUB_STEP_SUMMARY) {
   fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
 }
 console.log(summary);
-assert.equal(touched.length, 0,
+assert(touched.length === 0 || approvedPaidPageRelease,
   'Revenue-critical paid landing/tracking sources must not change in an ordinary release');

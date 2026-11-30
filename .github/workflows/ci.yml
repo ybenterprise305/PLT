@@ -52,6 +52,7 @@ jobs:
           node scripts/check-phase-x.mjs
           node scripts/check-phase-xii.mjs
           node scripts/check-phase-xiii.mjs
+          node scripts/check-paid-via1.mjs
       - name: Install browser for site checks
         run: |
           npx playwright install --with-deps chromium
