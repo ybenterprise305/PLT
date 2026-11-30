@@ -1,8 +1,13 @@
 /** Public route registry for individual advertising pages.
  * Internal keyword research and ad-copy planning belong outside the public website bundle.
- * All 15 /lp/:slug pages remain available; this file intentionally contains no campaign strategy.
+ * Existing paid aliases remain available; new pages use their canonical path; this file intentionally contains no campaign strategy.
  */
-export interface AdCampaignConfig { slug: string; serviceId: string; name: string; }
+export interface AdCampaignConfig {
+  slug: string;
+  serviceId: string;
+  name: string;
+  canonicalOnly?: true;
+}
 export const AD_CAMPAIGNS: AdCampaignConfig[] = [
   { slug: "car-lockout", serviceId: "automotive-locksmith", name: "Emergency Car Lockouts" },
   { slug: "car-key-replacement", serviceId: "key-replacement", name: "Car Key Replacement & Programming" },
@@ -19,6 +24,8 @@ export const AD_CAMPAIGNS: AdCampaignConfig[] = [
   { slug: "storage-unit-lockout", serviceId: "commercial-locksmith", name: "Storage Unit Lockouts" },
   { slug: "car-key-fob-programming", serviceId: "automotive-locksmith", name: "Car Key Fob Programming" },
   { slug: "lost-car-keys", serviceId: "key-replacement", name: "Lost Car Key Replacement" },
+  { slug: "truck-lockout", serviceId: "automotive-locksmith", name: "Commercial Truck & Semi-Truck Lockouts", canonicalOnly: true },
+  { slug: "lock-repair", serviceId: "lock-repair", name: "Residential Lock Repair", canonicalOnly: true },
 ];
 export function getAdCampaignBySlug(slug: string): AdCampaignConfig | undefined {
   if (!slug) return undefined;
