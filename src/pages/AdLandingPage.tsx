@@ -57,22 +57,22 @@ const copy: Record<string, { en: ServiceCopy; es: ServiceCopy; image: string; al
   "car-lockout": {
     "en": [
       "Locked out of your car?",
-      "Call for quick dispatch. We come to your vehicle and use damage-free unlocking methods to get you back on the road.",
+      "Locked out of a car, SUV, van, or pickup truck? Call Pro Locksmith Tech for mobile service where you’re parked. We use damage-free unlocking methods to help you get back on the road.",
       [
         "Keys locked inside the car or trunk",
         "Mobile service at your home, work, or roadside",
-        "Damage-free unlocking for car doors"
+        "Damage-free door unlocking for cars, SUVs, vans, and pickups"
       ],
       "What if I lost my car keys?",
       "Our equipped vans can cut and program a replacement right at your vehicle, even when every key is lost."
     ],
     "es": [
       "¿Se quedó fuera de su auto?",
-      "Llámenos para enviarle un técnico. Vamos hasta su auto y utilizamos métodos de apertura sin daños para que pueda seguir su camino.",
+      "¿Dejó las llaves dentro de su auto, SUV, furgoneta o camioneta pickup? Llame a Pro Locksmith Tech. Vamos hasta donde está estacionado y utilizamos métodos de apertura sin daños para que pueda seguir su camino.",
       [
         "Llaves dentro del auto o la cajuela",
         "Servicio móvil en casa, el trabajo o la carretera",
-        "Apertura de puertas sin daños"
+        "Apertura de puertas sin daños para autos, SUV, furgonetas y camionetas pickup"
       ],
       "¿Y si perdí las llaves?",
       "Nuestras camionetas están equipadas para cortar y programar una llave junto a su auto, incluso si perdió todas las llaves."
@@ -529,10 +529,12 @@ const serviceDetails: Record<string, { en: [string, string][]; es: [string, stri
   },
   'car-lockout': {
     en: [
+      ['Can you unlock my SUV, van, or pickup truck?', 'Yes. We provide mobile lockout service for passenger cars, SUVs, vans, and pickup trucks. We can meet you at home, at work, or where your vehicle is safely parked.'],
       ['Can you unlock a car with keys in the trunk?', 'Yes. Our mobile locksmiths handle car door and trunk lockouts. The approach depends on the vehicle and where the keys are.'],
       ['What affects the price of a car lockout?', 'The vehicle, the type of lockout, and whether a replacement key is needed affect the price.'],
     ],
     es: [
+      ['¿Pueden abrir mi SUV, furgoneta o camioneta pickup?', 'Sí. Ofrecemos servicio móvil de apertura para autos, SUV, furgonetas y camionetas pickup. Podemos atenderle en su casa, en el trabajo o donde el vehículo esté estacionado en un lugar seguro.'],
       ['¿Pueden abrir el auto si dejé las llaves en la cajuela?', 'Sí. Atendemos bloqueos de puertas y cajuelas. El método depende del vehículo y de dónde estén las llaves.'],
       ['¿Qué influye en el precio de la apertura?', 'El precio depende del vehículo, del tipo de bloqueo y de si necesita una llave nueva.'],
     ],
