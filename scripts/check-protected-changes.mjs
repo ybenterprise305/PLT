@@ -32,6 +32,13 @@ const approvedPaidPageRelease = base === paidPageReleaseBase
     && createHash('sha256').update(execFileSync('git', ['show', 'HEAD:' + file])).digest('hex')
       === approvedPaidPageFiles.get(file));
 
+// Phase VI-C approves only the exact bilingual vehicle-lockout copy revision.
+const vehicleLockoutPath = 'src/pages/AdLandingPage.tsx';
+const approvedVehicleLockoutRelease = base === '4c4dfffa40877a41ae77a71b3fbf0bf28f1acff1'
+  && touched.length === 1 && touched[0] === vehicleLockoutPath
+  && createHash('sha256').update(execFileSync('git', ['show', 'HEAD:' + vehicleLockoutPath])).digest('hex')
+    === '767e87ed218c827910bb52c567571e65674e01e48d4f3f53312e9139f07baa4d';
+
 const summary = [
   '### Phase X paid-page source change gate',
   '',
@@ -41,6 +48,8 @@ const summary = [
   '',
   approvedPaidPageRelease
     ? 'PASS: exact owner-approved Phase VI-A.1 paid-page blobs.'
+    : approvedVehicleLockoutRelease
+    ? 'PASS: exact owner-approved Phase VI-C vehicle lockout copy.'
     : touched.length
     ? 'BLOCKED: protected source files require a separate owner-approved change and release process.'
     : 'PASS: no revenue-critical paid source files were modified.',
@@ -51,5 +60,5 @@ if (process.env.GITHUB_STEP_SUMMARY) {
   fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
 }
 console.log(summary);
-assert(touched.length === 0 || approvedPaidPageRelease,
+assert(touched.length === 0 || approvedPaidPageRelease || approvedVehicleLockoutRelease,
   'Revenue-critical paid landing/tracking sources must not change in an ordinary release');
