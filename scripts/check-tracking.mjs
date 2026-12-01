@@ -3,14 +3,19 @@ import { chromium } from 'playwright';
 
 const base = process.env.BASE_URL || 'http://127.0.0.1:4173';
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE });
-const routes = ['car-lockout', 'house-lockout', 'car-key-replacement', 'lost-car-keys', 'car-key-fob-programming', 'emergency-locksmith', 'truck-lockout', 'lock-repair'];
+const routes = [
+  'car-lockout', 'house-lockout', 'car-key-replacement', 'lost-car-keys',
+  'car-key-fob-programming', 'emergency-locksmith', 'truck-lockout', 'lock-repair',
+  'lock-rekeying', 'lock-change', 'deadbolt-installation',
+];
+const viewports = [{ width: 390, height: 844 }, { width: 1440, height: 900 }];
 const attribution = {
   gclid: 'synthetic-click', gbraid: 'synthetic-gbraid', wbraid: 'synthetic-wbraid',
   utm_campaign: 'phase-i-test', utm_source: 'local-test',
 };
 try {
-  for (const slug of routes) {
-    const context = await browser.newContext({ viewport: {width: 390, height: 844} });
+  for (const [slug, viewport] of routes.flatMap(slug => viewports.map(viewport => [slug, viewport]))) {
+    const context = await browser.newContext({ viewport });
     await context.route('**/*', route => new URL(route.request().url()).origin === new URL(base).origin ? route.continue() : route.abort());
     await context.addInitScript(() => {
       window.pltTestTag = [];
@@ -24,15 +29,22 @@ try {
     url.search = new URLSearchParams(attribution).toString();
     assert.equal((await page.goto(url.href)).status(), 200);
     assert.match((await page.locator('meta[name="robots"]').getAttribute('content')), /noindex/);
-    await page.waitForFunction(() => window.pltTestTag.some(args => args[2]?.phone_conversion_callback));
-    assert(await page.locator('a[href="tel:+17542616528"]').count() >= 3);
+    await page.waitForFunction(() => window.pltTestTag.some(args => args[2]?.phone_conversion_callback), null, { timeout: 4000 })
+      .catch(() => assert.fail(`Website call forwarding was not registered for ${slug} at ${viewport.width}px`));
+    const fallback = page.locator('a[href="tel:+17542616528"]');
+    assert.equal(await fallback.count(), 4);
+    assert.equal(await fallback.filter({ visible: true }).count(), viewport.width < 1024 ? 4 : 3);
+    const settings = await page.evaluate(() => window.pltTestTag.find(args => args[2]?.phone_conversion_callback).slice(0, 2));
+    assert.deepEqual(settings, ['config', 'AW-18475105079/qiWsCNj2jsAdELf2zulE']);
     await page.evaluate(() => {
       const config = window.pltTestTag.find(args => args[2]?.phone_conversion_callback)[2];
       config.phone_conversion_callback('(305) 555-0107', '3055550107');
     });
     const forwarded = page.locator('a[href="tel:+13055550107"]');
     await forwarded.first().waitFor();
-    assert(await forwarded.count() >= 3);
+    assert.equal(await forwarded.count(), await page.locator('a[href^="tel:"]').count());
+    assert.equal(await page.locator('a[href="tel:+17542616528"]').count(), 0);
+    assert.equal(await forwarded.filter({hasText: '(305) 555-0107'}).count(), await forwarded.count());
     await forwarded.first().click();
     const clicks = await page.evaluate(() => window.pltTestTag.filter(args => args[0] === 'event' && args[1] === 'phone_click'));
     assert.equal(clicks.length, 1, slug);
@@ -41,6 +53,35 @@ try {
     assert.equal(new URL(page.url()).search, url.search);
     await context.close();
   }
+
+  const zaraz = await browser.newContext({ viewport: viewports[0] });
+  await zaraz.route('**/*', route => new URL(route.request().url()).origin === new URL(base).origin ? route.continue() : route.abort());
+  await zaraz.addInitScript(() => {
+    window.pltTestTag = [];
+    window.pltTestZaraz = [];
+    window.gtag = (...args) => window.pltTestTag.push(args);
+    window.zaraz = { track: async (...args) => window.pltTestZaraz.push(args) };
+    document.addEventListener('click', event => {
+      if (event.target.closest('a[href^="tel:"]')) event.preventDefault();
+    });
+  });
+  const zarazPage = await zaraz.newPage();
+  await zarazPage.goto(base + '/lp/deadbolt-installation/?gclid=synthetic-click');
+  await zarazPage.waitForFunction(() => window.pltTestTag.some(args => args[2]?.phone_conversion_callback));
+  await zarazPage.locator('a[href^="tel:"]').last().click();
+  const delivered = await zarazPage.evaluate(() => ({
+    zaraz: window.pltTestZaraz,
+    gtag: window.pltTestTag.filter(args => args[0] === 'event'),
+    clickId: JSON.parse(sessionStorage.getItem('plt_attribution')).gclid,
+  }));
+  assert.equal(delivered.zaraz.length, 1);
+  assert.equal(delivered.zaraz[0][0], 'phone_click');
+  assert.equal(delivered.zaraz[0][1].campaign_slug, 'deadbolt-installation');
+  assert.equal(delivered.zaraz[0][1].gclid, undefined);
+  assert.equal(delivered.clickId, 'synthetic-click');
+  assert.deepEqual(delivered.gtag, []);
+  await zaraz.close();
+
   const noScript = await browser.newContext({javaScriptEnabled: false});
   const page = await noScript.newPage();
   for (const route of ['/', '/services/automotive-locksmith/', '/es/services/automotive-locksmith/', '/lp/car-lockout/']) {
@@ -51,7 +92,7 @@ try {
   assert.equal((await page.goto(base + '/missing-phase-i-route/')).status(), 404);
   assert.equal(await page.locator('h1').textContent(), 'Page Not Found');
   await noScript.close();
-  console.log('Verified all eight paid routes with mocked forwarding and attribution, plus public HTML without JavaScript and a true 404.');
+  console.log('Verified eleven Search destinations on mobile and desktop, mocked forwarding and single Zaraz phone-click delivery, preserved attribution, JavaScript-free fallback, and a true 404.');
 } finally {
   await browser.close();
 }

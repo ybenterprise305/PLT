@@ -39,6 +39,18 @@ const approvedVehicleLockoutRelease = base === '4c4dfffa40877a41ae77a71b3fbf0bf2
   && createHash('sha256').update(execFileSync('git', ['show', 'HEAD:' + vehicleLockoutPath])).digest('hex')
     === '767e87ed218c827910bb52c567571e65674e01e48d4f3f53312e9139f07baa4d';
 
+// Owner-authorized paid call measurement repair. Keep all other protected
+// revisions blocked and require re-review if the production base moves.
+const approvedCallTrackingFiles = new Map([
+  ['src/pages/AdLandingPage.tsx', '9901748c11714884f34291f229e37ba1f243b6e6696dec2ca67a74414dd22f2e'],
+  ['src/utils/analytics.ts', '812cd576548e93c02118dfbf8c4fe58cdab72b69834170b5ae674cb9957742dc'],
+]);
+const approvedCallTrackingRelease = base === '251d2ccf449ac6710e9b831506bdf8e555e58b49'
+  && touched.length === approvedCallTrackingFiles.size
+  && touched.every(file => approvedCallTrackingFiles.has(file)
+    && createHash('sha256').update(execFileSync('git', ['show', 'HEAD:' + file])).digest('hex')
+      === approvedCallTrackingFiles.get(file));
+
 const summary = [
   '### Phase X paid-page source change gate',
   '',
@@ -50,6 +62,8 @@ const summary = [
     ? 'PASS: exact owner-approved Phase VI-A.1 paid-page blobs.'
     : approvedVehicleLockoutRelease
     ? 'PASS: exact owner-approved Phase VI-C vehicle lockout copy.'
+    : approvedCallTrackingRelease
+    ? 'PASS: exact owner-approved paid call measurement repair.'
     : touched.length
     ? 'BLOCKED: protected source files require a separate owner-approved change and release process.'
     : 'PASS: no revenue-critical paid source files were modified.',
@@ -60,5 +74,5 @@ if (process.env.GITHUB_STEP_SUMMARY) {
   fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
 }
 console.log(summary);
-assert(touched.length === 0 || approvedPaidPageRelease || approvedVehicleLockoutRelease,
+assert(touched.length === 0 || approvedPaidPageRelease || approvedVehicleLockoutRelease || approvedCallTrackingRelease,
   'Revenue-critical paid landing/tracking sources must not change in an ordinary release');

@@ -19,6 +19,9 @@ declare global {
   interface Window {
     gtag?: (...args: any[]) => void;
     dataLayer?: any[];
+    zaraz?: {
+      track: (eventName: string, params: Record<string, string>) => Promise<unknown>;
+    };
   }
 }
 
@@ -86,6 +89,7 @@ function campaignFromPath(pathname: string): string {
 // Optional Google Ads conversion targets, copied from the Google tag event snippet as
 // send_to: 'AW-123456789/AbCdEfGhIjK'. Set as build variables in Cloudflare.
 const CALL_CONVERSION = import.meta.env.VITE_ADS_CALL_CONVERSION as string | undefined;
+const GA_MEASUREMENT_ID = import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined;
 
 function fireAdsConversion(eventName: string): void {
   const target = eventName === 'phone_click' ? CALL_CONVERSION : undefined;
@@ -128,15 +132,30 @@ export function trackPhoneClick(params: PhoneClickEventParams): void {
   lastPhoneClickAt = Date.now();
 
   const pagePath = params.pagePath || window.location.pathname;
-  send('phone_click', {
+  const campaignSlug = params.campaignSlug || campaignFromPath(pagePath);
+  const eventParams = {
     event_category: 'Conversion',
     event_label: params.ctaLocation,
     phone_number: PHONE_E164,
     page_path: pagePath,
     service_category: params.serviceCategory || 'general_mobile_locksmith',
-    campaign_slug: params.campaignSlug || campaignFromPath(pagePath),
-    ...readAttribution(),
-  });
+    campaign_slug: campaignSlug,
+  };
+
+  // Production GA4 uses Zaraz. The Search forwarding tag alone does not
+  // deliver this event to that stream. Use the existing analytics transport
+  // without creating a second GA4 session or blocking the native tel: link.
+  if (campaignSlug && !GA_MEASUREMENT_ID && typeof window.zaraz?.track === 'function') {
+    try {
+      void window.zaraz.track('phone_click', eventParams).catch(() => {});
+    } catch {
+      // A blocked analytics transport must not interfere with the call.
+    }
+    fireAdsConversion('phone_click');
+    return;
+  }
+
+  send('phone_click', { ...eventParams, ...readAttribution() });
 }
 
 /**
@@ -216,9 +235,8 @@ export function watchSearchWebsiteCallNumber(listener: (number: ForwardingNumber
 }
 
 function loadGoogleTag(): void {
-  const gaId = import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined;
   const adsId = import.meta.env.VITE_GOOGLE_ADS_ID as string | undefined;
-  if (gaId) configureGoogleTag(gaId);
+  if (GA_MEASUREMENT_ID) configureGoogleTag(GA_MEASUREMENT_ID);
   if (adsId) configureGoogleTag(adsId);
 }
 
