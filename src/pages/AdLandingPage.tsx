@@ -503,7 +503,8 @@ const emergency = new Set(['car-lockout', 'house-lockout', 'emergency-locksmith'
 const trackedSearchPages = new Set([
   'car-lockout', 'house-lockout', 'car-key-replacement',
   'lost-car-keys', 'car-key-fob-programming', 'emergency-locksmith',
-  'truck-lockout', 'lock-repair',
+  'truck-lockout', 'lock-repair', 'lock-rekeying', 'lock-change',
+  'deadbolt-installation',
 ]);
 
 const serviceDetails: Record<string, { en: [string, string][]; es: [string, string][] }> = {
