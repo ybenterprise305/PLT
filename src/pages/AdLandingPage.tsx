@@ -137,11 +137,11 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
           {keyReplacement ? (
             <div className="paid-tiles">
               {(isSpanish ? [
-                ['¿Perdió su única llave?', 'Cortamos y programamos una llave nueva para su vehículo.'],
+                ['¿Perdió su única llave?', 'Cortamos y programamos una llave nueva en su ubicación, aunque haya perdido la única llave.'],
                 ['¿Necesita una copia?', 'Hacemos una segunda llave o control en su ubicación.'],
                 ['¿Falló el control?', 'Podemos suministrar y programar un reemplazo compatible.'],
               ] : [
-                ['Lost your only key?', 'We can cut and program a replacement from scratch for your vehicle.'],
+                ['Lost your only key?', 'We cut and program a new car key at your location, even if you lost your only key.'],
                 ['Need a spare?', 'Get a second working key or fob right at your location.'],
                 ['Fob stopped working?', 'We can supply and program a compatible replacement, including smart and proximity keys.'],
               ]).map(([title, description]) => <div className="paid-card" key={title}><h3>{title}</h3><p>{description}</p></div>)}
