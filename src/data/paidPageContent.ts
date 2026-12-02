@@ -93,7 +93,7 @@ export const paidPages: Record<string, PaidPage> = {
       call: "Call Now",
       benefits: ["Lost, broken, or spare car keys", "Transponder keys, remotes, and push-to-start fobs", "On-site cutting and programming"],
       faqs: [
-        ["Can you make a key if I lost the original?", "Yes. Our technicians can cut and program a new key at your location, even if you don't have the original. Some vehicles require additional programming, which we'll discuss when you call."],
+        ["Can you make a key if I lost the original?", "Yes, we can cut and program a replacement at your location."],
         ["Can you replace a push-to-start key fob?", "We supply and program smart and proximity key fobs for many makes and models, right at your location."],
         ["Will I need to tow my car?", "No towing needed. Our mobile locksmith comes to your location to cut and program your replacement key."],
         ["Can I get a replacement key today?", "Yes, same-day car key replacement is available. Call now to get a technician on the way."],
@@ -105,7 +105,7 @@ export const paidPages: Record<string, PaidPage> = {
       call: "Llamar ahora",
       benefits: ["Llaves perdidas, rotas o de repuesto", "Llaves con chip y controles para arranque por botón", "Corte y programación en el lugar"],
       faqs: [
-        ["¿Pueden hacer una llave sin la original?", "Sí. Cortamos y programamos una llave nueva en su ubicación, incluso si perdió la original. Algunos vehículos requieren programación adicional; le explicamos los detalles al llamar."],
+        ["¿Pueden hacer una llave sin la original?", "Sí, cortamos y programamos una llave de reemplazo en su ubicación."],
         ["¿Pueden reemplazar un control para arranque por botón?", "Suministramos y programamos controles inteligentes y de proximidad para muchas marcas y modelos, directamente en su ubicación."],
         ["¿Tengo que pedir una grúa?", "No necesita grúa. Nuestro cerrajero móvil va a su ubicación para cortar y programar la llave nueva."],
         ["¿Pueden hacer una llave hoy?", "Ofrecemos servicio de llaves de auto el mismo día. Llame ahora para pedir un técnico."],
