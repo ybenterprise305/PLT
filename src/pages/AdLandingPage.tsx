@@ -75,9 +75,7 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
   const reviews = item.reviews.map(author => reviewByAuthor.get(author)).filter(review => review !== undefined);
   const heroReview = keyReplacement || urgent ? reviews[0] : undefined;
   const lowerReviews = heroReview ? reviews.slice(1) : reviews;
-  const brandImage = campaign.canonicalOnly === true;
-  const smallWidth = brandImage ? 360 : 480;
-  const largeWidth = brandImage ? 720 : 960;
+  const heroImage = "/ppc-images/" + slug + "-v2";
   const cityLine = isSpanish
     ? 'Servicio móvil en Miami-Dade, Broward y Palm Beach desde 2000.'
     : 'Mobile service in Miami-Dade, Broward and Palm Beach since 2000.';
@@ -123,11 +121,10 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
               {heroReview && <div className="paid-hero-proof"><ReviewCard review={heroReview} isSpanish={isSpanish} /></div>}
             </div>
             <figure className="paid-hero-image">
-              <img src={item.image} srcSet={item.image.replace('-' + largeWidth + '.webp', '-' + smallWidth + '.webp') + ' ' + smallWidth + 'w, ' + item.image + ' ' + largeWidth + 'w'}
+              <img src={heroImage + "-960.webp"} srcSet={heroImage + "-480.webp 480w, " + heroImage + "-960.webp 960w"}
                    sizes="(min-width: 1200px) 560px, (min-width: 900px) 46vw, calc(100vw - 40px)"
-                   width={largeWidth} height={brandImage ? 480 : 660} alt={item.alt[isSpanish ? 1 : 0]}
+                   width={960} height={660} alt={item.alt[isSpanish ? 1 : 0]}
                    fetchPriority="high" decoding="async" />
-              <figcaption>{isSpanish ? 'Ilustración del servicio móvil' : 'Mobile service illustration'}</figcaption>
             </figure>
           </div>
         </section>
@@ -140,12 +137,12 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
           {keyReplacement ? (
             <div className="paid-tiles">
               {(isSpanish ? [
-                ['¿Perdió su única llave?', 'Cortamos y programamos una llave nueva para vehículos compatibles.'],
-                ['¿Necesita una copia?', 'Hacemos una segunda llave o control donde esté su auto.'],
+                ['¿Perdió su única llave?', 'Cortamos y programamos una llave nueva para su vehículo.'],
+                ['¿Necesita una copia?', 'Hacemos una segunda llave o control en su ubicación.'],
                 ['¿Falló el control?', 'Podemos suministrar y programar un reemplazo compatible.'],
               ] : [
-                ['Lost your only key?', 'We can cut and program a replacement from scratch for compatible vehicles.'],
-                ['Need a spare?', 'Get a second working key or fob right at your vehicle.'],
+                ['Lost your only key?', 'We can cut and program a replacement from scratch for your vehicle.'],
+                ['Need a spare?', 'Get a second working key or fob right at your location.'],
                 ['Fob stopped working?', 'We can supply and program a compatible replacement, including smart and proximity keys.'],
               ]).map(([title, description]) => <div className="paid-card" key={title}><h3>{title}</h3><p>{description}</p></div>)}
             </div>
@@ -181,7 +178,7 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
               </div>
               <div>
                 <h3>{isSpanish ? 'Su auto se queda donde está' : 'We come to you. You keep your car where it is.'}</h3>
-                <p>{isSpanish ? 'En vehículos compatibles, cortamos y programamos su llave en el lugar. Llame para coordinar la visita.' : 'For compatible vehicles, we cut and program your replacement key on the spot. Call now to arrange service.'}</p>
+                <p>{isSpanish ? 'Cortamos y programamos su llave en el lugar. Llame ahora para enviar un técnico a su ubicación.' : 'We cut and program your replacement key on the spot. Call now to get a technician on the way.'}</p>
               </div>
             </div>
           </section>
@@ -199,8 +196,8 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
             <div>
               <h2 id="paid-final">{keyReplacement ? (isSpanish ? '¿Necesita una llave que funcione?' : 'Need a working car key?')
                 : urgent ? (isSpanish ? 'Pida un cerrajero móvil ahora' : 'Get a mobile locksmith on the way')
-                : (isSpanish ? 'Coordine una visita con un técnico' : 'Arrange a mobile service visit')}</h2>
-              <p>{isSpanish ? 'Llame para hablar con nuestro equipo de servicio móvil.' : 'Call to speak with our mobile service team.'}</p>
+                : (isSpanish ? 'Pida un cerrajero a domicilio' : 'Bring a locksmith to your door')}</h2>
+              <p>{isSpanish ? 'Ofrecemos servicio móvil el mismo día. Llame ahora para coordinar la visita.' : 'Same-day mobile service is available. Call now to arrange your visit.'}</p>
             </div>
             {callButton('ppc_final_call')}
           </div>

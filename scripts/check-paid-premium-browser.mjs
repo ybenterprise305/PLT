@@ -37,6 +37,8 @@ try {
       if (width < 1024) assert.equal(await sticky.evaluate(node => getComputedStyle(node).position), 'fixed', note);
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), note + ' horizontal overflow');
 
+      const slug = url.split('/')[2];
+      assert.equal(await page.locator('.paid-hero-image figcaption').count(), 0, note);
       const photo = page.locator('.paid-hero-image img');
       const picture = await photo.evaluate(async node => {
         await node.decode();
@@ -48,10 +50,18 @@ try {
       });
       assert(picture.width > 0 && picture.box.height > 0, note + ' missing hero image');
       assert(Math.abs(picture.box.width / picture.box.height - picture.width / picture.height) < 0.015, note + ' hero crop or distortion');
-      const full = await photo.getAttribute('src');
-      assert([full, full.replace('-960.webp', '-480.webp').replace('-720.webp', '-360.webp')].includes(picture.source), note);
-      if (width === 390 || width === 1440) {
-        assert.equal(picture.source, full, note + ' selected undersized hero');
+      const full = '/ppc-images/' + slug + '-v2-960.webp';
+      assert.equal(await photo.getAttribute('src'), full, note);
+      assert((await photo.getAttribute('alt'))?.trim(), note + ' missing descriptive alt');
+      assert.equal(picture.source, width === 320 ? full.replace('-960.webp', '-480.webp') : full, note + ' incorrect responsive source');
+      if (width < 1024) {
+        assert(await photo.evaluate(node => {
+          node.scrollIntoView({ block: 'center', behavior: 'instant' });
+          const box = node.getBoundingClientRect();
+          return [box.top + 4, box.bottom - 4].every(y =>
+            document.elementFromPoint(box.left + box.width / 2, y) === node
+          );
+        }), note + ' hero image cannot be viewed clear of the sticky call bar');
       }
       const reviews = await page.locator('[data-paid-review]').evaluateAll(cards => cards.map(card => card.getAttribute('data-paid-review')));
       assert(reviews.length >= 2 && reviews.length <= 3 && new Set(reviews).size === reviews.length, note);
@@ -81,13 +91,18 @@ try {
         })).violations.map(({ id, nodes }) => [id, nodes.map(node => node.target)]));
         assert.deepEqual(violations, [], note);
       }
-      if (captures && url.startsWith('/lp/') && width !== 320) {
-        await page.evaluate(() => { document.activeElement.blur(); scrollTo(0, 0); });
-        const slug = url.split('/')[2];
+      if (captures && url.startsWith('/lp/')) {
+        await page.evaluate(() => document.activeElement.blur());
+        await photo.evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
         await photo.screenshot({ path: join(captures, slug + '-' + width + '.jpg'), type: 'jpeg', quality: 88 });
         if (slug === 'car-key-replacement') {
           await page.evaluate(() => scrollTo(0, 0));
-          await page.screenshot({ path: join(captures, 'full-' + width + '.jpg'), type: 'jpeg', quality: 85, fullPage: true });
+          // Show the sticky bar once at the bottom of the full-page still.
+          await page.screenshot({
+            path: join(captures, 'full-' + width + '.jpg'),
+            type: 'jpeg', quality: 85, fullPage: true,
+            style: '.paid-page { position: relative; } .paid-sticky { position: absolute; }',
+          });
         }
       }
     }

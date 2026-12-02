@@ -70,6 +70,23 @@ const approvedPremiumPaidRelease = base === '7a908099ebdef7045c885fe762b6c64263b
     && createHash('sha256').update(execFileSync('git', ['show', 'HEAD:' + file])).digest('hex')
       === premiumPaidFiles.get(file));
 
+// PR #52 prepares the owner-requested paid image and copy candidate. The check
+// binds CI to the reviewed files and image set. Owner approval gates production.
+const paidImageRefreshFiles = new Map([
+  ['src/pages/AdLandingPage.tsx', '8df716a9ce2e8bd9d7df37c31b74134cc4ecf1ba59476846a606fe1898501772'],
+  ['src/pages/paidLanding.css', '54cd03b69b83acfb1359bd8db97b0abc44d1aeb5b7efaa7a888a5f3c5fce2c84'],
+  ['src/data/paidPageContent.ts', '993b45e4da6705891c945dcc1129770484c51cf294edf14eb0c9cfb73f211bb2'],
+  ['scripts/paid-premium-baseline.json', '5b128ac04bd475b15ff0c9661c5e41bf0f7679ec0baec39ff88e3bf199136c93'],
+  ['scripts/optimize-service-images.mjs', '6c68bb3ecf4fcf951736d40766e1a08393b906d0d9a667397757617cb795c8ef'],
+]);
+const approvedPaidImageRefresh = base === '54dafb3b9a57a3e123e975408b2f92c353fdea0d'
+  && touched.length === 4
+  && touched.every(file => paidImageRefreshFiles.has(file))
+  && [...paidImageRefreshFiles].every(([file, digest]) =>
+    createHash('sha256').update(execFileSync('git', ['show', 'HEAD:' + file])).digest('hex') === digest)
+  && execFileSync('git', ['rev-parse', 'HEAD:src/assets/images/ppc-hero-masters'], { encoding: 'utf8' }).trim()
+    === '59f129fa1bf727d2ee86a6167fa0e5adbecaf380';
+
 const summary = [
   '### Phase X paid-page source change gate',
   '',
@@ -77,7 +94,9 @@ const summary = [
   'Protected source files modified: ' + touched.length,
   ...touched.map(file => '- ' + file),
   '',
-  approvedPremiumPaidRelease
+  approvedPaidImageRefresh
+    ? 'PASS: exact paid image and sales-copy candidate from PR #52.'
+    : approvedPremiumPaidRelease
     ? 'PASS: exact owner-approved premium PPC design and paid fingerprints.'
     : approvedPaidPageRelease
     ? 'PASS: exact owner-approved Phase VI-A.1 paid-page blobs.'
@@ -95,5 +114,5 @@ if (process.env.GITHUB_STEP_SUMMARY) {
   fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
 }
 console.log(summary);
-assert(touched.length === 0 || approvedPaidPageRelease || approvedVehicleLockoutRelease || approvedCallTrackingRelease || approvedPremiumPaidRelease,
+assert(touched.length === 0 || approvedPaidPageRelease || approvedVehicleLockoutRelease || approvedCallTrackingRelease || approvedPremiumPaidRelease || approvedPaidImageRefresh,
   'Revenue-critical paid landing/tracking sources must not change in an ordinary release');

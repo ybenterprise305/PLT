@@ -121,7 +121,7 @@ for (const vp of viewports) {
 {
   const context = await localContext({ viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
-  const campaignSlugs=['car-lockout','car-key-replacement','house-lockout','lock-rekeying','commercial-locksmith','emergency-locksmith','smart-lock-installation','ignition-repair','broken-key-extraction','deadbolt-installation','lock-change','safe-lockout','storage-unit-lockout','car-key-fob-programming','lost-car-keys'];
+  const campaignSlugs=['car-lockout','car-key-replacement','house-lockout','lock-rekeying','commercial-locksmith','emergency-locksmith','smart-lock-installation','ignition-repair','broken-key-extraction','deadbolt-installation','lock-change','safe-lockout','storage-unit-lockout','car-key-fob-programming','lost-car-keys','truck-lockout','lock-repair'];
   const seenImages=new Set();
   for (const slug of campaignSlugs) {
     const res=await page.goto(BASE+'/lp/'+slug,{waitUntil:'domcontentloaded'});
@@ -129,7 +129,7 @@ for (const vp of viewports) {
     const img=page.locator('main img[src*="/ppc-images/"]').first();
     if (!await img.count()) {failures.push(slug+': missing dedicated hero image');continue;}
     const src=await img.getAttribute('src');
-    if (slug === 'car-lockout' && src !== '/ppc-images/car-lockout-960.webp') failures.push('car-lockout: expected the approved full-detail door-service hero');
+    if (src !== '/ppc-images/'+slug+'-v2-960.webp') failures.push(slug+': expected the new service-specific hero');
     if (seenImages.has(src)) failures.push(slug+': identical PPC image path shared with another campaign');
     seenImages.add(src);
     const imageStatus=await page.request.get(BASE+src);
