@@ -87,6 +87,13 @@ const approvedPaidImageRefresh = base === '54dafb3b9a57a3e123e975408b2f92c353fde
   && execFileSync('git', ['rev-parse', 'HEAD:src/assets/images/ppc-hero-masters'], { encoding: 'utf8' }).trim()
     === '59f129fa1bf727d2ee86a6167fa0e5adbecaf380';
 
+// Owner-approved PR #53: focused bilingual Car Key Replacement text only.
+// Tied to the exact protected content blob and the production base.
+const approvedCarKeyCopy = base === 'dc840ca2210ed255a398a53c0c6144174014b531'
+  && touched.length === 1 && touched[0] === 'src/data/paidPageContent.ts'
+  && execFileSync('git', ['rev-parse', 'HEAD:src/data/paidPageContent.ts'], { encoding: 'utf8' }).trim()
+    === 'f5e1a69ad83f05e335965b7a921c310c76e33cd8';
+
 const summary = [
   '### Phase X paid-page source change gate',
   '',
@@ -94,7 +101,9 @@ const summary = [
   'Protected source files modified: ' + touched.length,
   ...touched.map(file => '- ' + file),
   '',
-  approvedPaidImageRefresh
+  approvedCarKeyCopy
+    ? 'PASS: exact owner-approved Car Key Replacement English/Spanish copy update.'
+    : approvedPaidImageRefresh
     ? 'PASS: exact paid image and sales-copy candidate from PR #52.'
     : approvedPremiumPaidRelease
     ? 'PASS: exact owner-approved premium PPC design and paid fingerprints.'
@@ -114,5 +123,5 @@ if (process.env.GITHUB_STEP_SUMMARY) {
   fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
 }
 console.log(summary);
-assert(touched.length === 0 || approvedPaidPageRelease || approvedVehicleLockoutRelease || approvedCallTrackingRelease || approvedPremiumPaidRelease || approvedPaidImageRefresh,
+assert(touched.length === 0 || approvedPaidPageRelease || approvedVehicleLockoutRelease || approvedCallTrackingRelease || approvedPremiumPaidRelease || approvedPaidImageRefresh || approvedCarKeyCopy,
   'Revenue-critical paid landing/tracking sources must not change in an ordinary release');
