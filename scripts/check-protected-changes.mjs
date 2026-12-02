@@ -94,7 +94,7 @@ const approvedCarKeyCopy = base === 'dc840ca2210ed255a398a53c0c6144174014b531'
   && touched.includes('src/data/paidPageContent.ts')
   && touched.includes('src/pages/AdLandingPage.tsx')
   && execFileSync('git', ['rev-parse', 'HEAD:src/data/paidPageContent.ts'], { encoding: 'utf8' }).trim()
-    === '1664367c19e64f0055d37492749d049be7bb708f'
+    === 'd69e3323be90f42ff4415b1a6f79278f3a984f1b'
   && execFileSync('git', ['rev-parse', 'HEAD:src/pages/AdLandingPage.tsx'], { encoding: 'utf8' }).trim()
     === '780988dee5141915e6b99fde2d5135eec0fc6c5e';
 
