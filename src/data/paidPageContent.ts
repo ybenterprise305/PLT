@@ -13,8 +13,8 @@ export const paidPages: Record<string, PaidPage> = {
       call: "Call for Truck Lockout Help",
       benefits: ["Keys locked inside commercial trucks, semis and tractor-trailers", "Mobile help at a truck stop, depot or job site", "Emergency and same-day truck cab lockout service"],
       faqs: [
-        ["Can you help with a semi or tractor-trailer cab?", "We offer mobile cab lockout help. Call to confirm service for your truck."],
-        ["Can you meet my truck at a lot or yard?", "Yes, where the technician can reach the parked truck. Call to confirm your location."],
+        ["Can you help with a semi or tractor-trailer cab?", "Yes. We provide mobile cab lockout help for trucks and semis. Call now to get a technician dispatched."],
+        ["Can you meet my truck at a lot or yard?", "Yes. We come to truck stops, yards and parking areas where the technician can access the vehicle. Call now to arrange service."],
         ["Does this service include towing?", "Cab lockout service covers getting back into the truck."],
       ],
     },
@@ -43,7 +43,7 @@ export const paidPages: Record<string, PaidPage> = {
       faqs: [
         ["Can you fix a lock without replacing it?", "Many faults can be repaired if the hardware and parts are suitable."],
         ["What if the latch won’t line up?", "The problem may be the latch, lock or door alignment. A technician can check where it’s binding."],
-        ["Can I get same-day help?", "Same-day service is available. Call to confirm scheduling for your location."],
+        ["Can I get same-day help?", "Same-day service is available. Call now to arrange a technician visit."],
       ],
     },
     es: {
@@ -99,8 +99,8 @@ export const paidPages: Record<string, PaidPage> = {
       faqs: [
         ["Can you make a key if I lost the original?", "Yes, for compatible vehicles. We can cut and program a working replacement at your location."],
         ["Can you replace a push-to-start key fob?", "We carry compatible smart and proximity fobs and can program many of them at your vehicle."],
-        ["Will I need to tow my car?", "When we can complete the work on site, your car can stay where it is. Call to confirm service for your vehicle."],
-        ["Can I get a replacement key today?", "Same-day service is available. We’ll confirm timing and the right key for your vehicle when you call."],
+        ["Will I need to tow my car?", "No tow needed for our on-site car key replacement service. We come to your location and make your key there."],
+        ["Can I get a replacement key today?", "Same-day car key service is available. Call now to get a technician on the way."],
       ],
     },
     es: {
@@ -185,7 +185,7 @@ export const paidPages: Record<string, PaidPage> = {
       faqs: [
         ["Can you change access after a staffing change?", "We can rekey compatible business locks so old keys stop opening them."],
         ["Can you repair a lock on a glass commercial door?", "We can assess compatible glass entry hardware and explain repair or replacement options."],
-        ["Can you help if my business is locked out?", "Yes. Call for mobile business lockout service and current availability."],
+        ["Can you help if my business is locked out?", "Yes. Call now and we’ll arrange mobile locksmith help at your business."],
       ],
     },
     es: {
@@ -212,7 +212,7 @@ export const paidPages: Record<string, PaidPage> = {
       benefits: ["Car, house, apartment, and business lockouts", "Lost car keys cut and programmed on site", "Broken keys and urgent lock problems"],
       faqs: [
         ["Do you help with car, home and business lockouts?", "Yes. Our mobile locksmiths help with all three across South Florida."],
-        ["How soon can someone come?", "Call for current availability. Timing depends on your location and the technician’s route."],
+        ["How soon can someone come?", "Call now to request a mobile locksmith for your location. Our team will arrange the next service visit."],
         ["What if the lock is damaged?", "A technician can assess the hardware at your location and explain repair or replacement options."],
       ],
     },
@@ -353,7 +353,7 @@ export const paidPages: Record<string, PaidPage> = {
       faqs: [
         ["Should I rekey or replace my lock?", "Rekeying can work if the existing lock is sound. Replacement is useful for worn hardware or a different lock style."],
         ["Can you replace more than one lock in a visit?", "We can assess multiple doors and discuss compatible hardware for each."],
-        ["Can you replace locks on business doors?", "Yes. Call to confirm service for the door and hardware type."],
+        ["Can you replace locks on business doors?", "Yes. Call now and tell us about your business door so we can arrange the right locksmith service."],
       ],
     },
     es: {
