@@ -45,13 +45,13 @@ Create an original photorealistic, technically plausible master for each of 17 c
 
 ## Images prepared for owner review
 
-The candidate uses 17 original generated scenes. Each native-resolution WebP master stays in `src/assets/images/ppc-hero-masters/`. The site serves the two responsive filenames below from `/ppc-images/`. The `-v2` filenames allow browsers that cached the older files to request the refresh. The existing media URLs still resolve.
+The candidate uses 16 original generated scenes and the owner-provided Car Key Replacement photo. Each native-resolution WebP master stays in `src/assets/images/ppc-hero-masters/`. The site serves the two responsive filenames below from `/ppc-images/`. The `-v2` filenames allow browsers that cached the older files to request the refresh. The existing media URLs still resolve.
 
 | Paid route | Master | Native pixels | Optimized filenames | 480 / 960 KiB |
 | --- | --- | ---: | --- | ---: |
 | `/lp/broken-key-extraction/` | `broken-key-extraction.webp` | 1536 × 1024 | `broken-key-extraction-v2-480.webp`, `broken-key-extraction-v2-960.webp` | 20 / 69 |
 | `/lp/car-key-fob-programming/` | `car-key-fob-programming.webp` | 1494 × 1052 | `car-key-fob-programming-v2-480.webp`, `car-key-fob-programming-v2-960.webp` | 27 / 76 |
-| `/lp/car-key-replacement/` | `car-key-replacement.webp` | 1536 × 1024 | `car-key-replacement-v2-480.webp`, `car-key-replacement-v2-960.webp` | 28 / 82 |
+| `/lp/car-key-replacement/` | `car-key-replacement.webp` | 1536 × 1024 | `car-key-replacement-v2-480.webp`, `car-key-replacement-v2-960.webp` | 23 / 67 |
 | `/lp/car-lockout/` | `car-lockout.webp` | 1500 × 1049 | `car-lockout-v2-480.webp`, `car-lockout-v2-960.webp` | 22 / 67 |
 | `/lp/commercial-locksmith/` | `commercial-locksmith.webp` | 1495 × 1052 | `commercial-locksmith-v2-480.webp`, `commercial-locksmith-v2-960.webp` | 28 / 81 |
 | `/lp/deadbolt-installation/` | `deadbolt-installation.webp` | 1536 × 1024 | `deadbolt-installation-v2-480.webp`, `deadbolt-installation-v2-960.webp` | 14 / 56 |
@@ -72,12 +72,12 @@ The candidate retains the premium layout, genuine reviews, tracking and forwardi
 
 ## Revisions after owner review
 
-- Car Key Replacement shows a technician working with a key cutter and programming tablet inside a mobile service van beside the vehicle.
+- Car Key Replacement uses the owner’s supplied photo of a car key and remote fob with Pro Locksmith Tech tags.
 - Emergency Locksmith shows a technician arriving at a customer’s entry with a tool case. Safe Lockout shows the technician kneeling beside the closed safe.
 - Broken Key Extraction shows the technician presenting the two broken pieces after removal. Lock Repair shows the technician testing the installed lever, Deadbolt Installation shows work on the in-frame door, and Lock Change shows the old knob next to the installed lever.
 - Lock Change copy was shortened after the first CI run flagged the Call Now position at 320 px. The new call-to-action was checked on narrow screens with two font stacks.
 
-A later review requested simpler solo technician scenes for Car Key Replacement, Emergency Locksmith, Safe Lockout, and Lock Repair. Those four hero masters and the relevant bilingual alt text were updated.
+A later review requested simpler solo technician scenes for Emergency Locksmith, Safe Lockout, and Lock Repair. The Car Key Replacement master is the supplied 1536 × 1024 WebP, stored byte-for-byte. The 480 px and 960 px versions retain both keys and both tags.
 
 ## Candidate validation
 

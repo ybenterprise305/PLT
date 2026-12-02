@@ -85,7 +85,7 @@ export const paidPages: Record<string, PaidPage> = {
   },
   "car-key-replacement": {
     intent: "automotive",
-    alt: ["Mobile locksmith working at a car key cutter in an equipped service van", "Cerrajero móvil trabajando con una cortadora de llaves de auto en una camioneta equipada"],
+    alt: ["Hand holding a car key and remote fob with Pro Locksmith Tech tags", "Mano sosteniendo una llave de auto y un control remoto con llaveros de Pro Locksmith Tech"],
     reviews: ["Jairo Cortez", "Roger Celler", "Shai Mengelgrein"],
     en: {
       headline: "Get a new car key made right at your vehicle",
