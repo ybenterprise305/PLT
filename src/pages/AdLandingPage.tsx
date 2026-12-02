@@ -73,7 +73,7 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
   const urgent = item.intent === 'urgent';
   const vehicleKeys = item.intent === 'automotive' && slug !== 'ignition-repair';
   const reviews = item.reviews.map(author => reviewByAuthor.get(author)).filter(review => review !== undefined);
-  const heroReview = keyReplacement || urgent ? reviews[0] : undefined;
+  const heroReview = reviews[0];
   const lowerReviews = heroReview ? reviews.slice(1) : reviews;
   const heroImage = "/ppc-images/" + slug + "-v2";
   const cityLine = isSpanish
@@ -118,7 +118,6 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
               <p className="paid-lead">{copy.lead}</p>
               {callButton('ppc_hero_call')}
               <p className="paid-since">{cityLine}</p>
-              {heroReview && <div className="paid-hero-proof"><ReviewCard review={heroReview} isSpanish={isSpanish} /></div>}
             </div>
             <figure className="paid-hero-image">
               <img src={heroImage + "-960.webp"} srcSet={heroImage + "-480.webp 480w, " + heroImage + "-960.webp 960w"}
@@ -128,6 +127,12 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
             </figure>
           </div>
         </section>
+
+        {heroReview && (
+          <section className="paid-wrap paid-hero-proof" aria-label={isSpanish ? 'Reseña de un cliente' : 'Customer review'}>
+            <ReviewCard review={heroReview} isSpanish={isSpanish} />
+          </section>
+        )}
 
         <section className="paid-wrap paid-section" aria-labelledby="paid-benefits">
           <h2 id="paid-benefits">{keyReplacement
