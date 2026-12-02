@@ -45,6 +45,10 @@ a:focus-visible, summary:focus-visible { outline: 3px solid #164bb1; outline-off
 .call:hover { background: var(--amber-hover); }
 .call span { font-size: .88rem; font-weight: 660; font-variant-numeric: tabular-nums; }
 .hero-proof { margin-top: 12px; color: var(--muted); font-size: .9rem; font-weight: 650; }
+.hero-review { margin-top: 14px; padding: 13px 15px; border-left: 3px solid var(--ochre); background: #fff; border-radius: 0 9px 9px 0; max-width: 47ch; }
+.hero-review blockquote { margin-top: 4px; font-size: .92rem; line-height: 1.45; color: var(--ink); font-weight: 600; }
+.hero-review figcaption { margin-top: 5px; font-size: .78rem; color: var(--muted); }
+.hero-review .stars { font-size: .82rem; }
 .hero-photo img { width: 100%; height: auto; aspect-ratio: 16 / 11; object-fit: cover; border-radius: 14px; }
 .hero-photo figcaption { margin-top: 7px; color: var(--muted); font-size: .8rem; }
 .section { padding-block: 36px; }
