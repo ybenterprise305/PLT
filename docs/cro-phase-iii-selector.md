@@ -1,33 +1,22 @@
-# CRO Phase III — Vehicle and location intelligence, implementation draft
-Date: December 1, 2026 ET
+# CRO Phase III — Vehicle selector and owner preview
 
-## Status
-Development branch only; **not deployed**, not linked into production routes, no new analytics sent, no visitor input stored. Phase II design PR #49 has separate screenshots/validation gates, and its docs-only merge does not publish the pilot. This branch was based on main to avoid importing unmerged preview artifacts.
+The selector is ready for standalone owner review. It is built from the component in this branch in an access-controlled preview with a separate origin. The app has no selector storage, analytic events, API endpoints, or calls to external vehicle databases. The production route registry and existing location search are outside this change.
 
-## Deliverables
-- `src/data/vehicleLookup.ts`: an initial U.S.-focused vehicle catalog with 48+ makes and popular models, years 2027 through 2000 plus 1999-or-older and not-sure; case-insensitive make/model matching; response categories: mainstream, unknown, unlisted, older-vehicle ambiguity, potential VATS, specialty, fully electric.
-- `src/components/VehicleFinder.tsx`: reusable client-side, mobile-first searchable year/make/model interface with separate Other (type) inputs and independent "I'm not sure" choices. Uses datalist/native keyboard behavior. Answers appear after a deliberate Check action. No appointment/contact form. English and Spanish labels/responses.
-- `scripts/check-phase-iii.mjs`: catalog and response tests using an esbuild bundle. No production route was modified.
-- Existing location search is **unchanged**; Phase IV is responsible for collecting deliberately submitted location/vehicle lookups.
+## Catalog coverage and rules
 
-## Response rules
-- Common recognized vehicle: "Yes — we can help make a key for your [year make model]" with call-to-arrange copy. This is a **service-oriented statement**; it is not a live stock check or dispatch availability.
-- Electric vehicles identified by brand for dedicated EV brands or by model for mainstream brands (e.g., F-150 Lightning vs F-150) receive **call to confirm**.
-- Potential VATS for selected older GM makes, specialty brands/models, early/unknown model years, unlisted/typed names and any "I'm not sure" answer receive **call to confirm**.
-- BYD is not in the predefined U.S. choices. Any typed make is permitted but conservatively receives confirmation.
-- A vehicle model's production-year range and exact security configuration **have not been validated**. This is a conservative recognition catalog, not an OEM service eligibility matrix. Expand and validate with reliable automotive data before releasing unconditional claims.
+- The curated U.S.-focused list contains 61 current, historical and specialty makes and 546 make/model entries. Names may recur across makes. Years include all 28 model years from 2027 through 2000, plus **1999 or older** and **I’m not sure**.
+- Search is localized in English and Spanish. Makes and models use their manufacturer names. Models are filtered by make; changing the make clears the previous model. Each of the three fields has its own uncertainty choice. Make and model also allow explicitly entered alternatives. BYD is absent from the choices and remains available as a manual entry.
+- A known mainstream match gives qualified mobile key-service guidance and asks the caller to confirm compatibility and availability. Potential older GM VATS/Pass-Key cases, EV brands and models, specialty vehicles, 2027 uncertainty, old vehicles, unknown values and all explicitly typed make/model values receive **Call to confirm**. This preview uses conservative referrals, not diagnoses of the immobilizer or specific trims. A sport or rare model can also receive confirmation within an otherwise mainstream make. Names that span distinct powertrains receive confirmation, including Ioniq, Clarity, XC40 and Charger Daytona. Polestar 1 is a specialty case and is not labeled fully electric.
+- This is a recognition catalog, not an exhaustive U.S. registry or a year/trim compatibility matrix. It does not independently validate that every listed model was sold in the chosen year. Some vintage, low-volume, regional, or new variants will require Other. Exact key stock, supported equipment, dispatch and service availability must be checked by the team. Unknown model names fail conservatively. Review the exception list and model coverage against actual owner service data before production.
 
-## Privacy / analytics boundaries
-The owner requested preservation of deliberately submitted raw values including typos and out-of-area searches. No submission API is enabled in Phase III; the optional onLookupComplete callback stays disconnected and sends **nothing** until Phase IV implements privacy notice, protection, owner-only reporting, controlled retention, Cloudflare D1 and private Google Sheets archiving. Never send raw free text into GA4/Ads.
+## Preview and verification
 
-## Integration contract and outstanding QA
-1. After design signoff, embed component behind a **collapsed** `details` trigger near the bottom of automotive key PPC pages, never ahead of call CTA. Use dynamic import to prevent vehicle catalog load on visitors who do not open it.
-2. On organic automotive pages, use appropriate placement without changing SEO routes or existing navigation.
-3. During eventual production integration preserve the phone number, live Search Ads forwarding callback, tel-click deduplication, existing PPC URLs, noindex, GA4/Zaraz, Google Ads conversion mapping, and URL query attribution. The standalone component's phone link is intentionally not yet integrated into tracking; must be wired through existing parent call logic before publishing.
-4. Keep existing location search unchanged. The team should inventory its input events and add *submitted lookup only* events in Phase IV, not keystroke logging.
-5. Run `node scripts/check-phase-iii.mjs`, `npm run lint`, full build and regression suites, plus manual mobile/keyboard checks in the actual integrated preview. **These have not yet been independently run against this GitHub branch** in this chat because local repository checkout is unavailable.
-6. Test representative vehicles and edge cases with dispatch or reliable service data before assigning unconditional yes answers, particularly model years, electric vehicles, specialized immobilizers and imported equipment.
-7. Do not merge/deploy until final current-head CI and user review are complete. Phase IV storage implementation requires separate authorization.
+Run `node scripts/build-phase-iii-preview.mjs /absolute/path/to/preview` to build the isolated demo. It uses the same client component and data as this branch. The fixture has a language toggle and loads only the local bundle and styles. It supplies no lookup callback. Route integration remains a later owner decision, including eventual lazy loading behind the collapsed vehicle section, and call tracking via the parent PPC component.
 
-## Owner scope
-The owner's instruction authorized continuing Phase III development. Phase II PR #49 remains pending regenerated screenshots and updated-head CI. No paid service or third-party account configuration changed.
+Run `node scripts/check-phase-iii.mjs` for the classification suite and `node scripts/check-phase-iii-browser.mjs` for touch, keyboard, language, input-reset, responsive, and outgoing-request checks at 320, 390, 768 and 1440px. Set `VEHICLE_BROWSER=webkit` to repeat with Playwright WebKit. A local axe build can be supplied as `VEHICLE_AXE_PATH`. The testing code intercepts network traffic and checks the call href without dialing. All tests are local to the fixture or the untouched production build. The fixture never becomes part of production output.
+
+## Later implementation gates
+
+1. Owner reviews wording and physical iPhone behavior. Before any release, wire the call through existing forwarding, fallback and CTA event handling. Preserve paid URLs, noindex, GA4/Zaraz, ad conversions and the original click-ID and UTM query parameters.
+2. Phase IV requires separate authorization for the privacy notice, deliberately submitted values only, Cloudflare D1 and Google Sheets synchronization, authentication, owner-only permissions, retention and deletion, deduplication, retries and verification. Keep raw free text outside Ads and GA4. Any location-finder changes require scoped approvals.
+3. Review exact service compatibility and coverage with dispatch. Any future A/B test still requires an approved release and a way to join eligible variant sessions with qualified calls. The preview contains no traffic assignment.

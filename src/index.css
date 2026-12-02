@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* The isolated vehicle preview has its own stylesheet and asset build. */
+@source not "./components/VehicleFinder.tsx";
+@source not "../scripts/phase-iii-preview";
+
 @theme {
   /* Brand Theme Colors matched directly from Business Card / Car Magnet */
   
