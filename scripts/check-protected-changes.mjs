@@ -10,6 +10,10 @@ const protectedPaths = [
   'src/utils/analytics.ts',
   'src/config/business.ts',
   'src/components/MobileCallBar.tsx',
+  'src/pages/paidLanding.css',
+  'src/data/paidPageContent.ts',
+  'scripts/paid-premium-baseline.json',
+  'scripts/prerender.mjs',
 ];
 const base = process.env.PHASE_X_BASE_SHA;
 assert(base && /^[a-f0-9]{40}$/i.test(base), 'PHASE_X_BASE_SHA must be the actual target branch commit SHA');
@@ -51,6 +55,21 @@ const approvedCallTrackingRelease = base === '251d2ccf449ac6710e9b831506bdf8e555
     && createHash('sha256').update(execFileSync('git', ['show', 'HEAD:' + file])).digest('hex')
       === approvedCallTrackingFiles.get(file));
 
+// Owner-authorized premium rollout, limited to the reviewed paid files and the
+// production base from which their calls, routes and renderer were verified.
+const premiumPaidFiles = new Map([
+  ['src/pages/AdLandingPage.tsx', '3017ab302a03d4218fc823619db25a914208d335597718154b8007dda15a75f9'],
+  ['src/pages/paidLanding.css', '512880b9218bf1b019076a707f8c62093679cbbfad51145e871df0ec335e9588'],
+  ['src/data/paidPageContent.ts', '7f4421a2ee42fff8c386645c2ee5a008ec21521443a73350b4f95f7e3fec6e03'],
+  ['scripts/paid-premium-baseline.json', '122d9d8b94b1a270666b1c0dab48a72320658e279793b8e5031242b153ec7e38'],
+  ['scripts/prerender.mjs', '5701ef5af50375f9506bff5405a61a301b69c65564dc25fcb2e14f6780ceac35'],
+]);
+const approvedPremiumPaidRelease = base === '7a908099ebdef7045c885fe762b6c64263b7453a'
+  && touched.length === premiumPaidFiles.size
+  && touched.every(file => premiumPaidFiles.has(file)
+    && createHash('sha256').update(execFileSync('git', ['show', 'HEAD:' + file])).digest('hex')
+      === premiumPaidFiles.get(file));
+
 const summary = [
   '### Phase X paid-page source change gate',
   '',
@@ -58,7 +77,9 @@ const summary = [
   'Protected source files modified: ' + touched.length,
   ...touched.map(file => '- ' + file),
   '',
-  approvedPaidPageRelease
+  approvedPremiumPaidRelease
+    ? 'PASS: exact owner-approved premium PPC design and paid fingerprints.'
+    : approvedPaidPageRelease
     ? 'PASS: exact owner-approved Phase VI-A.1 paid-page blobs.'
     : approvedVehicleLockoutRelease
     ? 'PASS: exact owner-approved Phase VI-C vehicle lockout copy.'
@@ -74,5 +95,5 @@ if (process.env.GITHUB_STEP_SUMMARY) {
   fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
 }
 console.log(summary);
-assert(touched.length === 0 || approvedPaidPageRelease || approvedVehicleLockoutRelease || approvedCallTrackingRelease,
+assert(touched.length === 0 || approvedPaidPageRelease || approvedVehicleLockoutRelease || approvedCallTrackingRelease || approvedPremiumPaidRelease,
   'Revenue-critical paid landing/tracking sources must not change in an ordinary release');

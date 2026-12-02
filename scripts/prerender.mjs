@@ -32,9 +32,12 @@ const { render, SITE, homeVan } = await import(pathToFileURL(candidates[0]).href
 const manifest = JSON.parse(fs.readFileSync(path.join(dist, '.vite/manifest.json'), 'utf8'));
 const sharedPreloads = new Set([...template.matchAll(/rel="modulepreload"[^>]*href="\/([^"]+)"/g)].map(match => match[1]));
 
+const sharedStyles = new Set([...template.matchAll(/rel="stylesheet"[^>]*href="\/([^"]+)"/g)].map(match => match[1]));
+
 function preloadRoute(html, moduleId) {
   const visited = new Set();
   const files = new Set();
+  const styles = new Set();
   function visit(id) {
     if (visited.has(id)) return;
     visited.add(id);
@@ -42,9 +45,13 @@ function preloadRoute(html, moduleId) {
     if (!entry) throw new Error(`Missing client module for ${id}`);
     if (!sharedPreloads.has(entry.file)) files.add(entry.file);
     for (const dependency of entry.imports ?? []) visit(dependency);
+    for (const css of entry.css ?? []) if (!sharedStyles.has(css)) styles.add(css);
   }
   visit(moduleId);
-  const tags = [...files].map(file => `  <link rel="modulepreload" crossorigin href="/${file}" />`);
+  const tags = [
+    ...[...styles].map(file => `  <link rel="stylesheet" crossorigin href="/${file}" />`),
+    ...[...files].map(file => `  <link rel="modulepreload" crossorigin href="/${file}" />`),
+  ];
   return html.replace('</head>', tags.join('\n') + '\n  </head>');
 }
 const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');

@@ -1,0 +1,99 @@
+import assert from 'node:assert/strict';
+import { mkdir, readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { chromium } from 'playwright';
+
+const origin = process.env.BASE_URL || 'http://127.0.0.1:4173';
+const captures = process.env.PAID_CAPTURE_DIR;
+const axe = process.env.PAID_AXE_PATH;
+const inventory = JSON.parse(await readFile('src/generated/build-seo-inventory.json', 'utf8'));
+const routes = inventory.pages.filter(page => page.type === 'paid');
+assert.equal(routes.length, 47);
+assert.equal(routes.filter(page => page.path.startsWith('/lp/')).length, 17);
+if (captures) await mkdir(captures, { recursive: true });
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE });
+try {
+  const widths = [[320, 568], [390, 844], [768, 1024], [1440, 900]];
+  await Promise.all(widths.map(async ([width, height]) => {
+    const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: width === 390 ? 2 : 1 });
+    await context.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
+    const page = await context.newPage();
+    for (const record of routes) {
+      const url = record.path + (record.path.endsWith('/') ? '' : '/');
+      const note = url + ' at ' + width + 'px';
+      const response = await page.goto(origin + url);
+      assert.match(await response.text(), /rel="stylesheet"[^>]*href="\/assets\/AdLandingPage-[\w-]+\.css"/, note + ' missing first-paint stylesheet');
+      assert.equal(response.status(), 200, note);
+      assert.equal(new URL(page.url()).pathname, url, note);
+      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), record.canonical, note);
+      assert.match(await page.locator('meta[name=robots]').getAttribute('content'), /\bnoindex\b/, note);
+      assert.equal(await page.locator('h1').count(), 1, note);
+      assert.equal(await page.locator('a[href="tel:+17542616528"]').count(), 4, note);
+      assert.equal(await page.locator('main input, main select, main form').count(), 0, note);
+      const hero = await page.locator('[data-paid-cta=ppc_hero_call]').boundingBox();
+      assert(hero && hero.y + hero.height <= height - (width < 1024 ? 70 : 0), note + ' hero call below fold');
+      const sticky = page.locator('.paid-sticky');
+      assert.equal(await sticky.isVisible(), width < 1024, note);
+      if (width < 1024) assert.equal(await sticky.evaluate(node => getComputedStyle(node).position), 'fixed', note);
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), note + ' horizontal overflow');
+
+      const photo = page.locator('.paid-hero-image img');
+      const picture = await photo.evaluate(async node => {
+        await node.decode();
+        return {
+          source: new URL(node.currentSrc).pathname,
+          width: node.naturalWidth, height: node.naturalHeight,
+          box: node.getBoundingClientRect().toJSON(),
+        };
+      });
+      assert(picture.width > 0 && picture.box.height > 0, note + ' missing hero image');
+      assert(Math.abs(picture.box.width / picture.box.height - picture.width / picture.height) < 0.015, note + ' hero crop or distortion');
+      const full = await photo.getAttribute('src');
+      assert([full, full.replace('-960.webp', '-480.webp').replace('-720.webp', '-360.webp')].includes(picture.source), note);
+      if (width === 390 || width === 1440) {
+        assert.equal(picture.source, full, note + ' selected undersized hero');
+      }
+      const reviews = await page.locator('[data-paid-review]').evaluateAll(cards => cards.map(card => card.getAttribute('data-paid-review')));
+      assert(reviews.length >= 2 && reviews.length <= 3 && new Set(reviews).size === reviews.length, note);
+      const faq = page.locator('.paid-faq details');
+      assert((await faq.count()) >= 2 && (await faq.count()) <= 4, note);
+      await faq.first().locator('summary').press('Enter');
+      assert.equal(await faq.first().getAttribute('open'), '', note);
+      await faq.first().locator('summary').press('Space');
+      assert.equal(await faq.first().getAttribute('open'), null, note);
+      await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+      assert(await page.locator('.paid-footer nav a').last().evaluate(link => {
+        const box = link.getBoundingClientRect();
+        return link.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+      }), note + ' sticky obscures footer');
+
+      if (url.includes('/car-key-replacement/')) {
+        assert.equal(await page.locator('.paid-hero-proof [data-paid-review]').getAttribute('data-paid-review'), 'Jairo Cortez', note);
+        assert.deepEqual(reviews, ['Jairo Cortez', 'Roger Celler', 'Shai Mengelgrein'], note);
+        assert.match(await page.locator('#paid-tow').textContent(), /Skip the tow and dealership wait/, note);
+        assert(await page.locator('#paid-key-types').isVisible(), note);
+        assert.equal(await page.getByText('If the vehicle needs to be present', { exact: false }).count(), 0, note);
+      }
+      if (axe && url.startsWith('/lp/')) {
+        await page.addScriptTag({ path: axe });
+        const violations = await page.evaluate(async () => (await window.axe.run({
+          runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] },
+        })).violations.map(({ id, nodes }) => [id, nodes.map(node => node.target)]));
+        assert.deepEqual(violations, [], note);
+      }
+      if (captures && url.startsWith('/lp/') && width !== 320) {
+        await page.evaluate(() => { document.activeElement.blur(); scrollTo(0, 0); });
+        const slug = url.split('/')[2];
+        await photo.screenshot({ path: join(captures, slug + '-' + width + '.jpg'), type: 'jpeg', quality: 88 });
+        if (slug === 'car-key-replacement') {
+          await page.evaluate(() => scrollTo(0, 0));
+          await page.screenshot({ path: join(captures, 'full-' + width + '.jpg'), type: 'jpeg', quality: 85, fullPage: true });
+        }
+      }
+    }
+    console.log(`All ${routes.length} premium paid URLs passed at ${width} × ${height}`);
+    await context.close();
+  }));
+} finally {
+  await browser.close();
+}
