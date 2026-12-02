@@ -106,6 +106,7 @@ const EV_MODELS:Record<string,readonly string[]> = {
 // GM VATS/Pass-Key availability varies by actual vehicle equipment and year.
 // A cautious older-GM referral is preferable to an invented trim-level diagnosis.
 const POTENTIAL_VATS = new Set(["Buick","Cadillac","Chevrolet","Oldsmobile","Pontiac"]);
+const SPECIALTY_MODELS: Record<string, readonly string[]> = {Acura:["NSX"],Chevrolet:["Corvette"],Ford:["Ford GT"],Nissan:["370Z","Z"],Toyota:["Supra"]};
 const SPECIALTY = new Set(["Alfa Romeo","Bentley","Ferrari","Fisker","Hummer","Jaguar","Lamborghini","Land Rover","Lotus","Maserati","Porsche","Rolls-Royce","Saab","Smart"]);
 const DEFAULT_DETAIL = "We come to your location for mobile car key cutting and programming. Call now to arrange service and confirm the right key for your vehicle.";
 const CHECK_DETAIL = "Our team can check the key type and programming options for your exact vehicle. Call to confirm service.";
@@ -119,12 +120,12 @@ export function evaluateVehicle(selection:VehicleSelection):LookupResult {
   const knownModel=knownMake&&modelsFor(knownMake).find(x=>x.toLowerCase()===model.toLowerCase());
   const vehicle=[year!==UNCERTAIN?year:"",make!==UNCERTAIN?make:"",model!==UNCERTAIN?model:""].filter(Boolean).join(" ")||"your vehicle";
   let category="mainstream";
-  if(!year||!make||!model||year===UNCERTAIN||make===UNCERTAIN||model===UNCERTAIN)category="uncertain";
+  if(!year||!make||!model||!YEAR_OPTIONS.includes(year as typeof YEAR_OPTIONS[number])||year===UNCERTAIN||make===UNCERTAIN||model===UNCERTAIN)category="uncertain";
   else if(year==="1999 or older")category="legacy-unknown";
   else if(!knownMake||!knownModel)category="unlisted";
   else if(EV_BRANDS.has(knownMake)||EV_MODELS[knownMake]?.some(m=>m.toLowerCase()===knownModel.toLowerCase()))category="battery-electric";
   else if(POTENTIAL_VATS.has(knownMake)&&Number(year)<=2005)category="possible-vats";
-  else if(SPECIALTY.has(knownMake))category="specialty";
+  else if(SPECIALTY.has(knownMake)||SPECIALTY_MODELS[knownMake]?.includes(knownModel))category="specialty";
   if(category!=="mainstream")return {status:"check",category,vehicle,headline:"Let's confirm key service for "+vehicle+".",detail:CHECK_DETAIL};
   return {status:"supported",category,vehicle,headline:"Yes — we can help make a key for your "+vehicle+".",detail:DEFAULT_DETAIL};
 }
