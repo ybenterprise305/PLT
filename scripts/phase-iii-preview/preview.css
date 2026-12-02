@@ -1,0 +1,12 @@
+@import "tailwindcss" source(none);
+@source "./main.tsx";
+@source "../../src/components/VehicleFinder.tsx";
+
+:focus-visible {
+  outline: 3px solid #245bc2;
+  outline-offset: 3px;
+}
+
+header :focus-visible {
+  outline-color: white;
+}

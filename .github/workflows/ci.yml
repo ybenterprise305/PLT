@@ -51,6 +51,7 @@ jobs:
           node scripts/check-phase-ix.mjs
           node scripts/check-phase-x.mjs
           node scripts/check-phase-xii.mjs
+          node scripts/check-phase-iii.mjs
           node scripts/check-phase-xiii.mjs
           node scripts/check-paid-via1.mjs
           node scripts/check-paid-image-quality.mjs
@@ -65,6 +66,7 @@ jobs:
           node scripts/check-seo-browser.mjs
           node scripts/check-agent-journeys.mjs
           node scripts/check-tracking.mjs
+          node scripts/check-phase-iii-browser.mjs
           node scripts/check-phase-viii.mjs
       - name: Upload CI quality evidence
         if: always()
