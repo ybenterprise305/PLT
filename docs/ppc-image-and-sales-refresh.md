@@ -49,20 +49,20 @@ The candidate uses 17 original generated scenes. Each native-resolution WebP mas
 
 | Paid route | Master | Native pixels | Optimized filenames | 480 / 960 KiB |
 | --- | --- | ---: | --- | ---: |
-| `/lp/broken-key-extraction/` | `broken-key-extraction.webp` | 1495 × 1052 | `broken-key-extraction-v2-480.webp`, `broken-key-extraction-v2-960.webp` | 24 / 77 |
+| `/lp/broken-key-extraction/` | `broken-key-extraction.webp` | 1536 × 1024 | `broken-key-extraction-v2-480.webp`, `broken-key-extraction-v2-960.webp` | 20 / 69 |
 | `/lp/car-key-fob-programming/` | `car-key-fob-programming.webp` | 1494 × 1052 | `car-key-fob-programming-v2-480.webp`, `car-key-fob-programming-v2-960.webp` | 27 / 76 |
-| `/lp/car-key-replacement/` | `car-key-replacement.webp` | 1495 × 1052 | `car-key-replacement-v2-480.webp`, `car-key-replacement-v2-960.webp` | 34 / 108 |
+| `/lp/car-key-replacement/` | `car-key-replacement.webp` | 1536 × 1024 | `car-key-replacement-v2-480.webp`, `car-key-replacement-v2-960.webp` | 27 / 86 |
 | `/lp/car-lockout/` | `car-lockout.webp` | 1500 × 1049 | `car-lockout-v2-480.webp`, `car-lockout-v2-960.webp` | 22 / 67 |
 | `/lp/commercial-locksmith/` | `commercial-locksmith.webp` | 1495 × 1052 | `commercial-locksmith-v2-480.webp`, `commercial-locksmith-v2-960.webp` | 28 / 81 |
-| `/lp/deadbolt-installation/` | `deadbolt-installation.webp` | 1499 × 1049 | `deadbolt-installation-v2-480.webp`, `deadbolt-installation-v2-960.webp` | 17 / 59 |
-| `/lp/emergency-locksmith/` | `emergency-locksmith.webp` | 1536 × 1024 | `emergency-locksmith-v2-480.webp`, `emergency-locksmith-v2-960.webp` | 23 / 68 |
+| `/lp/deadbolt-installation/` | `deadbolt-installation.webp` | 1536 × 1024 | `deadbolt-installation-v2-480.webp`, `deadbolt-installation-v2-960.webp` | 14 / 56 |
+| `/lp/emergency-locksmith/` | `emergency-locksmith.webp` | 1536 × 1024 | `emergency-locksmith-v2-480.webp`, `emergency-locksmith-v2-960.webp` | 24 / 87 |
 | `/lp/house-lockout/` | `house-lockout.webp` | 1464 × 1074 | `house-lockout-v2-480.webp`, `house-lockout-v2-960.webp` | 25 / 76 |
 | `/lp/ignition-repair/` | `ignition-repair.webp` | 1513 × 1040 | `ignition-repair-v2-480.webp`, `ignition-repair-v2-960.webp` | 26 / 88 |
-| `/lp/lock-change/` | `lock-change.webp` | 1493 × 1054 | `lock-change-v2-480.webp`, `lock-change-v2-960.webp` | 29 / 94 |
+| `/lp/lock-change/` | `lock-change.webp` | 1536 × 1024 | `lock-change-v2-480.webp`, `lock-change-v2-960.webp` | 28 / 102 |
 | `/lp/lock-rekeying/` | `lock-rekeying.webp` | 1513 × 1040 | `lock-rekeying-v2-480.webp`, `lock-rekeying-v2-960.webp` | 26 / 84 |
-| `/lp/lock-repair/` | `lock-repair.webp` | 1495 × 1052 | `lock-repair-v2-480.webp`, `lock-repair-v2-960.webp` | 18 / 58 |
+| `/lp/lock-repair/` | `lock-repair.webp` | 1536 × 1024 | `lock-repair-v2-480.webp`, `lock-repair-v2-960.webp` | 13 / 40 |
 | `/lp/lost-car-keys/` | `lost-car-keys.webp` | 1494 × 1053 | `lost-car-keys-v2-480.webp`, `lost-car-keys-v2-960.webp` | 29 / 84 |
-| `/lp/safe-lockout/` | `safe-lockout.webp` | 1493 × 1054 | `safe-lockout-v2-480.webp`, `safe-lockout-v2-960.webp` | 19 / 65 |
+| `/lp/safe-lockout/` | `safe-lockout.webp` | 1536 × 1024 | `safe-lockout-v2-480.webp`, `safe-lockout-v2-960.webp` | 21 / 70 |
 | `/lp/smart-lock-installation/` | `smart-lock-installation.webp` | 1499 × 1049 | `smart-lock-installation-v2-480.webp`, `smart-lock-installation-v2-960.webp` | 22 / 73 |
 | `/lp/storage-unit-lockout/` | `storage-unit-lockout.webp` | 1493 × 1054 | `storage-unit-lockout-v2-480.webp`, `storage-unit-lockout-v2-960.webp` | 22 / 66 |
 | `/lp/truck-lockout/` | `truck-lockout.webp` | 1493 × 1054 | `truck-lockout-v2-480.webp`, `truck-lockout-v2-960.webp` | 24 / 76 |
@@ -70,9 +70,16 @@ The candidate uses 17 original generated scenes. Each native-resolution WebP mas
 The candidate retains the premium layout, genuine reviews, tracking and forwarding hooks, paid canonicals, and `noindex`. The copy review covers all 17 services in English and Spanish, including the exact staged Car Key Replacement wording. Descriptive bilingual alt text replaces the former generic descriptions, and the visible image captions are gone.
 
 
+## Revisions after owner review
+
+- Car Key Replacement shows a technician working with a key cutter and programming tablet inside a mobile service van beside the vehicle.
+- Emergency Locksmith shows a technician arriving at a customer’s entry with a tool case. Safe Lockout shows the technician discussing access with the customer beside the closed safe.
+- Broken Key Extraction shows the technician presenting the two broken pieces after removal. Lock Repair shows the technician testing the installed lever, Deadbolt Installation shows work on the in-frame door, and Lock Change shows the old knob next to the installed lever.
+- Lock Change copy was shortened after the first CI run flagged the Call Now position at 320 px. The new call-to-action was checked on narrow screens with two font stacks.
+
 ## Candidate validation
 
 - Chromium covered the same 17 canonical URLs and 30 aliases at 320 × 568, 390 × 844 (2× DPR), 768 × 1024, and 1440 × 900. The 320 px viewport used 480 px assets. The 2× mobile, tablet, and desktop viewports used 960 px assets. The page shows the full responsive WebP frame without CSS cropping, and the image scrolls clear of the sticky call bar. All 68 browser hero captures were checked for service context and framing.
 - Axe reported zero violations in the tested WCAG A/AA rules on the 17 canonical pages at all four widths. The Spanish component render was verified for every service. The paid URL inventory remains at 47, with no Spanish paid destinations added.
-- All images passed the Sharp format, native-dimension, content uniqueness, and download-size checks. The 480 px files range from 17 to 34 KiB and the 960 px files from 58 to 108 KiB. Four compressed mobile Lighthouse lab runs scored 96–99 for performance and 100 for accessibility. LCP was 2.1–2.8 seconds and CLS was zero.
+- All images passed the Sharp format, native-dimension, content uniqueness, and download-size checks. The 480 px files range from 13 to 29 KiB and the 960 px files from 40 to 102 KiB. Four compressed mobile Lighthouse lab runs on the revised pages scored 95–99 for performance and 100 for accessibility. LCP was 2.1–2.9 seconds and CLS was zero.
 - Registered ad URLs, fallback phone links, and paid canonicals and robots directives passed. The published sitemap is unchanged. Local tests checked mocked Google forwarding and click attribution for the 29 forwarding-enabled URLs at mobile and desktop widths, including the Zaraz call-click path. No real calls or live ad events were sent.

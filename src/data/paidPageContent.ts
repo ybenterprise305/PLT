@@ -31,7 +31,7 @@ export const paidPages: Record<string, PaidPage> = {
   },
   "lock-repair": {
     intent: "planned",
-    alt: ["Locksmith working on the latch at the edge of an open door", "Cerrajero trabajando en el pestillo de una puerta abierta"],
+    alt: ["Locksmith testing the lever on a closed interior door", "Cerrajera probando la manija de una puerta interior cerrada"],
     reviews: ["Liad Mizrachi", "Leilani Winterdaal"],
     en: {
       headline: "Get your door locking properly again",
@@ -85,7 +85,7 @@ export const paidPages: Record<string, PaidPage> = {
   },
   "car-key-replacement": {
     intent: "automotive",
-    alt: ["Mobile locksmith beside a car with a key cutter, programmer and replacement car key", "Cerrajero móvil junto a un auto con una cortadora de llaves, un programador y una llave de reemplazo"],
+    alt: ["Mobile locksmith working at a car key cutter in an equipped service van", "Cerrajero móvil trabajando con una cortadora de llaves de auto en una camioneta equipada"],
     reviews: ["Jairo Cortez", "Roger Celler", "Shai Mengelgrein"],
     en: {
       headline: "Get a new car key made right at your vehicle",
@@ -195,7 +195,7 @@ export const paidPages: Record<string, PaidPage> = {
   },
   "emergency-locksmith": {
     intent: "urgent",
-    alt: ["Locksmith at a front door at dusk with a parked service van behind", "Cerrajero en una entrada al anochecer con una camioneta de servicio al fondo"],
+    alt: ["Mobile locksmith arriving with a tool case and greeting a customer on the porch", "Cerrajera móvil llegando con un maletín y saludando a una clienta en la entrada"],
     reviews: ["orgest gjyli", "ButterCup"],
     en: {
       headline: "Need a mobile locksmith now?",
@@ -276,7 +276,7 @@ export const paidPages: Record<string, PaidPage> = {
   },
   "broken-key-extraction": {
     intent: "urgent",
-    alt: ["Locksmith inspecting a residential door lock for a broken key", "Cerrajero revisando una cerradura residencial para localizar una llave rota"],
+    alt: ["Locksmith showing a customer two pieces of a broken key at a home entrance", "Cerrajero mostrando a una clienta las dos piezas de una llave rota en la entrada de una casa"],
     reviews: ["Liad Mizrachi", "Leilani Winterdaal"],
     en: {
       headline: "Key broken in the lock? We’ll come to you.",
@@ -303,7 +303,7 @@ export const paidPages: Record<string, PaidPage> = {
   },
   "deadbolt-installation": {
     intent: "planned",
-    alt: ["Locksmith fitting a deadbolt at a front door", "Cerrajero instalando un cerrojo en la puerta principal"],
+    alt: ["Locksmith fitting an interior deadbolt plate on a wood front door", "Cerrajero instalando la placa interior de un cerrojo en una puerta de madera"],
     reviews: ["Liad Mizrachi", "Leilani Winterdaal"],
     en: {
       headline: "Install a deadbolt that fits your door",
@@ -330,11 +330,11 @@ export const paidPages: Record<string, PaidPage> = {
   },
   "lock-change": {
     intent: "planned",
-    alt: ["Locksmith replacing the hardware on a wood front door", "Cerrajero cambiando la cerradura de una puerta de madera"],
+    alt: ["Locksmith showing an old doorknob beside the newly installed lever", "Cerrajero mostrando un pomo antiguo junto a la manija recién instalada"],
     reviews: ["Leilani Winterdaal", "ButterCup"],
     en: {
-      headline: "Replace worn locks with hardware that fits your door",
-      lead: "Get a lock you can count on. We bring tools and replacement hardware to your home or business and help you choose a fit for your door. Same-day service is available.",
+      headline: "Replace worn locks at your door",
+      lead: "We bring replacement locks and tools to your home or business and fit the new hardware on site. Same-day service is available.",
       call: "Call Now for Lock Replacement",
       benefits: ["Replace damaged or unreliable door locks", "Install new locks and deadbolts", "Discuss rekeying if you only need different keys"],
       faqs: [
@@ -344,7 +344,7 @@ export const paidPages: Record<string, PaidPage> = {
       ],
     },
     es: {
-      headline: "Cambie su cerradura por una que se ajuste a su puerta",
+      headline: "Cambie su cerradura a domicilio",
       lead: "Llevamos herramientas y herrajes a su casa o negocio para reemplazar cerraduras rotas o desgastadas. Ofrecemos servicio el mismo día.",
       call: "Llamar ahora para cambiar la cerradura",
       benefits: ["Reemplazo de cerraduras dañadas o defectuosas", "Instalación de cerraduras y cerrojos", "Cambio de combinación si solo necesita otras llaves"],
@@ -357,7 +357,7 @@ export const paidPages: Record<string, PaidPage> = {
   },
   "safe-lockout": {
     intent: "urgent",
-    alt: ["Locksmith examining the keypad and handle on a closed safe", "Cerrajero revisando el teclado y la manija de una caja fuerte cerrada"],
+    alt: ["Locksmith discussing a closed safe with a customer", "Cerrajera conversando con un cliente junto a una caja fuerte cerrada"],
     reviews: ["Liad Mizrachi", "Mia Pesa"],
     en: {
       headline: "Locked out of your safe? Get help on site.",

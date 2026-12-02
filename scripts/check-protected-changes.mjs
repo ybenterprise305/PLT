@@ -75,8 +75,8 @@ const approvedPremiumPaidRelease = base === '7a908099ebdef7045c885fe762b6c64263b
 const paidImageRefreshFiles = new Map([
   ['src/pages/AdLandingPage.tsx', '8df716a9ce2e8bd9d7df37c31b74134cc4ecf1ba59476846a606fe1898501772'],
   ['src/pages/paidLanding.css', '54cd03b69b83acfb1359bd8db97b0abc44d1aeb5b7efaa7a888a5f3c5fce2c84'],
-  ['src/data/paidPageContent.ts', '22526a9fe43b529a6846db102ca905f227f90dd302889370e8cb924506ad8cf4'],
-  ['scripts/paid-premium-baseline.json', 'f3d38db6f51b50d81cb1d85ae1a0764b724ec7ef6e64a2f94289a20a88defe86'],
+  ['src/data/paidPageContent.ts', '20ff32a5045a887d74c9dabd6dee72147b75205bd403b69582c84a3078e5f411'],
+  ['scripts/paid-premium-baseline.json', '1969ff09adcb1aa678a83ab2b84ee997e910e2d8a4e2f28186831f5271c2e219'],
   ['scripts/optimize-service-images.mjs', '6c68bb3ecf4fcf951736d40766e1a08393b906d0d9a667397757617cb795c8ef'],
 ]);
 const approvedPaidImageRefresh = base === '54dafb3b9a57a3e123e975408b2f92c353fdea0d'
@@ -85,7 +85,7 @@ const approvedPaidImageRefresh = base === '54dafb3b9a57a3e123e975408b2f92c353fde
   && [...paidImageRefreshFiles].every(([file, digest]) =>
     createHash('sha256').update(execFileSync('git', ['show', 'HEAD:' + file])).digest('hex') === digest)
   && execFileSync('git', ['rev-parse', 'HEAD:src/assets/images/ppc-hero-masters'], { encoding: 'utf8' }).trim()
-    === '615cc9f062511867fa94efc37b2015776eb0259b';
+    === 'c37db101a99eb9ff93f8b97607d5ac980162be51';
 
 const summary = [
   '### Phase X paid-page source change gate',
