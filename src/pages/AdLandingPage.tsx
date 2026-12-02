@@ -73,7 +73,7 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
   const urgent = item.intent === 'urgent';
   const vehicleKeys = item.intent === 'automotive' && slug !== 'ignition-repair';
   const reviews = item.reviews.map(author => reviewByAuthor.get(author)).filter(review => review !== undefined);
-  const heroReview = keyReplacement || urgent ? reviews[0] : undefined;
+  const heroReview = reviews[0];
   const lowerReviews = heroReview ? reviews.slice(1) : reviews;
   const heroImage = "/ppc-images/" + slug + "-v2";
   const cityLine = isSpanish
@@ -118,7 +118,6 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
               <p className="paid-lead">{copy.lead}</p>
               {callButton('ppc_hero_call')}
               <p className="paid-since">{cityLine}</p>
-              {heroReview && <div className="paid-hero-proof"><ReviewCard review={heroReview} isSpanish={isSpanish} /></div>}
             </div>
             <figure className="paid-hero-image">
               <img src={heroImage + "-960.webp"} srcSet={heroImage + "-480.webp 480w, " + heroImage + "-960.webp 960w"}
@@ -129,6 +128,12 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
           </div>
         </section>
 
+        {heroReview && (
+          <section className="paid-wrap paid-hero-proof" aria-label={isSpanish ? 'Reseña de un cliente' : 'Customer review'}>
+            <ReviewCard review={heroReview} isSpanish={isSpanish} />
+          </section>
+        )}
+
         <section className="paid-wrap paid-section" aria-labelledby="paid-benefits">
           <h2 id="paid-benefits">{keyReplacement
             ? (isSpanish ? 'Una llave que funciona, donde esté estacionado' : 'A working key, made where you’re parked')
@@ -137,11 +142,11 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
           {keyReplacement ? (
             <div className="paid-tiles">
               {(isSpanish ? [
-                ['¿Perdió su única llave?', 'Cortamos y programamos una llave nueva para su vehículo.'],
+                ['¿Perdió su única llave?', 'Cortamos y programamos una llave nueva en su ubicación, aunque haya perdido la única llave.'],
                 ['¿Necesita una copia?', 'Hacemos una segunda llave o control en su ubicación.'],
                 ['¿Falló el control?', 'Podemos suministrar y programar un reemplazo compatible.'],
               ] : [
-                ['Lost your only key?', 'We can cut and program a replacement from scratch for your vehicle.'],
+                ['Lost your only key?', 'We cut and program a new car key at your location, even if you lost your only key.'],
                 ['Need a spare?', 'Get a second working key or fob right at your location.'],
                 ['Fob stopped working?', 'We can supply and program a compatible replacement, including smart and proximity keys.'],
               ]).map(([title, description]) => <div className="paid-card" key={title}><h3>{title}</h3><p>{description}</p></div>)}

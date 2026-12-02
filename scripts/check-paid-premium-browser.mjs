@@ -63,6 +63,11 @@ try {
           );
         }), note + ' hero image cannot be viewed clear of the sticky call bar');
       }
+      const heroProof = page.locator('main > .paid-hero-proof');
+      assert.equal(await heroProof.count(), 1, note + ' featured review missing after hero');
+      assert.equal(await page.locator('.paid-hero > .paid-wrap .paid-review').count(), 0, note + ' featured review appears above hero image');
+      assert.equal(await page.locator('main > section').first().getAttribute('class'), 'paid-hero', note);
+      assert(await heroProof.evaluate(node => node.previousElementSibling?.classList.contains('paid-hero')), note + ' featured review must immediately follow hero');
       const reviews = await page.locator('[data-paid-review]').evaluateAll(cards => cards.map(card => card.getAttribute('data-paid-review')));
       assert(reviews.length >= 2 && reviews.length <= 3 && new Set(reviews).size === reviews.length, note);
       const faq = page.locator('.paid-faq details');

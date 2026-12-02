@@ -87,6 +87,20 @@ const approvedPaidImageRefresh = base === '54dafb3b9a57a3e123e975408b2f92c353fde
   && execFileSync('git', ['rev-parse', 'HEAD:src/assets/images/ppc-hero-masters'], { encoding: 'utf8' }).trim()
     === '59f129fa1bf727d2ee86a6167fa0e5adbecaf380';
 
+// Owner-approved PR #53: bilingual automotive copy and featured review beneath hero across PPC pages.
+// Tied to the exact protected content blob and the production base.
+const approvedCarKeyCopy = base === 'dc840ca2210ed255a398a53c0c6144174014b531'
+  && touched.length === 3
+  && touched.includes('src/data/paidPageContent.ts')
+  && touched.includes('src/pages/AdLandingPage.tsx')
+  && touched.includes('src/pages/paidLanding.css')
+  && execFileSync('git', ['rev-parse', 'HEAD:src/data/paidPageContent.ts'], { encoding: 'utf8' }).trim()
+    === 'd69e3323be90f42ff4415b1a6f79278f3a984f1b'
+  && execFileSync('git', ['rev-parse', 'HEAD:src/pages/AdLandingPage.tsx'], { encoding: 'utf8' }).trim()
+    === 'f5ee9e775219f92c56b553c00decc6610b96ee56'
+  && execFileSync('git', ['rev-parse', 'HEAD:src/pages/paidLanding.css'], { encoding: 'utf8' }).trim()
+    === 'e329dc5e12e3c506ebe90263761920324f47a588';
+
 const summary = [
   '### Phase X paid-page source change gate',
   '',
@@ -94,7 +108,9 @@ const summary = [
   'Protected source files modified: ' + touched.length,
   ...touched.map(file => '- ' + file),
   '',
-  approvedPaidImageRefresh
+  approvedCarKeyCopy
+    ? 'PASS: exact owner-approved bilingual paid copy and featured review layout.'
+    : approvedPaidImageRefresh
     ? 'PASS: exact paid image and sales-copy candidate from PR #52.'
     : approvedPremiumPaidRelease
     ? 'PASS: exact owner-approved premium PPC design and paid fingerprints.'
@@ -114,5 +130,5 @@ if (process.env.GITHUB_STEP_SUMMARY) {
   fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
 }
 console.log(summary);
-assert(touched.length === 0 || approvedPaidPageRelease || approvedVehicleLockoutRelease || approvedCallTrackingRelease || approvedPremiumPaidRelease || approvedPaidImageRefresh,
+assert(touched.length === 0 || approvedPaidPageRelease || approvedVehicleLockoutRelease || approvedCallTrackingRelease || approvedPremiumPaidRelease || approvedPaidImageRefresh || approvedCarKeyCopy,
   'Revenue-critical paid landing/tracking sources must not change in an ordinary release');
