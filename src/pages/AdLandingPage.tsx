@@ -127,7 +127,6 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
                    sizes="(min-width: 1200px) 560px, (min-width: 900px) 46vw, calc(100vw - 40px)"
                    width={largeWidth} height={brandImage ? 480 : 660} alt={item.alt[isSpanish ? 1 : 0]}
                    fetchPriority="high" decoding="async" />
-              <figcaption>{isSpanish ? 'Ilustración del servicio móvil' : 'Mobile service illustration'}</figcaption>
             </figure>
           </div>
         </section>
@@ -140,12 +139,12 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
           {keyReplacement ? (
             <div className="paid-tiles">
               {(isSpanish ? [
-                ['¿Perdió su única llave?', 'Cortamos y programamos una llave nueva para vehículos compatibles.'],
-                ['¿Necesita una copia?', 'Hacemos una segunda llave o control donde esté su auto.'],
+                ['¿Perdió su única llave?', 'Cortamos y programamos una llave nueva para su vehículo.'],
+                ['¿Necesita una copia?', 'Hacemos una segunda llave o control en su ubicación.'],
                 ['¿Falló el control?', 'Podemos suministrar y programar un reemplazo compatible.'],
               ] : [
-                ['Lost your only key?', 'We can cut and program a replacement from scratch for compatible vehicles.'],
-                ['Need a spare?', 'Get a second working key or fob right at your vehicle.'],
+                ['Lost your only key?', 'We can cut and program a replacement from scratch for your vehicle.'],
+                ['Need a spare?', 'Get a second working key or fob right at your location.'],
                 ['Fob stopped working?', 'We can supply and program a compatible replacement, including smart and proximity keys.'],
               ]).map(([title, description]) => <div className="paid-card" key={title}><h3>{title}</h3><p>{description}</p></div>)}
             </div>
@@ -181,7 +180,7 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
               </div>
               <div>
                 <h3>{isSpanish ? 'Su auto se queda donde está' : 'We come to you. You keep your car where it is.'}</h3>
-                <p>{isSpanish ? 'En vehículos compatibles, cortamos y programamos su llave en el lugar. Llame para coordinar la visita.' : 'For compatible vehicles, we cut and program your replacement key on the spot. Call now to arrange service.'}</p>
+                <p>{isSpanish ? 'Cortamos y programamos su llave en el lugar. Llame ahora para enviar un técnico a su ubicación.' : 'We cut and program your replacement key on the spot. Call now to get a technician on the way.'}</p>
               </div>
             </div>
           </section>
