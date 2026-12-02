@@ -1,7 +1,7 @@
 # PPC landing pages — owner-directed imagery and sales-copy refresh
 
 ## Status
-December 1, 2026. Owner requested stronger copy and a new, clear, high-resolution service-specific hero for **every** canonical paid page. Implementation PR is in progress. **Do not merge or deploy the text edits alone**; include final approved images and complete regression tests in the same consolidated release.
+Draft PR #52 contains the copy and 17-image candidate for owner review. The owner’s image approval and passing CI are required for the single production release.
 
 ## Hero imagery acceptance matrix
 Create an original photorealistic, technically plausible master for each of 17 canonical paid landing pages. Preserve recognizable real-life context and safe tool handling, without logos, fake credentials, customer identifying information or staged "real completed job" claims. Existing approved images may be used only for reference; do not simply upscale blurry files.
@@ -42,3 +42,37 @@ Create an original photorealistic, technically plausible master for each of 17 c
 - Keep natural, confident English/Spanish where relevant.
 - 17 canonical and 30 alias routes; preserve main call click, Google forwarding callback, paid canonical/noindex, query attribution and tags.
 - Stage and test as one consolidated source and image PR with one merge/deployment, after owner approved the visuals and CI.
+
+## Images prepared for owner review
+
+The candidate uses 17 original generated scenes. Each native-resolution WebP master stays in `src/assets/images/ppc-hero-masters/`. The site serves the two responsive filenames below from `/ppc-images/`. The `-v2` filenames allow browsers that cached the older files to request the refresh. The existing media URLs still resolve.
+
+| Paid route | Master | Native pixels | Optimized filenames | 480 / 960 KiB |
+| --- | --- | ---: | --- | ---: |
+| `/lp/broken-key-extraction/` | `broken-key-extraction.webp` | 1495 × 1052 | `broken-key-extraction-v2-480.webp`, `broken-key-extraction-v2-960.webp` | 24 / 77 |
+| `/lp/car-key-fob-programming/` | `car-key-fob-programming.webp` | 1494 × 1052 | `car-key-fob-programming-v2-480.webp`, `car-key-fob-programming-v2-960.webp` | 27 / 76 |
+| `/lp/car-key-replacement/` | `car-key-replacement.webp` | 1495 × 1052 | `car-key-replacement-v2-480.webp`, `car-key-replacement-v2-960.webp` | 34 / 108 |
+| `/lp/car-lockout/` | `car-lockout.webp` | 1500 × 1049 | `car-lockout-v2-480.webp`, `car-lockout-v2-960.webp` | 22 / 67 |
+| `/lp/commercial-locksmith/` | `commercial-locksmith.webp` | 1495 × 1052 | `commercial-locksmith-v2-480.webp`, `commercial-locksmith-v2-960.webp` | 28 / 81 |
+| `/lp/deadbolt-installation/` | `deadbolt-installation.webp` | 1499 × 1049 | `deadbolt-installation-v2-480.webp`, `deadbolt-installation-v2-960.webp` | 17 / 59 |
+| `/lp/emergency-locksmith/` | `emergency-locksmith.webp` | 1536 × 1024 | `emergency-locksmith-v2-480.webp`, `emergency-locksmith-v2-960.webp` | 23 / 68 |
+| `/lp/house-lockout/` | `house-lockout.webp` | 1464 × 1074 | `house-lockout-v2-480.webp`, `house-lockout-v2-960.webp` | 25 / 76 |
+| `/lp/ignition-repair/` | `ignition-repair.webp` | 1513 × 1040 | `ignition-repair-v2-480.webp`, `ignition-repair-v2-960.webp` | 26 / 88 |
+| `/lp/lock-change/` | `lock-change.webp` | 1493 × 1054 | `lock-change-v2-480.webp`, `lock-change-v2-960.webp` | 29 / 94 |
+| `/lp/lock-rekeying/` | `lock-rekeying.webp` | 1513 × 1040 | `lock-rekeying-v2-480.webp`, `lock-rekeying-v2-960.webp` | 26 / 84 |
+| `/lp/lock-repair/` | `lock-repair.webp` | 1495 × 1052 | `lock-repair-v2-480.webp`, `lock-repair-v2-960.webp` | 18 / 58 |
+| `/lp/lost-car-keys/` | `lost-car-keys.webp` | 1494 × 1053 | `lost-car-keys-v2-480.webp`, `lost-car-keys-v2-960.webp` | 29 / 84 |
+| `/lp/safe-lockout/` | `safe-lockout.webp` | 1493 × 1054 | `safe-lockout-v2-480.webp`, `safe-lockout-v2-960.webp` | 19 / 65 |
+| `/lp/smart-lock-installation/` | `smart-lock-installation.webp` | 1499 × 1049 | `smart-lock-installation-v2-480.webp`, `smart-lock-installation-v2-960.webp` | 22 / 73 |
+| `/lp/storage-unit-lockout/` | `storage-unit-lockout.webp` | 1493 × 1054 | `storage-unit-lockout-v2-480.webp`, `storage-unit-lockout-v2-960.webp` | 22 / 66 |
+| `/lp/truck-lockout/` | `truck-lockout.webp` | 1493 × 1054 | `truck-lockout-v2-480.webp`, `truck-lockout-v2-960.webp` | 24 / 76 |
+
+The candidate retains the premium layout, genuine reviews, tracking and forwarding hooks, paid canonicals, and `noindex`. The copy review covers all 17 services in English and Spanish, including the exact staged Car Key Replacement wording. Descriptive bilingual alt text replaces the former generic descriptions, and the visible image captions are gone.
+
+
+## Candidate validation
+
+- Chromium covered the same 17 canonical URLs and 30 aliases at 320 × 568, 390 × 844 (2× DPR), 768 × 1024, and 1440 × 900. The 320 px viewport used 480 px assets. The 2× mobile, tablet, and desktop viewports used 960 px assets. The page shows the full responsive WebP frame without CSS cropping, and the image scrolls clear of the sticky call bar. All 68 browser hero captures were checked for service context and framing.
+- Axe reported zero violations in the tested WCAG A/AA rules on the 17 canonical pages at all four widths. The Spanish component render was verified for every service. The paid URL inventory remains at 47, with no Spanish paid destinations added.
+- All images passed the Sharp format, native-dimension, content uniqueness, and download-size checks. The 480 px files range from 17 to 34 KiB and the 960 px files from 58 to 108 KiB. Four compressed mobile Lighthouse lab runs scored 96–99 for performance and 100 for accessibility. LCP was 2.1–2.8 seconds and CLS was zero.
+- Registered ad URLs, fallback phone links, and paid canonicals and robots directives passed. The published sitemap is unchanged. Local tests checked mocked Google forwarding and click attribution for the 29 forwarding-enabled URLs at mobile and desktop widths, including the Zaraz call-click path. No real calls or live ad events were sent.

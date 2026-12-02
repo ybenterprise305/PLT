@@ -75,9 +75,7 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
   const reviews = item.reviews.map(author => reviewByAuthor.get(author)).filter(review => review !== undefined);
   const heroReview = keyReplacement || urgent ? reviews[0] : undefined;
   const lowerReviews = heroReview ? reviews.slice(1) : reviews;
-  const brandImage = campaign.canonicalOnly === true;
-  const smallWidth = brandImage ? 360 : 480;
-  const largeWidth = brandImage ? 720 : 960;
+  const heroImage = "/ppc-images/" + slug + "-v2";
   const cityLine = isSpanish
     ? 'Servicio móvil en Miami-Dade, Broward y Palm Beach desde 2000.'
     : 'Mobile service in Miami-Dade, Broward and Palm Beach since 2000.';
@@ -123,9 +121,9 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
               {heroReview && <div className="paid-hero-proof"><ReviewCard review={heroReview} isSpanish={isSpanish} /></div>}
             </div>
             <figure className="paid-hero-image">
-              <img src={item.image} srcSet={item.image.replace('-' + largeWidth + '.webp', '-' + smallWidth + '.webp') + ' ' + smallWidth + 'w, ' + item.image + ' ' + largeWidth + 'w'}
+              <img src={heroImage + "-960.webp"} srcSet={heroImage + "-480.webp 480w, " + heroImage + "-960.webp 960w"}
                    sizes="(min-width: 1200px) 560px, (min-width: 900px) 46vw, calc(100vw - 40px)"
-                   width={largeWidth} height={brandImage ? 480 : 660} alt={item.alt[isSpanish ? 1 : 0]}
+                   width={960} height={660} alt={item.alt[isSpanish ? 1 : 0]}
                    fetchPriority="high" decoding="async" />
             </figure>
           </div>
@@ -198,8 +196,8 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
             <div>
               <h2 id="paid-final">{keyReplacement ? (isSpanish ? '¿Necesita una llave que funcione?' : 'Need a working car key?')
                 : urgent ? (isSpanish ? 'Pida un cerrajero móvil ahora' : 'Get a mobile locksmith on the way')
-                : (isSpanish ? 'Coordine una visita con un técnico' : 'Arrange a mobile service visit')}</h2>
-              <p>{isSpanish ? 'Llame para hablar con nuestro equipo de servicio móvil.' : 'Call to speak with our mobile service team.'}</p>
+                : (isSpanish ? 'Pida un cerrajero a domicilio' : 'Bring a locksmith to your door')}</h2>
+              <p>{isSpanish ? 'Ofrecemos servicio móvil el mismo día. Llame ahora para coordinar la visita.' : 'Same-day mobile service is available. Call now to arrange your visit.'}</p>
             </div>
             {callButton('ppc_final_call')}
           </div>
