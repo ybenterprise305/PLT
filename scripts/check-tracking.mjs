@@ -1,20 +1,25 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
+import { readFile } from 'node:fs/promises';
 
 const base = process.env.BASE_URL || 'http://127.0.0.1:4173';
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE });
-const routes = [
+const tracked = [
   'car-lockout', 'house-lockout', 'car-key-replacement', 'lost-car-keys',
   'car-key-fob-programming', 'emergency-locksmith', 'truck-lockout', 'lock-repair',
   'lock-rekeying', 'lock-change', 'deadbolt-installation',
 ];
+const inventory = JSON.parse(await readFile('src/generated/build-seo-inventory.json', 'utf8'));
+const routes = inventory.pages.filter(page => page.type === 'paid' && tracked.includes(page.path.split('/').filter(Boolean).at(-1)));
+assert.equal(routes.length, 29);
 const viewports = [{ width: 390, height: 844 }, { width: 1440, height: 900 }];
 const attribution = {
   gclid: 'synthetic-click', gbraid: 'synthetic-gbraid', wbraid: 'synthetic-wbraid',
   utm_campaign: 'phase-i-test', utm_source: 'local-test',
 };
 try {
-  for (const [slug, viewport] of routes.flatMap(slug => viewports.map(viewport => [slug, viewport]))) {
+  for (const [{ path }, viewport] of routes.flatMap(route => viewports.map(viewport => [route, viewport]))) {
+    const slug = path.split('/').filter(Boolean).at(-1);
     const context = await browser.newContext({ viewport });
     await context.route('**/*', route => new URL(route.request().url()).origin === new URL(base).origin ? route.continue() : route.abort());
     await context.addInitScript(() => {
@@ -25,7 +30,7 @@ try {
       });
     });
     const page = await context.newPage();
-    const url = new URL(`/lp/${slug}/`, base);
+    const url = new URL(path.replace(/\/$/, '') + '/', base);
     url.search = new URLSearchParams(attribution).toString();
     assert.equal((await page.goto(url.href)).status(), 200);
     assert.match((await page.locator('meta[name="robots"]').getAttribute('content')), /noindex/);
@@ -92,7 +97,7 @@ try {
   assert.equal((await page.goto(base + '/missing-phase-i-route/')).status(), 404);
   assert.equal(await page.locator('h1').textContent(), 'Page Not Found');
   await noScript.close();
-  console.log('Verified eleven Search destinations on mobile and desktop, mocked forwarding and single Zaraz phone-click delivery, preserved attribution, JavaScript-free fallback, and a true 404.');
+  console.log('Verified 29 forwarding-enabled canonicals and aliases on mobile and desktop, mocked forwarding and single Zaraz phone-click delivery, preserved attribution, JavaScript-free fallback, and a true 404.');
 } finally {
   await browser.close();
 }
