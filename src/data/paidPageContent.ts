@@ -417,7 +417,7 @@ export const paidPages: Record<string, PaidPage> = {
       headline: "Get a working key fob programmed at your vehicle",
       lead: "Replace a failed fob or get a spare without a trip to the dealership. We bring compatible fobs and programming equipment to your vehicle. Same-day service is available.",
       call: "Call Now for Key Fob Programming",
-      benefits: ["Push-to-start remotes and transponder keys", "New and spare fobs programmed at your vehicle", "Cut a matching emergency blade when needed"],
+      benefits: ["Push-to-start remotes and transponder keys", "New and spare fobs programmed at your vehicle", "Cut and program a key for your vehicle"],
       faqs: [
         ["Can you program a fob I already bought?", "We can program some customer-supplied fobs if they’re compatible with the vehicle."],
         ["Do you program push-to-start and proximity fobs?", "Yes. We supply and program compatible proximity and push-to-start fobs right at the vehicle."],
@@ -428,7 +428,7 @@ export const paidPages: Record<string, PaidPage> = {
       headline: "Programe un control nuevo donde esté su auto",
       lead: "Si su control dejó de funcionar o necesita un repuesto, llevamos controles compatibles y el equipo de programación hasta su vehículo. Ofrecemos servicio el mismo día.",
       call: "Llamar ahora para programar el control",
-      benefits: ["Controles de arranque por botón y llaves con chip", "Programación de controles nuevos y de repuesto", "Corte de llave de emergencia cuando haga falta"],
+      benefits: ["Controles de arranque por botón y llaves con chip", "Programación de controles nuevos y de repuesto", "Corte y programación de llaves para su vehículo"],
       faqs: [
         ["¿Pueden programar un control que compré?", "Podemos programar controles compatibles o suministrar un reemplazo y programarlo directamente junto al vehículo."],
         ["¿Programan controles de proximidad y de arranque por botón?", "Sí, en vehículos compatibles. También podemos suministrar un control compatible."],
