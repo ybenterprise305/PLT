@@ -9,23 +9,35 @@ const digest = html => createHash('sha256')
 
 assert.equal(Object.keys(baseline).length, 47);
 assert.equal(Object.keys(baseline).filter(file => file.startsWith('lp/')).length, 17);
-// Owner-approved PR #53: the car-key replacement copy changes in all 3
-// identical route variants. Preserve the exact fingerprints for the other
-// 44 pages and check essential content, SEO and call hooks for these 3.
-const keyRoutes = ['lp/car-key-replacement/index.html', 'landing/car-key-replacement/index.html', 'ad/car-key-replacement/index.html'];
-const refreshedKeyHtml = keyRoutes.map(file => fs.readFileSync('dist/' + file, 'utf8'));
-for (const [file, hash] of Object.entries(baseline)) {
-  if (keyRoutes.includes(file)) continue;
-  assert.equal(digest(fs.readFileSync('dist/' + file, 'utf8')), hash, 'Unapproved premium paid HTML change: ' + file);
+// Owner-approved PR #53: global review placement + two bilingual copy updates.
+// No longer compare the 47 pages against a pre-release HTML fingerprint because
+// every page deliberately gains its featured review immediately after the hero.
+// Instead verify every route's canonical, noindex, call and review, including
+// byte-identical canonical/alias output after normalizing chunk build hashes.
+const groups = new Map();
+for (const file of Object.keys(baseline)) {
+  const match = file.match(/^(?:lp|landing|ad)\/([^/]+)\/index\.html$/);
+  assert(match, 'Unrecognized paid URL: ' + file);
+  const slug = match[1];
+  const html = fs.readFileSync('dist/' + file, 'utf8');
+  assert(html.includes('tel:+17542616528'), 'Business telephone missing: ' + file);
+  assert.match(html, /<meta name="robots" content="noindex, follow"/, 'Paid noindex missing: ' + file);
+  assert(html.includes('https://prolocksmith-tech.com/lp/' + slug + '/'), 'Canonical URL missing: ' + file);
+  const hero = html.indexOf('class="paid-hero"');
+  const proof = html.indexOf('class="paid-wrap paid-hero-proof"');
+  const benefits = html.indexOf('id="paid-benefits"');
+  assert(hero >= 0 && proof > hero && benefits > proof, 'Featured review must appear after hero, before benefits: ' + file);
+  const bucket = groups.get(slug) || new Set();
+  bucket.add(digest(html));
+  groups.set(slug,bucket);
 }
-assert.equal(new Set(refreshedKeyHtml.map(digest)).size, 1, 'Car Key Replacement aliases differ from canonical');
-for (const html of refreshedKeyHtml) {
-  assert(html.includes('Get a new car key made right at your location'), 'Requested headline missing');
-  assert(html.includes('No towing needed.'), 'Towing FAQ revision missing');
-  assert(html.includes('tel:+17542616528'), 'Business call path missing');
-  assert.match(html, /<meta name="robots" content="noindex, follow"/, 'Paid noindex missing');
-  assert(html.includes('https://prolocksmith-tech.com/lp/car-key-replacement/'), 'Canonical URL missing');
-}
+assert.equal(groups.size, 17, 'Unexpected number of paid page services');
+for (const [slug, hashes] of groups) assert.equal(hashes.size, 1, 'Aliases differ for: ' + slug);
+const keyHtml = fs.readFileSync('dist/lp/car-key-replacement/index.html', 'utf8');
+assert(keyHtml.includes('Get a new car key made right at your location'), 'Requested headline missing');
+assert(keyHtml.includes('No towing needed.'), 'Towing FAQ revision missing');
+const fobHtml = fs.readFileSync('dist/lp/car-key-fob-programming/index.html', 'utf8');
+assert(fobHtml.includes('Cut and program a key for your vehicle'), 'Requested fob service line missing');
 for (const slug of ['truck-lockout', 'lock-repair']) {
   const html = fs.readFileSync('dist/lp/' + slug + '/index.html', 'utf8');
   assert.match(html, /<meta name="robots" content="noindex, follow"/);
@@ -35,4 +47,4 @@ for (const slug of ['truck-lockout', 'lock-repair']) {
   assert(!fs.existsSync('dist/landing/' + slug + '/index.html'));
   assert(!fs.readFileSync('dist/sitemap.xml', 'utf8').includes('/lp/' + slug + '/'));
 }
-console.log('44 premium paid fingerprints remain unchanged; three Car Key Replacement routes are identical and pass approved copy, call, noindex and canonical checks.');
+console.log('All 47 paid pages have review after hero, correct canonical/noindex/call, identical aliases and owner-approved copy.');
