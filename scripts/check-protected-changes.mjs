@@ -87,16 +87,19 @@ const approvedPaidImageRefresh = base === '54dafb3b9a57a3e123e975408b2f92c353fde
   && execFileSync('git', ['rev-parse', 'HEAD:src/assets/images/ppc-hero-masters'], { encoding: 'utf8' }).trim()
     === '59f129fa1bf727d2ee86a6167fa0e5adbecaf380';
 
-// Owner-approved PR #53: focused bilingual Car Key Replacement text only.
+// Owner-approved PR #53: bilingual automotive copy and featured review beneath hero across PPC pages.
 // Tied to the exact protected content blob and the production base.
 const approvedCarKeyCopy = base === 'dc840ca2210ed255a398a53c0c6144174014b531'
-  && touched.length === 2
+  && touched.length === 3
   && touched.includes('src/data/paidPageContent.ts')
   && touched.includes('src/pages/AdLandingPage.tsx')
+  && touched.includes('src/pages/paidLanding.css')
   && execFileSync('git', ['rev-parse', 'HEAD:src/data/paidPageContent.ts'], { encoding: 'utf8' }).trim()
     === 'd69e3323be90f42ff4415b1a6f79278f3a984f1b'
   && execFileSync('git', ['rev-parse', 'HEAD:src/pages/AdLandingPage.tsx'], { encoding: 'utf8' }).trim()
-    === '780988dee5141915e6b99fde2d5135eec0fc6c5e';
+    === 'f5ee9e775219f92c56b553c00decc6610b96ee56'
+  && execFileSync('git', ['rev-parse', 'HEAD:src/pages/paidLanding.css'], { encoding: 'utf8' }).trim()
+    === 'e329dc5e12e3c506ebe90263761920324f47a588';
 
 const summary = [
   '### Phase X paid-page source change gate',
@@ -106,7 +109,7 @@ const summary = [
   ...touched.map(file => '- ' + file),
   '',
   approvedCarKeyCopy
-    ? 'PASS: exact owner-approved Car Key Replacement English/Spanish copy update.'
+    ? 'PASS: exact owner-approved bilingual paid copy and featured review layout.'
     : approvedPaidImageRefresh
     ? 'PASS: exact paid image and sales-copy candidate from PR #52.'
     : approvedPremiumPaidRelease
