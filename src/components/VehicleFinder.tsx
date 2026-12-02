@@ -1,5 +1,5 @@
 import React, { useId, useMemo, useState } from 'react';
-import { ALL_MAKES, MAKE_MODELS, OTHER, UNCERTAIN, YEAR_OPTIONS, evaluateVehicle, modelsFor } from '../data/vehicleLookup';
+import { ALL_MAKES, OTHER, UNCERTAIN, YEAR_OPTIONS, evaluateVehicle, modelsFor } from '../data/vehicleLookup';
 import type { LookupResult } from '../data/vehicleLookup';
 
 type VehicleFinderProps = {
@@ -79,8 +79,8 @@ export function VehicleFinder({language='en',onLookupComplete}:VehicleFinderProp
         <span className="text-sm text-slate-600">{isEs?'No se requiere cita ni información de contacto.':'No appointment or contact form required.'}</span>
       </div>
       {result&&<div role="status" aria-live="polite" className="mt-4 rounded-lg border border-slate-300 bg-slate-50 p-4">
-        <p className="font-bold">{result.headline}</p>
-        <p className="mt-2 text-sm">{result.detail}</p>
+        <p className="font-bold">{isEs ? (result.status==='supported' ? 'Sí, podemos ayudarle con la llave de su vehículo.' : 'Llámenos para confirmar el servicio de llaves para su vehículo.') : result.headline}</p>
+        <p className="mt-2 text-sm">{isEs ? 'Atendemos la mayoría de los vehículos con corte y programación de llaves. Llámenos para confirmar las opciones para su vehículo.' : result.detail}</p>
         <a href="tel:+17542616528" className="mt-3 inline-flex min-h-12 items-center rounded-lg bg-amber-400 px-5 font-bold text-slate-950">{isEs?'Llamar ahora:':'Call now:'} (754) 261-6528</a>
       </div>}
     </div>
