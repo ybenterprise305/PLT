@@ -90,9 +90,13 @@ const approvedPaidImageRefresh = base === '54dafb3b9a57a3e123e975408b2f92c353fde
 // Owner-approved PR #53: focused bilingual Car Key Replacement text only.
 // Tied to the exact protected content blob and the production base.
 const approvedCarKeyCopy = base === 'dc840ca2210ed255a398a53c0c6144174014b531'
-  && touched.length === 1 && touched[0] === 'src/data/paidPageContent.ts'
+  && touched.length === 2
+  && touched.includes('src/data/paidPageContent.ts')
+  && touched.includes('src/pages/AdLandingPage.tsx')
   && execFileSync('git', ['rev-parse', 'HEAD:src/data/paidPageContent.ts'], { encoding: 'utf8' }).trim()
-    === 'f5e1a69ad83f05e335965b7a921c310c76e33cd8';
+    === '1664367c19e64f0055d37492749d049be7bb708f'
+  && execFileSync('git', ['rev-parse', 'HEAD:src/pages/AdLandingPage.tsx'], { encoding: 'utf8' }).trim()
+    === '780988dee5141915e6b99fde2d5135eec0fc6c5e';
 
 const summary = [
   '### Phase X paid-page source change gate',
