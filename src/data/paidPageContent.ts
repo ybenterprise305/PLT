@@ -31,7 +31,7 @@ export const paidPages: Record<string, PaidPage> = {
   },
   "lock-repair": {
     intent: "planned",
-    alt: ["Locksmith testing the lever on a closed interior door", "Cerrajera probando la manija de una puerta interior cerrada"],
+    alt: ["Locksmith testing the lever on a closed interior door", "Cerrajero probando la manija de una puerta interior cerrada"],
     reviews: ["Liad Mizrachi", "Leilani Winterdaal"],
     en: {
       headline: "Get your door locking properly again",
@@ -195,7 +195,7 @@ export const paidPages: Record<string, PaidPage> = {
   },
   "emergency-locksmith": {
     intent: "urgent",
-    alt: ["Mobile locksmith arriving with a tool case and greeting a customer on the porch", "Cerrajera móvil llegando con un maletín y saludando a una clienta en la entrada"],
+    alt: ["Mobile locksmith carrying a tool case to a front door", "Cerrajero móvil llegando a una puerta principal con un maletín de herramientas"],
     reviews: ["orgest gjyli", "ButterCup"],
     en: {
       headline: "Need a mobile locksmith now?",
@@ -357,7 +357,7 @@ export const paidPages: Record<string, PaidPage> = {
   },
   "safe-lockout": {
     intent: "urgent",
-    alt: ["Locksmith discussing a closed safe with a customer", "Cerrajera conversando con un cliente junto a una caja fuerte cerrada"],
+    alt: ["Locksmith kneeling beside a closed safe", "Cerrajero arrodillado junto a una caja fuerte cerrada"],
     reviews: ["Liad Mizrachi", "Mia Pesa"],
     en: {
       headline: "Locked out of your safe? Get help on site.",
