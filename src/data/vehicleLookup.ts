@@ -131,8 +131,8 @@ const AMBIGUOUS_POWERTRAIN: Record<string, readonly string[]> = {
   Honda:["Clarity"], Hyundai:["Ioniq"], Jeep:["Avenger"], Mini:["Countryman"],
   Volvo:["XC40"], Dodge:["Charger Daytona"],
 };
-const DEFAULT_DETAIL = "We cut and program compatible keys at your location. Call to confirm the right key and availability.";
-const CHECK_DETAIL = "Call to confirm the key type and programming options for your exact vehicle.";
+const DEFAULT_DETAIL = "We cut and program compatible keys at your location. Call now for more information and to get a technician on the way.";
+const CHECK_DETAIL = "Call now for more information so we can confirm the best key solution for your vehicle.";
 
 function normalized(value: string) {
   return value.trim().replace(/\s+/g, " ").slice(0, 100);
@@ -170,5 +170,5 @@ export function evaluateVehicle(selection: VehicleSelection, { manual = false } 
   if (category !== "mainstream") {
     return { status: "check", category, vehicle, parts, headline: "Call to confirm key service for " + vehicle + ".", detail: CHECK_DETAIL };
   }
-  return { status: "supported", category, vehicle, parts, headline: "We can help with key options for your " + vehicle + ".", detail: DEFAULT_DETAIL };
+  return { status: "supported", category, vehicle, parts, headline: "Yes — we can help make a key for your " + vehicle + ".", detail: DEFAULT_DETAIL };
 }

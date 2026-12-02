@@ -18,10 +18,10 @@ const labels = {
     title: 'Can we make a key for your vehicle?',
     intro: 'We make keys for most vehicle years, makes and models.',
     check: 'Check my vehicle', call: 'Call now', privacy: 'No contact information needed.',
-    supported: 'We can help with key options for this vehicle.',
-    confirm: 'Call to confirm key service for this vehicle.',
-    supportedDetail: 'We cut and program compatible keys at your location. Call to confirm the right key and availability.',
-    confirmDetail: 'Our team can check the key type and programming options for your vehicle.',
+    supported: 'Yes — we can help make a key for your ',
+    confirm: 'Call now for more information about key service for your vehicle.',
+    supportedDetail: 'We cut and program compatible keys at your location. Call now for more information and to get a technician on the way.',
+    confirmDetail: 'Our team can confirm the best key solution for your vehicle.',
   },
   es: {
     year: 'Año', make: 'Marca', model: 'Modelo', yearSearch: 'Busque el año',
@@ -31,10 +31,10 @@ const labels = {
     title: '¿Hacemos una llave para su vehículo?',
     intro: 'Hacemos llaves para la mayoría de los años, marcas y modelos.',
     check: 'Consultar servicio', call: 'Llamar ahora', privacy: 'No se requieren datos de contacto.',
-    supported: 'Podemos ayudarle con opciones de llaves para este vehículo.',
-    confirm: 'Llámenos para confirmar el servicio de llaves para este vehículo.',
-    supportedDetail: 'Cortamos y programamos llaves compatibles en su ubicación. Llame para confirmar la llave adecuada y la disponibilidad.',
-    confirmDetail: 'Nuestro equipo puede revisar el tipo de llave y las opciones de programación para su vehículo.',
+    supported: 'Sí. Podemos hacer una llave para su ',
+    confirm: 'Llame ahora para obtener más información sobre el servicio de llaves para su vehículo.',
+    supportedDetail: 'Cortamos y programamos llaves compatibles en su ubicación. Llame ahora para obtener más información y enviar a un técnico.',
+    confirmDetail: 'Nuestro equipo puede confirmar la mejor solución para la llave de su vehículo.',
   },
 };
 
@@ -186,8 +186,17 @@ export function VehicleFinder({ language = 'en', onLookupComplete }: VehicleFind
       </div>
       <div role="status" aria-live="polite" aria-atomic="true">
         {result && <div className="mt-4 rounded-lg border border-slate-300 bg-slate-50 p-4 wrap-anywhere">
-          <p className="font-bold">{result.status === 'supported' ? text.supported : text.confirm}</p>
-          <p className="mt-1 text-sm">{result.parts.map(display).join(' · ')}</p>
+          {result.status === 'supported' ? (
+            <div className="flex items-center gap-3">
+              <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-full bg-green-100 text-3xl font-bold text-green-800">✓</span>
+              <p className="text-lg font-bold">{text.supported}{result.vehicle}.</p>
+            </div>
+          ) : (
+            <>
+              <p className="font-bold">{text.confirm}</p>
+              <p className="mt-1 text-sm">{result.parts.map(display).join(' · ')}</p>
+            </>
+          )}
           <p className="mt-2 text-base">{result.status === 'supported' ? text.supportedDetail : text.confirmDetail}</p>
           <a href="tel:+17542616528" className="mt-3 inline-flex min-h-12 flex-wrap items-center gap-2 rounded-lg bg-amber-400 px-4 font-bold text-slate-950 focus-visible:outline-2 focus-visible:outline-blue-700">
             {text.call} <span>(754) 261-6528</span>

@@ -96,8 +96,8 @@ try {
     assert.equal(await page.getByRole('option', { name: 'Civic', exact: true }).count(), 0);
     await choose(model, 'Camry', 'cam');
     await activate(check);
-    await result.getByText('2022 · Toyota · Camry', { exact: true }).waitFor();
-    assert.match(await result.innerText(), /We can help with key options/);
+    await result.getByText('Yes — we can help make a key for your 2022 Toyota Camry.', { exact: true }).waitFor();
+    assert.equal(await result.getByText('✓', { exact: true }).count(), 1);
     assert.equal(await result.getByRole('link', { name: /Call now/ }).getAttribute('href'), 'tel:+17542616528');
     if (optionalAxe) {
       await page.addScriptTag({ path: optionalAxe });
@@ -116,7 +116,7 @@ try {
     assert.equal((await result.textContent()).trim(), '');
     await choose(model, 'F-150 Lightning', 'light');
     await activate(check);
-    assert.match(await result.innerText(), /Call to confirm/);
+    assert.match(await result.innerText(), /Call now for more information/);
 
     await choose(make, 'Other (type)', 'other');
     await page.getByLabel('Type make').fill('BYD');
@@ -124,24 +124,24 @@ try {
     await page.getByLabel('Type model').fill('Atto 3');
     await activate(check);
     assert.match(await result.innerText(), /BYD · Atto 3/);
-    assert.match(await result.innerText(), /Call to confirm/);
+    assert.match(await result.innerText(), /Call now for more information/);
 
     await choose(make, 'Honda', 'hon');
     assert.equal(await page.getByLabel('Type make').count(), 0);
     await choose(model, 'Civic', 'civ');
     await choose(year, 'I’m not sure', 'not sure');
     await activate(check);
-    assert.match(await result.innerText(), /Call to confirm/);
+    assert.match(await result.innerText(), /Call now for more information/);
     await choose(year, '1999 or older', '1999');
     await choose(make, 'I’m not sure', 'not sure');
     await choose(model, 'I’m not sure', 'not sure');
     await activate(check);
-    assert.match(await result.innerText(), /Call to confirm/);
+    assert.match(await result.innerText(), /Call now for more information/);
 
     await activate(page.getByRole('button', { name: 'Español' }));
     assert.equal(await page.locator('html').getAttribute('lang'), 'es');
     assert.equal(await page.getByRole('combobox', { name: 'Año' }).inputValue(), '1999 o anterior');
-    assert.match(await result.innerText(), /Llámenos para confirmar/);
+    assert.match(await result.innerText(), /Llame ahora para obtener más información/);
     await activate(make);
     await make.fill('toy');
     await make.press('ArrowDown');
