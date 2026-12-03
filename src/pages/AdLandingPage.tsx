@@ -16,14 +16,6 @@ interface AdLandingPageProps {
   onNavigate: (path: string) => void;
 }
 
-// Include each destination used by the Search ads or their sitelinks.
-const trackedSearchPages = new Set([
-  'car-lockout', 'house-lockout', 'car-key-replacement',
-  'lost-car-keys', 'car-key-fob-programming', 'emergency-locksmith',
-  'truck-lockout', 'lock-repair', 'lock-rekeying', 'lock-change',
-  'deadbolt-installation',
-]);
-
 const reviewByAuthor = new Map(FEATURED_REVIEWS.map(review => [review.author, review]));
 const reviewLabelsEs: Record<string, string> = {
   'Vehicle lockout': 'Apertura de auto',
@@ -57,14 +49,14 @@ function ReviewCard({ review, isSpanish }: { review: CustomerReview; isSpanish: 
 export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
   const { isSpanish } = useLanguage();
   const [forwardingNumber, setForwardingNumber] = useState<{ display: string; tel: string }>();
-  const trackWebsiteCalls = trackedSearchPages.has(slug);
+  const campaign = getAdCampaignBySlug(slug);
+  const item = paidPages[slug];
+  const trackWebsiteCalls = Boolean(campaign && item);
   useEffect(() => {
     if (trackWebsiteCalls) return watchSearchWebsiteCallNumber(setForwardingNumber);
   }, [trackWebsiteCalls]);
   const displayNumber = trackWebsiteCalls && forwardingNumber ? forwardingNumber.display : PHONE;
   const phoneLink = trackWebsiteCalls && forwardingNumber ? forwardingNumber.tel : TEL;
-  const campaign = getAdCampaignBySlug(slug);
-  const item = paidPages[slug];
   if (!campaign || !item) return <NotFoundPage onNavigate={onNavigate} />;
 
   const copy = isSpanish ? item.es : item.en;
