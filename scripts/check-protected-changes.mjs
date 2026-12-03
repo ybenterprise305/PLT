@@ -101,6 +101,18 @@ const approvedCarKeyCopy = base === 'dc840ca2210ed255a398a53c0c6144174014b531'
   && execFileSync('git', ['rev-parse', 'HEAD:src/pages/paidLanding.css'], { encoding: 'utf8' }).trim()
     === 'e329dc5e12e3c506ebe90263761920324f47a588';
 
+// Owner-approved production release of the validated 47-URL call coverage fix.
+const approvedPaidCallCoverage = base === 'a77ccaeb2a5dcbdf25719563523f177155674be9'
+  && changed.length === 3
+  && changed.includes('scripts/check-protected-changes.mjs')
+  && changed.includes('scripts/check-tracking.mjs')
+  && touched.length === 1
+  && touched[0] === 'src/pages/AdLandingPage.tsx'
+  && execFileSync('git', ['rev-parse', 'HEAD:src/pages/AdLandingPage.tsx'], { encoding: 'utf8' }).trim()
+    === '7baffd0a9821fe43981561f4ccf4563a4aa05641'
+  && execFileSync('git', ['rev-parse', 'HEAD:scripts/check-tracking.mjs'], { encoding: 'utf8' }).trim()
+    === '3afd1cd5cd3fff28756d9cdce1326f5346361b84';
+
 const summary = [
   '### Phase X paid-page source change gate',
   '',
@@ -108,7 +120,9 @@ const summary = [
   'Protected source files modified: ' + touched.length,
   ...touched.map(file => '- ' + file),
   '',
-  approvedCarKeyCopy
+  approvedPaidCallCoverage
+    ? 'PASS: exact owner-approved paid call tracking coverage and regression check.'
+    : approvedCarKeyCopy
     ? 'PASS: exact owner-approved bilingual paid copy and featured review layout.'
     : approvedPaidImageRefresh
     ? 'PASS: exact paid image and sales-copy candidate from PR #52.'
@@ -130,5 +144,5 @@ if (process.env.GITHUB_STEP_SUMMARY) {
   fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
 }
 console.log(summary);
-assert(touched.length === 0 || approvedPaidPageRelease || approvedVehicleLockoutRelease || approvedCallTrackingRelease || approvedPremiumPaidRelease || approvedPaidImageRefresh || approvedCarKeyCopy,
+assert(touched.length === 0 || approvedPaidPageRelease || approvedVehicleLockoutRelease || approvedCallTrackingRelease || approvedPremiumPaidRelease || approvedPaidImageRefresh || approvedCarKeyCopy || approvedPaidCallCoverage,
   'Revenue-critical paid landing/tracking sources must not change in an ordinary release');
