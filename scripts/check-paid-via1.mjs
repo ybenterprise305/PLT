@@ -79,6 +79,9 @@ for (const [pagePath, headline, cta, faq] of requiredLocalCopy) {
   assert(html.includes(faq), 'Incorrect local FAQ on ' + pagePath);
   if (pagePath === '/lp/coral-springs/') {
     assert(html.includes('data-paid-intent="planned"'), 'General page must not inherit emergency-only intent');
+    assert(html.includes('Need a locksmith in Coral Springs?'), 'General final CTA must not be residential-only');
+    assert(html.includes('Based in Coral Springs'), 'Coral Springs base messaging missing');
+    assert(!html.includes('Mobile locksmith service in Coral Springs since 2000.'), 'Avoid implying local service history not independently verified');
     assert(!html.includes('Call Now for Emergency Locksmith Service'), 'General page inherited emergency CTA');
   }
 }
