@@ -6,6 +6,7 @@ import { LocalizedA } from '../components/LocalizedA';
 import { useLanguage } from '../context/LanguageContext';
 import { getAdCampaignBySlug } from '../data/adLandingPagesData';
 import { paidPages } from '../data/paidPageContent';
+import { getLocalPaidPage } from '../data/localPaidPages';
 import { FEATURED_REVIEWS, GOOGLE_MAPS_REVIEWS_URL } from '../data/customerReviews';
 import type { CustomerReview } from '../data/customerReviews';
 import { trackPhoneClick, watchSearchWebsiteCallNumber } from '../utils/analytics';
@@ -49,8 +50,10 @@ function ReviewCard({ review, isSpanish }: { review: CustomerReview; isSpanish: 
 export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
   const { isSpanish } = useLanguage();
   const [forwardingNumber, setForwardingNumber] = useState<{ display: string; tel: string }>();
-  const campaign = getAdCampaignBySlug(slug);
-  const item = paidPages[slug];
+  const local = getLocalPaidPage(slug);
+  const serviceSlug = local?.serviceSlug ?? slug;
+  const campaign = getAdCampaignBySlug(serviceSlug);
+  const item = paidPages[serviceSlug];
   const trackWebsiteCalls = Boolean(campaign && item);
   useEffect(() => {
     if (trackWebsiteCalls) return watchSearchWebsiteCallNumber(setForwardingNumber);
@@ -59,23 +62,25 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
   const phoneLink = trackWebsiteCalls && forwardingNumber ? forwardingNumber.tel : TEL;
   if (!campaign || !item) return <NotFoundPage onNavigate={onNavigate} />;
 
-  const copy = isSpanish ? item.es : item.en;
-  const pagePath = '/lp/' + slug;
-  const keyReplacement = slug === 'car-key-replacement';
+  const defaultCopy = isSpanish ? item.es : item.en;
+  const copy = local ? { ...defaultCopy, ...(isSpanish ? local.es : local.en) } : defaultCopy;
+  const pagePath = local?.path ?? '/lp/' + slug;
+  const keyReplacement = serviceSlug === 'car-key-replacement';
   const urgent = item.intent === 'urgent';
-  const vehicleKeys = item.intent === 'automotive' && slug !== 'ignition-repair';
+  const vehicleKeys = item.intent === 'automotive' && serviceSlug !== 'ignition-repair';
   const reviews = item.reviews.map(author => reviewByAuthor.get(author)).filter(review => review !== undefined);
   const heroReview = reviews[0];
   const lowerReviews = heroReview ? reviews.slice(1) : reviews;
-  const heroImage = "/ppc-images/" + slug + "-v2";
-  const cityLine = isSpanish
-    ? 'Servicio móvil en Miami-Dade, Broward y Palm Beach desde 2000.'
-    : 'Mobile service in Miami-Dade, Broward and Palm Beach since 2000.';
+  const heroImage = "/ppc-images/" + serviceSlug + "-v2";
+  const cityLine = local
+    ? (isSpanish ? 'Cerrajería móvil en Coral Springs desde 2000.' : 'Mobile locksmith service in Coral Springs since 2000.')
+    : (isSpanish ? 'Servicio móvil en Miami-Dade, Broward y Palm Beach desde 2000.' : 'Mobile service in Miami-Dade, Broward and Palm Beach since 2000.');
   const trackCall = (ctaLocation: string) => trackPhoneClick({
     ctaLocation,
     pagePath,
-    campaignSlug: slug,
-    serviceCategory: campaign.serviceId,
+    campaignSlug: serviceSlug,
+    citySlug: local?.citySlug,
+    serviceCategory: local?.serviceCategory ?? campaign.serviceId,
   });
   const callButton = (location: string) => (
     <a href={phoneLink} onClick={() => trackCall(location)} data-paid-cta={location} className="paid-call">
@@ -87,7 +92,7 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
     : ['Transponder keys', 'Remote-head keys', 'Smart keys', 'Proximity keys', 'Key fobs'];
 
   return (
-    <div className="paid-page" data-paid-intent={item.intent}>
+    <div className="paid-page" data-paid-intent={item.intent} data-paid-city={local?.citySlug ?? ''}>
       <SEOHead title={copy.headline + ' | Pro Locksmith Tech'} description={copy.lead} canonicalPath={pagePath} noIndex={true} />
       <a href="#paid-main" className="paid-skip">{isSpanish ? 'Ir al contenido' : 'Skip to content'}</a>
       <header className="paid-header">
@@ -105,7 +110,7 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
         <section className="paid-hero">
           <div className="paid-wrap paid-hero-grid">
             <div>
-              <p className="paid-eyebrow">{isSpanish ? 'Cerrajería móvil · Sur de Florida' : 'Mobile locksmith · South Florida'}</p>
+              <p className="paid-eyebrow">{local ? (isSpanish ? 'Cerrajería móvil · Coral Springs' : 'Mobile locksmith · Coral Springs') : (isSpanish ? 'Cerrajería móvil · Sur de Florida' : 'Mobile locksmith · South Florida')}</p>
               <h1>{copy.headline}</h1>
               <p className="paid-lead">{copy.lead}</p>
               {callButton('ppc_hero_call')}
