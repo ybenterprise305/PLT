@@ -67,6 +67,8 @@ jobs:
           node scripts/check-tracking.mjs
           node scripts/check-paid-premium-browser.mjs
           node scripts/check-phase-viii.mjs
+      - name: Read-only live PPC speed sweep (17 pages, mobile and desktop)
+        run: node scripts/audit-live-ppc-speed.mjs
       - name: Upload CI quality evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -75,6 +77,8 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
           path: |
+            reports/ppc-live-speed.json
+            reports/ppc-live-speed.md
             reports/phase-x-quality.json
             reports/phase-xiii-acceptance.json
             src/generated/technical-seo-report.json
