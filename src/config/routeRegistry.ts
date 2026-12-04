@@ -5,6 +5,7 @@ import { getNeighborhoods, neighborhoodPath } from '../data/neighborhoods';
 import { BLOG_POSTS } from '../data/blogData';
 import { LOCKSMITH_TIPS_DATA } from '../data/locksmithTipsData';
 import { AD_CAMPAIGNS } from '../data/adLandingPagesData';
+import { LOCAL_PAID_PAGES } from '../data/localPaidPages';
 import { canonicalSitePath } from '../utils/paths';
 
 interface RouteDefinition {
@@ -83,6 +84,16 @@ export function getRouteRegistry() {
         language: 'en', indexable: false, sitemap: false, canonical, alternates: null,
       });
     }
+  }
+  // City-specific PPC routes are explicit and canonical-only; never publish
+  // dynamic combinations or add paid pages to organic discovery.
+  for (const variant of LOCAL_PAID_PAGES) {
+    records.push({
+      path: variant.path, page: 'AdLandingPage', slug: variant.path.slice('/lp/'.length),
+      type: 'paid', parent: null, source: 'localPaidPages', status: 200,
+      language: 'en', indexable: false, sitemap: false,
+      canonical: SITE + canonicalSitePath(variant.path), alternates: null,
+    });
   }
   return records;
 }
