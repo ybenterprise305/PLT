@@ -8,8 +8,8 @@ const captures = process.env.PAID_CAPTURE_DIR;
 const axe = process.env.PAID_AXE_PATH;
 const inventory = JSON.parse(await readFile('src/generated/build-seo-inventory.json', 'utf8'));
 const routes = inventory.pages.filter(page => page.type === 'paid');
-assert.equal(routes.length, 47);
-assert.equal(routes.filter(page => page.path.startsWith('/lp/')).length, 17);
+assert.equal(routes.length, 52);
+assert.equal(routes.filter(page => page.path.startsWith('/lp/')).length, 22);
 if (captures) await mkdir(captures, { recursive: true });
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE });
 try {
