@@ -1,3 +1,4 @@
+import { PhoneText } from '../components/WebsitePhone';
 import { ServiceCallPanel } from '../components/ServiceCallPanel';
 import { PAYMENT_METHODS } from '../config/business';
 import { CompletedWorkLink } from '../components/CompletedWorkLink';
@@ -133,7 +134,7 @@ export function ServiceDetailPage({ slug, onNavigate }: ServiceDetailPageProps) 
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3.5 px-6 min-h-[48px] rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-400 text-slate-950 font-black text-sm uppercase tracking-wider shadow-lg transition-transform hover:scale-[1.02] cursor-pointer"
                 >
                   <Phone className="w-4 h-4 fill-current" />
-                  <span>{isSpanish ? 'Llamar Ahora: (754) 261-6528' : 'Call Now: +1 754-261-6528'}</span>
+                  <span><PhoneText>{isSpanish ? 'Llamar Ahora: (754) 261-6528' : 'Call Now: +1 754-261-6528'}</PhoneText></span>
                 </LocalizedA>
 
                 
@@ -270,7 +271,7 @@ export function ServiceDetailPage({ slug, onNavigate }: ServiceDetailPageProps) 
               onClick={() => trackPhoneClick({ ctaLocation: 'service_preparation_call', pagePath: `/services/${service.slug}` })}
               className="mt-6 inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-amber-400 px-5 py-3 font-bold text-slate-950 hover:bg-amber-300 sm:w-auto">
               <Phone className="h-5 w-5" aria-hidden="true" />
-              {isSpanish ? 'Llamar al (754) 261-6528' : 'Call (754) 261-6528'}
+              <PhoneText>{isSpanish ? 'Llamar al (754) 261-6528' : 'Call (754) 261-6528'}</PhoneText>
             </LocalizedA>
           </section>
         )}
@@ -307,7 +308,7 @@ export function ServiceDetailPage({ slug, onNavigate }: ServiceDetailPageProps) 
           <div className="space-y-4">
             {serviceFaqs.map((item, i) => <article className="rounded-xl border border-slate-800 bg-slate-900 p-5" key={i}>
               <h3 className="mb-2 text-lg font-bold text-white">{item.question}</h3>
-              <p className="text-base leading-7 text-slate-300">{item.answer}</p>
+              <p className="text-base leading-7 text-slate-300"><PhoneText>{item.answer}</PhoneText></p>
             </article>)}
           </div>
         </section>
@@ -336,7 +337,7 @@ export function ServiceDetailPage({ slug, onNavigate }: ServiceDetailPageProps) 
               className="w-full sm:w-auto px-8 py-3.5 min-h-[48px] justify-center bg-amber-500 hover:bg-amber-400 active:bg-amber-400 text-slate-950 font-black text-base rounded-xl shadow-lg transition-transform hover:scale-105 flex items-center gap-2 cursor-pointer"
             >
               <Phone className="w-4 h-4 fill-current" />
-              <span>{isSpanish ? 'Llamar +1 754-261-6528' : 'Call +1 754-261-6528'}</span>
+              <span><PhoneText>{isSpanish ? 'Llamar +1 754-261-6528' : 'Call +1 754-261-6528'}</PhoneText></span>
             </LocalizedA>
             
           </div>

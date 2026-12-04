@@ -1,3 +1,4 @@
+import { PhoneText } from '../components/WebsitePhone';
 import React from 'react';
 import { Shield, Phone, Mail } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
@@ -104,7 +105,7 @@ export function PrivacyPolicyPage({ onNavigate:_onNavigate }:{onNavigate:(path:s
         <section className="space-y-3 border-t border-slate-800 pt-6">
           <h2 className="font-heading text-xl font-bold text-white">10. Contact</h2>
           <p>For privacy questions or data requests, contact Pro Locksmith Tech LLC:</p>
-          <p className="flex flex-wrap items-center gap-2"><Phone className="h-4 w-4 text-amber-400"/><LocalizedA href="tel:+17542616528" className="font-semibold text-amber-300 underline">(754) 261-6528</LocalizedA></p>
+          <p className="flex flex-wrap items-center gap-2"><Phone className="h-4 w-4 text-amber-400"/><LocalizedA href="tel:+17542616528" className="font-semibold text-amber-300 underline"><PhoneText>(754) 261-6528</PhoneText></LocalizedA></p>
           <p className="flex flex-wrap items-center gap-2"><Mail className="h-4 w-4 text-amber-400"/><LocalizedA href="mailto:prolocksmithtech@gmail.com" className="text-amber-300 underline">prolocksmithtech@gmail.com</LocalizedA></p>
           <p>See our <LocalizedA href="/terms" className="text-amber-300 underline">Terms of Service</LocalizedA> for dispatch terms, service risks and legal limitations.</p>
         </section>

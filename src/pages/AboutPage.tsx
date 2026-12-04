@@ -1,3 +1,4 @@
+import { PhoneText } from '../components/WebsitePhone';
 import React from 'react';
 import { 
   ShieldCheck, 
@@ -68,7 +69,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                   className="inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm uppercase tracking-wider shadow-lg transition-transform hover:scale-[1.02]"
                 >
                   <Phone className="w-4 h-4 fill-current" />
-                  <span>{isSpanish ? 'Llamar: +1 754-261-6528' : 'Call +1 754-261-6528'}</span>
+                  <span><PhoneText>{isSpanish ? 'Llamar: +1 754-261-6528' : 'Call +1 754-261-6528'}</PhoneText></span>
                 </LocalizedA>
 
                 
@@ -211,7 +212,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               href="tel:+17542616528"
               className="px-8 py-3.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm rounded-xl shadow-lg transition-transform hover:scale-105"
             >
-              <span>{isSpanish ? 'Llamar: (754) 261-6528' : 'Call (754) 261-6528'}</span>
+              <span><PhoneText>{isSpanish ? 'Llamar: (754) 261-6528' : 'Call (754) 261-6528'}</PhoneText></span>
             </LocalizedA>
             <LocalizedA href="/contact"
               className="px-6 py-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm rounded-xl border border-slate-700 transition-colors cursor-pointer inline-block text-center"

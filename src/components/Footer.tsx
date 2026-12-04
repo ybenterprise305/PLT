@@ -1,5 +1,6 @@
+import { PhoneText } from './WebsitePhone';
 import { Phone } from 'lucide-react';
-import { PHONE, TEL, VERIFIED_PROFILES } from '../config/business';
+import { TEL, VERIFIED_PROFILES } from '../config/business';
 import { useLanguage } from '../context/LanguageContext';
 import { counties, services } from '../generated/navigation';
 import { trackPhoneClick } from '../utils/analytics';
@@ -31,7 +32,7 @@ export function Footer() {
               : 'Mobile locksmith service for vehicles, homes and businesses across South Florida since 2000. Available 24 hours.'}</p>
             <LocalizedA href={TEL} className="plt-text-link"
               onClick={() => trackPhoneClick({ ctaLocation: 'footer_call_link', pagePath: window.location.pathname })}>
-              <Phone size={16} className="mr-2" aria-hidden="true" />{PHONE}
+              <Phone size={16} className="mr-2" aria-hidden="true" /><PhoneText />
             </LocalizedA>
             <SocialLinks variant="footer" />
           </div>

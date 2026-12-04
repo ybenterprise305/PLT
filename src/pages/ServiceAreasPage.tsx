@@ -1,8 +1,9 @@
+import { PhoneText } from '../components/WebsitePhone';
 import { useState } from 'react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { LocalizedA } from '../components/LocalizedA';
 import { SEOHead } from '../components/SEOHead';
-import { PAYMENT_METHODS, PHONE, TEL } from '../config/business';
+import { PAYMENT_METHODS, TEL } from '../config/business';
 import { useLanguage } from '../context/LanguageContext';
 import { availabilityLocalities, coverageMatches } from '../data/coverageLookup';
 import { countyServiceContent } from '../data/localServiceContent';
@@ -47,7 +48,7 @@ export function ServiceAreasPage() {
         <p className="mt-3 text-sm text-slate-300">{es ? `Aceptamos ${PAYMENT_METHODS.es}.` : `We accept ${PAYMENT_METHODS.en}.`}</p>
         <LocalizedA href={TEL} onClick={() => trackPhoneClick({ ctaLocation: 'service_areas_hero_call', pagePath: es ? '/es/service-areas' : '/service-areas' })}
           className="mt-5 inline-flex min-h-12 items-center rounded-xl bg-amber-400 px-5 py-3 font-bold text-slate-950 hover:bg-amber-300">
-          {es ? 'Llame al ' : 'Call '}{PHONE}
+          {es ? 'Llame al ' : 'Call '}<PhoneText />
         </LocalizedA>
       </section>
 
@@ -107,7 +108,7 @@ export function ServiceAreasPage() {
       {!count && <p className="text-slate-300">
         {es ? '¿No encuentra su localidad? Atendemos comunidades en todo el sur de Florida. ' : 'Don’t see your community listed? We serve communities throughout South Florida. '}
         <LocalizedA href={TEL} className="font-semibold text-amber-300 underline">
-          {es ? 'Llame al ' : 'Call '}{PHONE}
+          {es ? 'Llame al ' : 'Call '}<PhoneText />
         </LocalizedA>
       </p> }
     </div>

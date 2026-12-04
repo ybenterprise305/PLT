@@ -1,8 +1,9 @@
+import { PhoneText } from '../components/WebsitePhone';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { CityLocalInformation } from '../components/CityLocalInformation';
 import { LocalizedA } from '../components/LocalizedA';
 import { SEOHead } from '../components/SEOHead';
-import { PHONE, TEL } from '../config/business';
+import { TEL } from '../config/business';
 import { useLanguage } from '../context/LanguageContext';
 import { countyServiceContent, getLocalGuide, getLocalHelp, localServiceLabels, nearbyServiceAreas } from '../data/localServiceContent';
 import { availabilityLocalities } from '../data/coverageLookup';
@@ -62,7 +63,7 @@ export function LocationDetailPage({ slug, onNavigate }: RouteProps) {
         </p>
         <LocalizedA href={TEL} onClick={() => trackPhoneClick({ ctaLocation: lead, pagePath: es ? '/es' + path : path })}
           className="mt-5 inline-flex min-h-12 items-center rounded-xl bg-amber-400 px-5 py-3 font-bold text-slate-950 hover:bg-amber-300">
-          {es ? 'Llame al ' : 'Call '}{PHONE}
+          {es ? 'Llame al ' : 'Call '}<PhoneText />
         </LocalizedA>
       </section>
 
@@ -122,7 +123,7 @@ export function LocationDetailPage({ slug, onNavigate }: RouteProps) {
             <ul className="mt-2 columns-2 gap-5 text-slate-200 sm:columns-3">
               {availabilityLocalities(county.slug).map(name => <li key={name} className="mb-2 break-inside-avoid">{name}</li>)}
             </ul>
-            <LocalizedA href={TEL} className={linkStyle}>{es ? 'Solicitar servicio · ' : 'Call for locksmith service · '}{PHONE}</LocalizedA>
+            <LocalizedA href={TEL} className={linkStyle}>{es ? 'Solicitar servicio · ' : 'Call for locksmith service · '}<PhoneText /></LocalizedA>
           </details>
         </section>
       )}

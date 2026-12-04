@@ -1,3 +1,4 @@
+import { PhoneText } from '../components/WebsitePhone';
 import React from 'react';
 import { MapPin, KeyRound, Globe, Phone, FileText, ChevronRight, BookOpen, Megaphone } from 'lucide-react';
 import { SERVICES_DATA } from '../data/servicesData';
@@ -216,7 +217,7 @@ export function SitemapPage({ onNavigate }: SitemapPageProps) {
         <div className="text-center p-6 bg-slate-950 rounded-2xl border border-slate-800 text-xs text-slate-400">
           Need immediate service or have a question? Call Pro Locksmith Tech directly at{' '}
           <LocalizedA href="tel:+17542616528" className="text-amber-400 font-bold hover:underline">
-            +1 754-261-6528
+            <PhoneText>+1 754-261-6528</PhoneText>
           </LocalizedA>
         </div>
       </div>

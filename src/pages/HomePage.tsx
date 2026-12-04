@@ -1,8 +1,9 @@
+import { PhoneText } from '../components/WebsitePhone';
 import { CompletedWorkLink } from '../components/CompletedWorkLink';
 import { StructuredData } from '../components/StructuredData';
 import { siteIdentity } from '../utils/structuredData';
 import { homeVan } from '../assets/images/vanImages';
-import { PAYMENT_METHODS, PHONE, TEL } from '../config/business';
+import { PAYMENT_METHODS, TEL } from '../config/business';
 import React from 'react';
 import { Phone, Car, Home, Building2, KeyRound, ArrowRight, Clock, MapPin, ShieldCheck } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
@@ -52,7 +53,7 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
             <LocalizedA href={TEL} onClick={() => call('homepage_hero_call')}
               className="inline-flex min-h-[58px] w-full items-center justify-center gap-3 rounded-xl bg-amber-400 px-6 py-4 text-lg font-extrabold text-slate-950 shadow-lg hover:bg-amber-300 sm:w-auto">
               <Phone className="h-6 w-6" aria-hidden="true" />
-              {isSpanish ? 'LLAME AHORA' : 'CALL NOW'} · {PHONE}
+              {isSpanish ? 'LLAME AHORA' : 'CALL NOW'} · <PhoneText />
             </LocalizedA>
             <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-300">
               <span className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-amber-400" />{isSpanish ? 'Servicio móvil' : 'Mobile service'}</span>
@@ -183,13 +184,13 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
           ].map(item => (
             <article key={item.question} className="plt-paper-card rounded-xl border p-5">
               <h3 className="text-lg font-bold text-white">{item.question}</h3>
-              <p className="mt-2 text-base leading-7 text-slate-300">{item.answer}</p>
+              <p className="mt-2 text-base leading-7 text-slate-300"><PhoneText>{item.answer}</PhoneText></p>
             </article>
           ))}
         </div>
         <div className="mt-7 text-center">
           <LocalizedA href={TEL} onClick={() => call('homepage_faq_call')} className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-amber-400 px-6 py-3 font-extrabold text-slate-950 hover:bg-amber-300">
-            <Phone className="h-5 w-5" aria-hidden="true" />{isSpanish ? 'Llamar ahora' : 'Call for Locksmith Help'} · {PHONE}
+            <Phone className="h-5 w-5" aria-hidden="true" />{isSpanish ? 'Llamar ahora' : 'Call for Locksmith Help'} · <PhoneText />
           </LocalizedA>
         </div>
         </div>
@@ -266,7 +267,7 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
               </LocalizedA>
               <LocalizedA href={TEL} onClick={() => call('homepage_south_florida_coverage_call')}
                 className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-amber-400 px-5 py-3 text-center font-extrabold text-slate-950 hover:bg-amber-300">
-                <Phone className="h-4 w-4" aria-hidden="true" />{isSpanish ? 'Llamar para servicio el mismo día' : 'Call for Same-Day Service'} · {PHONE}
+                <Phone className="h-4 w-4" aria-hidden="true" />{isSpanish ? 'Llamar para servicio el mismo día' : 'Call for Same-Day Service'} · <PhoneText />
               </LocalizedA>
             </div>
           </div>
@@ -292,7 +293,7 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
             <p className="text-base font-semibold text-amber-300">{isSpanish ? 'Atención disponible las 24 horas' : 'Available 24 hours a day'}</p>
             <LocalizedA href={TEL} onClick={() => call('homepage_mid_call')}
               className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-amber-400 px-5 py-3 text-base font-bold text-slate-950 hover:bg-amber-300 sm:w-auto">
-              <Phone className="h-5 w-5" /> {isSpanish ? 'Llamar' : 'Call'} {PHONE}
+              <Phone className="h-5 w-5" /> {isSpanish ? 'Llamar' : 'Call'} <PhoneText />
             </LocalizedA>
           </div>
         </div>
@@ -322,7 +323,7 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
         <h2 className="mb-3 font-heading text-2xl font-bold sm:text-4xl">{isSpanish ? '¿Necesita ayuda con una cerradura o una llave?' : 'Need Help With a Lock or Key?'}</h2>
         <p className="mb-6 text-base leading-7 text-slate-300">{isSpanish ? 'Estamos disponibles las 24 horas. Llámenos ahora.' : 'We’re available around the clock. Give us a call.'}</p>
         <LocalizedA href={TEL} onClick={() => call('homepage_final_call')} className="inline-flex min-h-[56px] w-full items-center justify-center gap-2 rounded-xl bg-amber-400 px-6 py-4 text-lg font-extrabold text-slate-950 hover:bg-amber-300 sm:w-auto">
-          <Phone className="h-6 w-6" /> {PHONE}
+          <Phone className="h-6 w-6" /> <PhoneText />
         </LocalizedA>
       </section>
     </div>

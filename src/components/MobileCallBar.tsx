@@ -1,3 +1,4 @@
+import { PhoneText } from './WebsitePhone';
 import React from 'react';
 import { Phone } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
@@ -30,7 +31,7 @@ export function MobileCallBar() {
               <span>{isSpanish ? 'Cerrajería Móvil 24/7' : '24/7 Mobile Dispatch'}</span>
             </span>
             <span className="text-sm xs:text-base font-black tracking-tight text-slate-950 leading-tight truncate">
-              {isSpanish ? 'LLAMAR: (754) 261-6528' : 'CALL: (754) 261-6528'}
+              <PhoneText>{isSpanish ? 'LLAMAR: (754) 261-6528' : 'CALL: (754) 261-6528'}</PhoneText>
             </span>
           </div>
         </LocalizedA>

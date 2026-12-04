@@ -1,4 +1,4 @@
-import { PHONE_E164, PHONE as SEARCH_PHONE_DISPLAY } from '../config/business';
+import { PHONE_E164 } from '../config/business';
 /**
  * Pro Locksmith Tech - Conversion Analytics & Click-to-Call Tracking
  *
@@ -96,7 +96,9 @@ const GA_MEASUREMENT_ID = import.meta.env.VITE_GA_MEASUREMENT_ID as string | und
 
 function fireAdsConversion(eventName: string): void {
   const target = eventName === 'phone_click' ? CALL_CONVERSION : undefined;
-  if (!target || typeof window.gtag !== 'function') return;
+  // Website-call conversions are reported by the forwarding service after a call.
+  // A build variable must never report a phone tap to that same action.
+  if (!target || target === SEARCH_WEBSITE_CALL_ACTION || typeof window.gtag !== 'function') return;
   try {
     window.gtag('event', 'conversion', { send_to: target });
   } catch {
@@ -206,36 +208,6 @@ function configureGoogleTag(id: string): void {
     window.gtag('config', id);
     configuredGoogleTags.add(id);
   }
-}
-
-interface ForwardingNumber {
-  display: string;
-  tel: string;
-}
-
-let forwardingNumber: ForwardingNumber | undefined;
-let websiteCallsConfigured = false;
-const forwardNumberListeners = new Set<(number: ForwardingNumber) => void>();
-
-export function watchSearchWebsiteCallNumber(listener: (number: ForwardingNumber) => void): () => void {
-  forwardNumberListeners.add(listener);
-  if (forwardingNumber) listener(forwardingNumber);
-  if (!websiteCallsConfigured) {
-    configureGoogleTag(SEARCH_ADS_TAG);
-    window.gtag?.('config', SEARCH_WEBSITE_CALL_ACTION, {
-      phone_conversion_number: SEARCH_PHONE_DISPLAY,
-      phone_conversion_callback: (display: string, mobile: string) => {
-        if (typeof display !== 'string' || !display.trim() || typeof mobile !== 'string') return;
-        const usNumber = /^\+?1?(\d{10})$/.exec(mobile);
-        if (!usNumber) return;
-        const number = { display, tel: 'tel:+1' + usNumber[1] };
-        forwardingNumber = number;
-        forwardNumberListeners.forEach(onNumber => onNumber(number));
-      },
-    });
-    websiteCallsConfigured = true;
-  }
-  return () => { forwardNumberListeners.delete(listener); };
 }
 
 function loadGoogleTag(): void {

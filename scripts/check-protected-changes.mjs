@@ -127,6 +127,16 @@ const approvedCoralSpringsFoundation = base === 'f46806cfe8ea1bc6295e829894960ef
   && execFileSync('git', ['rev-parse', 'HEAD:src/data/localPaidPages.ts'], { encoding: 'utf8' }).trim() === 'e7a80c7049783a74a2cf8551f442331e5758b8de'
   && execFileSync('git', ['rev-parse', 'HEAD:src/utils/analytics.ts'], { encoding: 'utf8' }).trim() === 'b54911e92418ca1c519a0f6efe318f0eeda9091a';
 
+// Owner-approved React-compatible call forwarding release. Pin the base and
+// every reviewed change (paths, modes and full blob IDs), excluding this gate.
+const approvedReactCallTrackingRelease = base === '1da60ae72a3f9a134fa7674758b76d36f7bceab4'
+  && changed.includes('scripts/check-protected-changes.mjs')
+  && touched.length === 3
+  && createHash('sha256').update(execFileSync('git', [
+    'diff', '--raw', '--no-abbrev', '--no-renames', base, 'HEAD', '--',
+    '.', ':(exclude)scripts/check-protected-changes.mjs',
+  ])).digest('hex') === '12c81bde23caf4b4ee2ec5a30ec00c8f3e5d2da456c7771b8c3eb835ed002aba';
+
 const summary = [
   '### Phase X paid-page source change gate',
   '',
@@ -134,7 +144,9 @@ const summary = [
   'Protected source files modified: ' + touched.length,
   ...touched.map(file => '- ' + file),
   '',
-  approvedCoralSpringsFoundation
+  approvedReactCallTrackingRelease
+    ? 'PASS: exact owner-approved React-compatible website call tracking release.'
+    : approvedCoralSpringsFoundation
     ? 'PASS: exactly scoped Coral Springs localization and content revisions on audited main base.'
     : approvedPaidCallCoverage
     ? 'PASS: exact owner-approved paid call tracking coverage and regression check.'
@@ -160,5 +172,5 @@ if (process.env.GITHUB_STEP_SUMMARY) {
   fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
 }
 console.log(summary);
-assert(touched.length === 0 || approvedPaidPageRelease || approvedVehicleLockoutRelease || approvedCallTrackingRelease || approvedPremiumPaidRelease || approvedPaidImageRefresh || approvedCarKeyCopy || approvedPaidCallCoverage || approvedCoralSpringsFoundation,
+assert(touched.length === 0 || approvedPaidPageRelease || approvedVehicleLockoutRelease || approvedCallTrackingRelease || approvedPremiumPaidRelease || approvedPaidImageRefresh || approvedCarKeyCopy || approvedPaidCallCoverage || approvedCoralSpringsFoundation || approvedReactCallTrackingRelease,
   'Revenue-critical paid landing/tracking sources must not change in an ordinary release');

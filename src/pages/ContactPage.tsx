@@ -1,5 +1,6 @@
+import { PhoneText } from '../components/WebsitePhone';
 import React from 'react';
-import { PAYMENT_METHODS, PHONE, TEL } from '../config/business';
+import { PAYMENT_METHODS, TEL } from '../config/business';
 import { 
   Phone, 
   MapPin, 
@@ -64,7 +65,7 @@ export function ContactPage() {
                   className="inline-flex items-center justify-center gap-2.5 py-4 px-8 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 font-black text-base uppercase tracking-wider shadow-lg shadow-amber-500/25 transition-transform hover:scale-[1.02] active:scale-[0.98]"
                 >
                   <Phone className="w-5 h-5 fill-current" />
-                  <span>{isSpanish ? 'Llamar Ahora: +1 754-261-6528' : 'Call Now: +1 754-261-6528'}</span>
+                  <span><PhoneText>{isSpanish ? 'Llamar Ahora: +1 754-261-6528' : 'Call Now: +1 754-261-6528'}</PhoneText></span>
                 </LocalizedA>
 
                 
@@ -132,7 +133,7 @@ export function ContactPage() {
                 href={TEL}
                 className="font-heading font-black text-xl text-white hover:text-amber-400 transition-colors block mt-1"
               >
-                +1 754-261-6528
+                <PhoneText>+1 754-261-6528</PhoneText>
               </LocalizedA>
               <p className="text-xs text-slate-400 mt-1">
                 {isSpanish ? 'La forma más rápida de comunicarse con despacho.' : 'The fastest way to reach dispatch.'}
@@ -203,7 +204,7 @@ export function ContactPage() {
                     </strong>
                     <span className="text-xs text-slate-400">
                       {isSpanish ? 'Marque ' : 'Dial '}
-                      <LocalizedA href={TEL} className="text-amber-400 underline font-bold">+1 754-261-6528</LocalizedA>.
+                      <LocalizedA href={TEL} className="text-amber-400 underline font-bold"><PhoneText>+1 754-261-6528</PhoneText></LocalizedA>.
                       {isSpanish ? ' Llame para solicitar servicio.' : ' Call to request service.'}
                     </span>
                   </div>
@@ -269,7 +270,7 @@ export function ContactPage() {
                   className="w-full py-4 px-6 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 font-black text-lg uppercase tracking-wider rounded-xl shadow-xl flex items-center justify-center gap-2.5 transition-transform hover:scale-105 active:scale-95"
                 >
                   <Phone className="w-5 h-5 fill-current" />
-                  <span>{isSpanish ? 'Llamar' : 'Call'} {PHONE}</span>
+                  <span>{isSpanish ? 'Llamar' : 'Call'} <PhoneText /></span>
                 </LocalizedA>
 
                 
@@ -288,7 +289,7 @@ export function ContactPage() {
         <section className="plt-paper rounded-xl border p-6" aria-labelledby="contact-payment">
           <h2 id="contact-payment" className="font-heading text-xl font-bold text-white">Payment methods and pricing</h2>
           <p className="mt-2 text-slate-300">We accept {PAYMENT_METHODS.en}.</p>
-          <p className="mt-2 text-slate-300">Locksmith pricing depends on the service, the vehicle or lock, the parts needed, and the job location. Call {PHONE} to discuss pricing for your job.</p>
+          <p className="mt-2 text-slate-300">Locksmith pricing depends on the service, the vehicle or lock, the parts needed, and the job location. Call <PhoneText /> to discuss pricing for your job.</p>
         </section>
 
         {/* INTERACTIVE SOUTH FLORIDA MAP */}

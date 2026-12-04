@@ -28,7 +28,7 @@ try {
       assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), record.canonical, note);
       assert.match(await page.locator('meta[name=robots]').getAttribute('content'), /\bnoindex\b/, note);
       assert.equal(await page.locator('h1').count(), 1, note);
-      assert.equal(await page.locator('a[href="tel:+17542616528"]').count(), 4, note);
+      assert.equal(await page.locator('#root a[href="tel:+17542616528"]').count(), 4, note);
       assert.equal(await page.locator('main input, main select, main form').count(), 0, note);
       const hero = await page.locator('[data-paid-cta=ppc_hero_call]').boundingBox();
       assert(hero && hero.y + hero.height <= height - (width < 1024 ? 70 : 0), note + ' hero call below fold');
@@ -78,7 +78,7 @@ try {
       assert.equal(await faq.first().getAttribute('open'), '', note);
       await faq.first().locator('summary').press('Space');
       assert.equal(await faq.first().getAttribute('open'), null, note);
-      await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+      await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
       assert(await page.locator('.paid-footer nav a').last().evaluate(link => {
         const box = link.getBoundingClientRect();
         return link.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));

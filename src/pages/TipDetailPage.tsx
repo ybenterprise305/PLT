@@ -1,3 +1,4 @@
+import { PhoneText } from '../components/WebsitePhone';
 import { CompletedWorkLink } from '../components/CompletedWorkLink';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SEOHead } from '../components/SEOHead';
@@ -5,7 +6,7 @@ import { LocalizedA } from '../components/LocalizedA';
 import { StructuredData } from '../components/StructuredData';
 import { ResourceLinks } from '../components/ResourceLinks';
 import { useLanguage } from '../context/LanguageContext';
-import { BUSINESS_NAME, PHONE, TEL } from '../config/business';
+import { BUSINESS_NAME, TEL } from '../config/business';
 import { LOCKSMITH_TIPS_DATA } from '../data/locksmithTipsData';
 import { articleData } from '../utils/structuredData';
 import { trackPhoneClick } from '../utils/analytics';
@@ -63,7 +64,7 @@ export function TipDetailPage({ slug, onNavigate }: RouteProps) {
         <p><LocalizedA href={servicePath} className="text-amber-300 underline">{serviceTitle}</LocalizedA></p>
         <LocalizedA href={TEL} className="inline-flex min-h-11 items-center font-bold text-amber-300 underline"
           onClick={() => trackPhoneClick({ ctaLocation: 'resource_guide_call', pagePath: es ? '/es' + path : path })}>
-          {es ? 'Llamar a Pro Locksmith Tech' : 'Call Pro Locksmith Tech'} {PHONE}
+          {es ? 'Llamar a Pro Locksmith Tech' : 'Call Pro Locksmith Tech'} <PhoneText />
         </LocalizedA>
       </section>
       <ResourceLinks title={es ? 'Guías relacionadas' : 'Related resources'} links={related} />

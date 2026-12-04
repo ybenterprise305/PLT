@@ -1,3 +1,4 @@
+import { PhoneText } from '../components/WebsitePhone';
 import { ResourceLinks } from '../components/ResourceLinks';
 import { topicResources } from '../data/editorialLinks';
 import { StructuredData } from '../components/StructuredData';
@@ -145,7 +146,7 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
               className="py-3 px-5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs sm:text-sm rounded-xl shadow-lg flex items-center justify-center gap-2 transition-transform hover:scale-105 cursor-pointer"
             >
               <Phone className="w-4 h-4 fill-current" />
-              <span>Call: (754) 261-6528</span>
+              <span><PhoneText>Call: (754) 261-6528</PhoneText></span>
             </LocalizedA>
             
           </div>
@@ -246,7 +247,7 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
             className="mt-4 sm:mt-0 inline-flex items-center justify-center gap-2 py-4 px-6 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm shadow-xl transition-transform hover:scale-105 cursor-pointer shrink-0"
           >
             <Phone className="w-4 h-4 fill-current" />
-            <span>Call +1 754-261-6528</span>
+            <span><PhoneText>Call +1 754-261-6528</PhoneText></span>
           </LocalizedA>
         </div>
 
