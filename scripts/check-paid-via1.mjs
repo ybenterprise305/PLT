@@ -47,4 +47,22 @@ for (const slug of ['truck-lockout', 'lock-repair']) {
   assert(!fs.existsSync('dist/landing/' + slug + '/index.html'));
   assert(!fs.readFileSync('dist/sitemap.xml', 'utf8').includes('/lp/' + slug + '/'));
 }
-console.log('All 47 paid pages have review after hero, correct canonical/noindex/call, identical aliases and owner-approved copy.');
+const localPaths = [
+  '/lp/coral-springs/',
+  '/lp/coral-springs/car-key-replacement/',
+  '/lp/coral-springs/car-lockout/',
+  '/lp/coral-springs/house-lockout/',
+  '/lp/coral-springs/lock-rekeying/',
+];
+const sitemap = fs.readFileSync('dist/sitemap.xml', 'utf8');
+for (const pagePath of localPaths) {
+  const file = 'dist' + pagePath + 'index.html';
+  const html = fs.readFileSync(file, 'utf8');
+  assert(html.includes('Coral Springs'), 'Localized copy missing: ' + pagePath);
+  assert.match(html, /<meta name="robots" content="noindex, follow"/, 'Local PPC page must be noindex: ' + pagePath);
+  assert(html.includes('https://prolocksmith-tech.com' + pagePath), 'Missing self-referencing canonical: ' + pagePath);
+  assert(html.includes('tel:+17542616528'), 'Unmodified business telephone required: ' + pagePath);
+  assert(html.indexOf('class="paid-hero"') < html.indexOf('class="paid-wrap paid-hero-proof"'), 'Review must follow hero: ' + pagePath);
+  assert(!sitemap.includes('https://prolocksmith-tech.com' + pagePath), 'Paid page leaked into organic sitemap: ' + pagePath);
+}
+console.log('All original 47 paid URL contracts remain protected; 5 Coral Springs routes pass static SEO, review and phone checks.');
