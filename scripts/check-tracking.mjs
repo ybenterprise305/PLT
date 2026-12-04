@@ -20,7 +20,19 @@ try {
     await context.route('**/*', route => new URL(route.request().url()).origin === new URL(base).origin ? route.continue() : route.abort());
     await context.addInitScript(() => {
       window.pltTestTag = [];
-      window.gtag = (...args) => window.pltTestTag.push(args);
+      // Capture the actual dataLayer queue, including arguments objects pushed
+      // by the sitewide GTM bootstrap. External scripts are blocked in this test.
+      window.dataLayer = [];
+      const queue = window.dataLayer;
+      const push = queue.push.bind(queue);
+      queue.push = (...entries) => {
+        for (const entry of entries) {
+          if (Array.isArray(entry) || Object.prototype.toString.call(entry) === '[object Arguments]') {
+            window.pltTestTag.push(Array.from(entry));
+          }
+        }
+        return push(...entries);
+      };
       document.addEventListener('click', event => {
         if (event.target.closest('a[href^="tel:"]')) event.preventDefault();
       });
@@ -67,7 +79,19 @@ try {
   await zaraz.addInitScript(() => {
     window.pltTestTag = [];
     window.pltTestZaraz = [];
-    window.gtag = (...args) => window.pltTestTag.push(args);
+    // Capture the actual dataLayer queue, including arguments objects pushed
+    // by the sitewide GTM bootstrap. External scripts are blocked in this test.
+    window.dataLayer = [];
+    const queue = window.dataLayer;
+    const push = queue.push.bind(queue);
+    queue.push = (...entries) => {
+      for (const entry of entries) {
+        if (Array.isArray(entry) || Object.prototype.toString.call(entry) === '[object Arguments]') {
+          window.pltTestTag.push(Array.from(entry));
+        }
+      }
+      return push(...entries);
+    };
     window.zaraz = { track: async (...args) => window.pltTestZaraz.push(args) };
     document.addEventListener('click', event => {
       if (event.target.closest('a[href^="tel:"]')) event.preventDefault();
