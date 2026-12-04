@@ -19,8 +19,17 @@ try {
     const context = await browser.newContext({ viewport });
     await context.route('**/*', route => new URL(route.request().url()).origin === new URL(base).origin ? route.continue() : route.abort());
     await context.addInitScript(() => {
+      // Capture gtag commands even when the production HTML defines gtag()
+      // over the test's initial window.gtag mock. Both call dataLayer.push.
       window.pltTestTag = [];
-      window.gtag = (...args) => window.pltTestTag.push(args);
+      window.dataLayer = [];
+      window.dataLayer.push = function (...entries) {
+        for (const entry of entries) {
+          if (entry && typeof entry[0] === 'string') window.pltTestTag.push(Array.from(entry));
+        }
+        return Array.prototype.push.apply(this, entries);
+      };
+      window.gtag = (...args) => window.dataLayer.push(args);
       document.addEventListener('click', event => {
         if (event.target.closest('a[href^="tel:"]')) event.preventDefault();
       });
@@ -67,7 +76,14 @@ try {
   await zaraz.addInitScript(() => {
     window.pltTestTag = [];
     window.pltTestZaraz = [];
-    window.gtag = (...args) => window.pltTestTag.push(args);
+    window.dataLayer = [];
+    window.dataLayer.push = function (...entries) {
+      for (const entry of entries) {
+        if (entry && typeof entry[0] === 'string') window.pltTestTag.push(Array.from(entry));
+      }
+      return Array.prototype.push.apply(this, entries);
+    };
+    window.gtag = (...args) => window.dataLayer.push(args);
     window.zaraz = { track: async (...args) => window.pltTestZaraz.push(args) };
     document.addEventListener('click', event => {
       if (event.target.closest('a[href^="tel:"]')) event.preventDefault();
