@@ -86,7 +86,7 @@ function campaignFromPath(pathname: string): string {
   // Legacy URLs have one service segment; city-localized URLs have two.
   const segments = pathname.split('/').filter(Boolean);
   if (!['lp', 'landing', 'ad'].includes(segments[0])) return '';
-  return segments[1] === 'coral-springs' ? (segments[2] || 'emergency-locksmith') : (segments[1] || '');
+  return segments[1] === 'coral-springs' ? (segments[2] || 'general-locksmith') : (segments[1] || '');
 }
 
 // Optional Google Ads conversion targets, copied from the Google tag event snippet as
