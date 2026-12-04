@@ -37,7 +37,9 @@ try {
       if (width < 1024) assert.equal(await sticky.evaluate(node => getComputedStyle(node).position), 'fixed', note);
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), note + ' horizontal overflow');
 
-      const slug = url.split('/')[2];
+      const segments = url.split('/').filter(Boolean);
+      const slug = segments[1] === 'coral-springs' ? (segments[2] || 'emergency-locksmith') : segments[1];
+      const captureId = segments[1] === 'coral-springs' ? 'coral-springs-' + slug : slug;
       assert.equal(await page.locator('.paid-hero-image figcaption').count(), 0, note);
       const photo = page.locator('.paid-hero-image img');
       const picture = await photo.evaluate(async node => {
@@ -99,7 +101,7 @@ try {
       if (captures && url.startsWith('/lp/')) {
         await page.evaluate(() => document.activeElement.blur());
         await photo.evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
-        await photo.screenshot({ path: join(captures, slug + '-' + width + '.jpg'), type: 'jpeg', quality: 88 });
+        await photo.screenshot({ path: join(captures, captureId + '-' + width + '.jpg'), type: 'jpeg', quality: 88 });
         if (slug === 'car-key-replacement') {
           await page.evaluate(() => scrollTo(0, 0));
           // Show the sticky bar once at the bottom of the full-page still.
