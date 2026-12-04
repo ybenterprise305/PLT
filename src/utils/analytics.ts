@@ -39,6 +39,7 @@ export interface PhoneClickEventParams {
   pagePath: string;
   serviceCategory?: string;
   campaignSlug?: string;
+  citySlug?: string;
 }
 
 function readAttribution(): Record<string, string> {
@@ -82,8 +83,10 @@ function captureAttribution(): void {
 }
 
 function campaignFromPath(pathname: string): string {
-  const match = pathname.match(/^\/(?:lp|landing|ad)\/([^/]+)/);
-  return match ? match[1] : '';
+  // Legacy URLs have one service segment; city-localized URLs have two.
+  const segments = pathname.split('/').filter(Boolean);
+  if (!['lp', 'landing', 'ad'].includes(segments[0])) return '';
+  return segments[1] === 'coral-springs' ? (segments[2] || 'emergency-locksmith') : (segments[1] || '');
 }
 
 // Optional Google Ads conversion targets, copied from the Google tag event snippet as
@@ -140,6 +143,7 @@ export function trackPhoneClick(params: PhoneClickEventParams): void {
     page_path: pagePath,
     service_category: params.serviceCategory || 'general_mobile_locksmith',
     campaign_slug: campaignSlug,
+    ...(params.citySlug ? { city_slug: params.citySlug } : {}),
   };
 
   // Production GA4 uses Zaraz. The Search forwarding tag alone does not
