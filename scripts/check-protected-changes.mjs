@@ -5,6 +5,8 @@ import { execFileSync } from 'node:child_process';
 
 const protectedPaths = [
   'src/pages/AdLandingPage.tsx',
+  'src/config/routeRegistry.ts',
+  'src/data/localPaidPages.ts',
   'src/pages/AdLandingHubPage.tsx',
   'src/data/adLandingPagesData.ts',
   'src/utils/analytics.ts',
@@ -113,6 +115,18 @@ const approvedPaidCallCoverage = base === 'a77ccaeb2a5dcbdf25719563523f177155674
   && execFileSync('git', ['rev-parse', 'HEAD:scripts/check-tracking.mjs'], { encoding: 'utf8' }).trim()
     === '3afd1cd5cd3fff28756d9cdce1326f5346361b84';
 
+// Development-only Coral Springs architecture PR. Exact owner-requested
+// scope, base and source blobs; no ad-platform / CRM / production changes.
+const approvedCoralSpringsFoundation = base === 'f46806cfe8ea1bc6295e829894960ef71ebd086d'
+  && changed.length === 11
+  && ["scripts/check-protected-changes.mjs","scripts/check-tracking.mjs","scripts/check-phase-xiii.mjs","scripts/check-phase-x.mjs","scripts/check-phase-ix.mjs","scripts/check-paid-premium-browser.mjs","scripts/check-paid-via1.mjs","src/data/localPaidPages.ts","src/config/routeRegistry.ts","src/pages/AdLandingPage.tsx","src/utils/analytics.ts"].every(file => changed.includes(file))
+  && touched.length === 4
+  && ['src/pages/AdLandingPage.tsx','src/config/routeRegistry.ts','src/data/localPaidPages.ts','src/utils/analytics.ts'].every(file => touched.includes(file))
+  && execFileSync('git', ['rev-parse', 'HEAD:src/pages/AdLandingPage.tsx'], { encoding: 'utf8' }).trim() === 'ecd67df6552c7eb484e5797e0de1c68a4531a07f'
+  && execFileSync('git', ['rev-parse', 'HEAD:src/config/routeRegistry.ts'], { encoding: 'utf8' }).trim() === 'a9301460a9f8120158dc46972b2a2c82eed46cb9'
+  && execFileSync('git', ['rev-parse', 'HEAD:src/data/localPaidPages.ts'], { encoding: 'utf8' }).trim() === '099e9d35ef79d3799aac2c9555c5b7364004189a'
+  && execFileSync('git', ['rev-parse', 'HEAD:src/utils/analytics.ts'], { encoding: 'utf8' }).trim() === 'f12326468572177c7ac8d5798b09d6b4a964a319';
+
 const summary = [
   '### Phase X paid-page source change gate',
   '',
@@ -120,7 +134,9 @@ const summary = [
   'Protected source files modified: ' + touched.length,
   ...touched.map(file => '- ' + file),
   '',
-  approvedPaidCallCoverage
+  approvedCoralSpringsFoundation
+    ? 'PASS: exactly scoped Coral Springs development foundation on audited main base.'
+    : approvedPaidCallCoverage
     ? 'PASS: exact owner-approved paid call tracking coverage and regression check.'
     : approvedCarKeyCopy
     ? 'PASS: exact owner-approved bilingual paid copy and featured review layout.'
@@ -144,5 +160,5 @@ if (process.env.GITHUB_STEP_SUMMARY) {
   fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
 }
 console.log(summary);
-assert(touched.length === 0 || approvedPaidPageRelease || approvedVehicleLockoutRelease || approvedCallTrackingRelease || approvedPremiumPaidRelease || approvedPaidImageRefresh || approvedCarKeyCopy || approvedPaidCallCoverage,
+assert(touched.length === 0 || approvedPaidPageRelease || approvedVehicleLockoutRelease || approvedCallTrackingRelease || approvedPremiumPaidRelease || approvedPaidImageRefresh || approvedCarKeyCopy || approvedPaidCallCoverage || approvedCoralSpringsFoundation,
   'Revenue-critical paid landing/tracking sources must not change in an ordinary release');
