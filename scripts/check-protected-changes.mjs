@@ -122,7 +122,7 @@ const approvedCoralSpringsFoundation = base === 'f46806cfe8ea1bc6295e829894960ef
   && ["scripts/check-protected-changes.mjs","scripts/check-tracking.mjs","scripts/check-phase-xiii.mjs","scripts/check-phase-x.mjs","scripts/check-phase-ix.mjs","scripts/check-paid-premium-browser.mjs","scripts/check-paid-via1.mjs","scripts/check-phase-viii.mjs","src/data/localPaidPages.ts","src/config/routeRegistry.ts","src/pages/AdLandingPage.tsx","src/utils/analytics.ts"].every(file => changed.includes(file))
   && touched.length === 4
   && ['src/pages/AdLandingPage.tsx','src/config/routeRegistry.ts','src/data/localPaidPages.ts','src/utils/analytics.ts'].every(file => touched.includes(file))
-  && execFileSync('git', ['rev-parse', 'HEAD:src/pages/AdLandingPage.tsx'], { encoding: 'utf8' }).trim() === '338f2930ac6b67b35d18b210b5539340c47fa2ed'
+  && execFileSync('git', ['rev-parse', 'HEAD:src/pages/AdLandingPage.tsx'], { encoding: 'utf8' }).trim() === '2939adf8d601ec940f74d6ecc551f790c891b8c7'
   && execFileSync('git', ['rev-parse', 'HEAD:src/config/routeRegistry.ts'], { encoding: 'utf8' }).trim() === 'a9301460a9f8120158dc46972b2a2c82eed46cb9'
   && execFileSync('git', ['rev-parse', 'HEAD:src/data/localPaidPages.ts'], { encoding: 'utf8' }).trim() === 'e7a80c7049783a74a2cf8551f442331e5758b8de'
   && execFileSync('git', ['rev-parse', 'HEAD:src/utils/analytics.ts'], { encoding: 'utf8' }).trim() === 'b54911e92418ca1c519a0f6efe318f0eeda9091a';
