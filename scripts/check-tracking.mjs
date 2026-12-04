@@ -15,7 +15,7 @@ const attribution = {
 };
 try {
   for (const [{ path }, viewport] of routes.flatMap(route => viewports.map(viewport => [route, viewport]))) {
-    const slug = path.startsWith('/lp/coral-springs') ? (path.split('/').filter(Boolean).at(-1) === 'coral-springs' ? 'emergency-locksmith' : path.split('/').filter(Boolean).at(-1)) : path.split('/').filter(Boolean).at(-1);
+    const slug = path.startsWith('/lp/coral-springs') ? (path.split('/').filter(Boolean).at(-1) === 'coral-springs' ? 'general-locksmith' : path.split('/').filter(Boolean).at(-1)) : path.split('/').filter(Boolean).at(-1);
     const context = await browser.newContext({ viewport });
     await context.route('**/*', route => new URL(route.request().url()).origin === new URL(base).origin ? route.continue() : route.abort());
     await context.addInitScript(() => {
@@ -108,6 +108,30 @@ try {
   assert.equal(delivered.zaraz[0][1].gclid, undefined);
   assert.equal(delivered.clickId, 'synthetic-click');
   assert.deepEqual(delivered.gtag, []);
+
+  // Confirm the localized general page reports a distinct city + service,
+  // preserves all source click IDs in session, and emits exactly one Zaraz
+  // phone-click event without generating an Ads conversion.
+  const localUrl = new URL('/lp/coral-springs/', base);
+  localUrl.search = new URLSearchParams(attribution).toString();
+  await zarazPage.goto(localUrl.href);
+  await zarazPage.waitForFunction(() => window.pltTestTag.some(args => args[2]?.phone_conversion_callback));
+  await zarazPage.locator('a[href^="tel:"]').last().click();
+  const localDelivered = await zarazPage.evaluate(() => ({
+    zaraz: window.pltTestZaraz,
+    events: window.pltTestTag.filter(args => args[0] === 'event'),
+    stored: JSON.parse(sessionStorage.getItem('plt_attribution')),
+  }));
+  assert.equal(localDelivered.zaraz.length, 2, 'Expected one additional localized Zaraz phone_click');
+  assert.equal(localDelivered.zaraz[1][0], 'phone_click');
+  assert.equal(localDelivered.zaraz[1][1].city_slug, 'coral-springs');
+  assert.equal(localDelivered.zaraz[1][1].campaign_slug, 'general-locksmith');
+  assert.equal(localDelivered.zaraz[1][1].service_category, 'general_mobile_locksmith');
+  assert.equal(localDelivered.zaraz[1][1].page_path, '/lp/coral-springs');
+  for (const [key, value] of Object.entries(attribution)) {
+    assert.equal(localDelivered.stored[key], value, 'Lost click attribution: ' + key);
+  }
+  assert.deepEqual(localDelivered.events, [], 'Unexpected Ads event from phone tap');
   await zaraz.close();
 
   const noScript = await browser.newContext({javaScriptEnabled: false});
