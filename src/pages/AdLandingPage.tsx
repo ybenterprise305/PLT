@@ -74,7 +74,7 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
   const lowerReviews = heroReview ? reviews.slice(1) : reviews;
   const heroImage = "/ppc-images/" + serviceSlug + "-v2";
   const cityLine = local
-    ? (isSpanish ? 'Cerrajería móvil en Coral Springs desde 2000.' : 'Mobile locksmith service in Coral Springs since 2000.')
+    ? (isSpanish ? 'Con sede en Coral Springs · Experiencia en cerrajería móvil desde 2000.' : 'Based in Coral Springs · Mobile locksmith experience since 2000.')
     : (isSpanish ? 'Servicio móvil en Miami-Dade, Broward y Palm Beach desde 2000.' : 'Mobile service in Miami-Dade, Broward and Palm Beach since 2000.');
   const trackCall = (ctaLocation: string) => trackPhoneClick({
     ctaLocation,
@@ -197,7 +197,9 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
         <section className="paid-final" aria-labelledby="paid-final">
           <div className="paid-wrap paid-final-row">
             <div>
-              <h2 id="paid-final">{keyReplacement ? (isSpanish ? '¿Necesita una llave que funcione?' : 'Need a working car key?')
+              <h2 id="paid-final">{local?.trackingSlug === 'general-locksmith'
+                ? (isSpanish ? '¿Necesita un cerrajero en Coral Springs?' : 'Need a locksmith in Coral Springs?')
+                : keyReplacement ? (isSpanish ? '¿Necesita una llave que funcione?' : 'Need a working car key?')
                 : urgent ? (isSpanish ? 'Pida un cerrajero móvil ahora' : 'Get a mobile locksmith on the way')
                 : (isSpanish ? 'Pida un cerrajero a domicilio' : 'Bring a locksmith to your door')}</h2>
               <p>{isSpanish ? 'Ofrecemos servicio móvil el mismo día. Llame ahora para coordinar la visita.' : 'Same-day mobile service is available. Call now to arrange your visit.'}</p>
