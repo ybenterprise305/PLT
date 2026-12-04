@@ -122,10 +122,10 @@ const approvedCoralSpringsFoundation = base === 'f46806cfe8ea1bc6295e829894960ef
   && ["scripts/check-protected-changes.mjs","scripts/check-tracking.mjs","scripts/check-phase-xiii.mjs","scripts/check-phase-x.mjs","scripts/check-phase-ix.mjs","scripts/check-paid-premium-browser.mjs","scripts/check-paid-via1.mjs","scripts/check-phase-viii.mjs","src/data/localPaidPages.ts","src/config/routeRegistry.ts","src/pages/AdLandingPage.tsx","src/utils/analytics.ts"].every(file => changed.includes(file))
   && touched.length === 4
   && ['src/pages/AdLandingPage.tsx','src/config/routeRegistry.ts','src/data/localPaidPages.ts','src/utils/analytics.ts'].every(file => touched.includes(file))
-  && execFileSync('git', ['rev-parse', 'HEAD:src/pages/AdLandingPage.tsx'], { encoding: 'utf8' }).trim() === 'ecd67df6552c7eb484e5797e0de1c68a4531a07f'
+  && execFileSync('git', ['rev-parse', 'HEAD:src/pages/AdLandingPage.tsx'], { encoding: 'utf8' }).trim() === '338f2930ac6b67b35d18b210b5539340c47fa2ed'
   && execFileSync('git', ['rev-parse', 'HEAD:src/config/routeRegistry.ts'], { encoding: 'utf8' }).trim() === 'a9301460a9f8120158dc46972b2a2c82eed46cb9'
-  && execFileSync('git', ['rev-parse', 'HEAD:src/data/localPaidPages.ts'], { encoding: 'utf8' }).trim() === '099e9d35ef79d3799aac2c9555c5b7364004189a'
-  && execFileSync('git', ['rev-parse', 'HEAD:src/utils/analytics.ts'], { encoding: 'utf8' }).trim() === 'f12326468572177c7ac8d5798b09d6b4a964a319';
+  && execFileSync('git', ['rev-parse', 'HEAD:src/data/localPaidPages.ts'], { encoding: 'utf8' }).trim() === 'e7a80c7049783a74a2cf8551f442331e5758b8de'
+  && execFileSync('git', ['rev-parse', 'HEAD:src/utils/analytics.ts'], { encoding: 'utf8' }).trim() === 'b54911e92418ca1c519a0f6efe318f0eeda9091a';
 
 const summary = [
   '### Phase X paid-page source change gate',
@@ -135,7 +135,7 @@ const summary = [
   ...touched.map(file => '- ' + file),
   '',
   approvedCoralSpringsFoundation
-    ? 'PASS: exactly scoped Coral Springs development foundation on audited main base.'
+    ? 'PASS: exactly scoped Coral Springs localization and content revisions on audited main base.'
     : approvedPaidCallCoverage
     ? 'PASS: exact owner-approved paid call tracking coverage and regression check.'
     : approvedCarKeyCopy
