@@ -65,4 +65,21 @@ for (const pagePath of localPaths) {
   assert(html.indexOf('class="paid-hero"') < html.indexOf('class="paid-wrap paid-hero-proof"'), 'Review must follow hero: ' + pagePath);
   assert(!sitemap.includes('https://prolocksmith-tech.com' + pagePath), 'Paid page leaked into organic sitemap: ' + pagePath);
 }
-console.log('All original 47 paid URL contracts remain protected; 5 Coral Springs routes pass static SEO, review and phone checks.');
+const requiredLocalCopy = [
+  ['/lp/coral-springs/', 'Your Local Coral Springs Locksmith', 'Call Your Local Locksmith', 'Which locksmith services do you offer in Coral Springs?'],
+  ['/lp/coral-springs/car-key-replacement/', 'Get a New Car Key Made at Your Location in Coral Springs', 'Call for a New Car Key', 'Can you make a car key without the original?'],
+  ['/lp/coral-springs/car-lockout/', 'Locked Out of Your Car in Coral Springs?', 'Call for Car Lockout Help', 'Can you unlock an SUV or pickup?'],
+  ['/lp/coral-springs/house-lockout/', 'Locked Out of Your Home in Coral Springs?', 'Call for House Lockout Help', 'Do you help with apartment and condo lockouts?'],
+  ['/lp/coral-springs/lock-rekeying/', 'Rekey Your Locks in Coral Springs', 'Call for Lock Rekeying', 'What does rekeying do?'],
+];
+for (const [pagePath, headline, cta, faq] of requiredLocalCopy) {
+  const html = fs.readFileSync('dist' + pagePath + 'index.html', 'utf8');
+  assert(html.includes(headline), 'Incorrect city-specific headline on ' + pagePath);
+  assert(html.includes(cta), 'Incorrect city-specific CTA on ' + pagePath);
+  assert(html.includes(faq), 'Incorrect local FAQ on ' + pagePath);
+  if (pagePath === '/lp/coral-springs/') {
+    assert(html.includes('data-paid-intent="planned"'), 'General page must not inherit emergency-only intent');
+    assert(!html.includes('Call Now for Emergency Locksmith Service'), 'General page inherited emergency CTA');
+  }
+}
+console.log('All original 47 paid URL contracts remain protected; 5 Coral Springs routes pass static SEO, review, phone and localized content checks.');
