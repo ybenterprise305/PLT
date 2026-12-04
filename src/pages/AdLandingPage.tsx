@@ -66,8 +66,9 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
   const copy = local ? { ...defaultCopy, ...(isSpanish ? local.es : local.en) } : defaultCopy;
   const pagePath = local?.path ?? '/lp/' + slug;
   const keyReplacement = serviceSlug === 'car-key-replacement';
-  const urgent = item.intent === 'urgent';
-  const vehicleKeys = item.intent === 'automotive' && serviceSlug !== 'ignition-repair';
+  const effectiveIntent = local?.intent ?? item.intent;
+  const urgent = effectiveIntent === 'urgent';
+  const vehicleKeys = effectiveIntent === 'automotive' && serviceSlug !== 'ignition-repair';
   const reviews = item.reviews.map(author => reviewByAuthor.get(author)).filter(review => review !== undefined);
   const heroReview = reviews[0];
   const lowerReviews = heroReview ? reviews.slice(1) : reviews;
@@ -78,7 +79,7 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
   const trackCall = (ctaLocation: string) => trackPhoneClick({
     ctaLocation,
     pagePath,
-    campaignSlug: serviceSlug,
+    campaignSlug: local?.trackingSlug ?? serviceSlug,
     citySlug: local?.citySlug,
     serviceCategory: local?.serviceCategory ?? campaign.serviceId,
   });
@@ -92,7 +93,7 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
     : ['Transponder keys', 'Remote-head keys', 'Smart keys', 'Proximity keys', 'Key fobs'];
 
   return (
-    <div className="paid-page" data-paid-intent={item.intent} data-paid-city={local?.citySlug ?? ''}>
+    <div className="paid-page" data-paid-intent={effectiveIntent} data-paid-city={local?.citySlug ?? ''}>
       <SEOHead title={copy.headline + ' | Pro Locksmith Tech'} description={copy.lead} canonicalPath={pagePath} noIndex={true} />
       <a href="#paid-main" className="paid-skip">{isSpanish ? 'Ir al contenido' : 'Skip to content'}</a>
       <header className="paid-header">
