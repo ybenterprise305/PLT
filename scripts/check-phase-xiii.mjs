@@ -14,7 +14,7 @@ const indexed=pages.filter(p=>p.indexable);
 const paid=pages.filter(p=>p.type==='paid');
 const geographical=indexed.filter(p=>/^\/(?:es\/)?service-areas(?:\/|$)/.test(p.path));
 assert.equal(indexed.length,235,'Organic URL inventory differs from approved baseline');
-assert.equal(paid.length,47,'Paid landing-page inventory differs from approved baseline');
+assert.equal(paid.length,52,'Paid landing-page inventory differs from approved 47 regional + 5 Coral Springs variants');
 assert.equal(geographical.length,162,'Local URL inventory differs from approved baseline');
 assert.equal(seo.summary.errors,0,'Technical SEO checks reported errors');
 assert.equal(seo.summary.internalLinks.broken,0,'Broken internal links');
