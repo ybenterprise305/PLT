@@ -14,10 +14,18 @@ async function openContext(width) {
   const context = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion: 'reduce' });
   await context.route('**/*', route => new URL(route.request().url()).origin === new URL(base).origin ? route.continue() : route.abort());
   await context.addInitScript(() => {
+    // Capture gtag commands at dataLayer.push: production's inline GTM
+    // bootstrap defines its own gtag() and may replace a window.gtag mock.
+    // Keep every original event-count, label and attribution assertion intact.
     window.pltConversionEvents = [];
-    window.gtag = (...args) => {
-      if (args[0] === 'event') window.pltConversionEvents.push(args);
+    window.dataLayer = [];
+    window.dataLayer.push = function (...entries) {
+      for (const entry of entries) {
+        if (entry && entry[0] === 'event') window.pltConversionEvents.push(Array.from(entry));
+      }
+      return Array.prototype.push.apply(this, entries);
     };
+    window.gtag = (...args) => window.dataLayer.push(args);
     document.addEventListener('click', event => {
       if (event.target.closest('a[href^="tel:"]')) event.preventDefault();
     }, true);
