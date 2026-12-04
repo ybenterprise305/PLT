@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { PHONE, TEL } from '../config/business';
+import { TEL, PHONE } from '../config/business';
+import { PhoneText } from '../components/WebsitePhone';
 import { SEOHead } from '../components/SEOHead';
 import { NotFoundPage } from './NotFoundPage';
 import { LocalizedA } from '../components/LocalizedA';
@@ -9,7 +9,7 @@ import { paidPages } from '../data/paidPageContent';
 import { getLocalPaidPage } from '../data/localPaidPages';
 import { FEATURED_REVIEWS, GOOGLE_MAPS_REVIEWS_URL } from '../data/customerReviews';
 import type { CustomerReview } from '../data/customerReviews';
-import { trackPhoneClick, watchSearchWebsiteCallNumber } from '../utils/analytics';
+import { trackPhoneClick } from '../utils/analytics';
 import './paidLanding.css';
 
 interface AdLandingPageProps {
@@ -49,17 +49,10 @@ function ReviewCard({ review, isSpanish }: { review: CustomerReview; isSpanish: 
 
 export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
   const { isSpanish } = useLanguage();
-  const [forwardingNumber, setForwardingNumber] = useState<{ display: string; tel: string }>();
   const local = getLocalPaidPage(slug);
   const serviceSlug = local?.serviceSlug ?? slug;
   const campaign = getAdCampaignBySlug(serviceSlug);
   const item = paidPages[serviceSlug];
-  const trackWebsiteCalls = Boolean(campaign && item);
-  useEffect(() => {
-    if (trackWebsiteCalls) return watchSearchWebsiteCallNumber(setForwardingNumber);
-  }, [trackWebsiteCalls]);
-  const displayNumber = trackWebsiteCalls && forwardingNumber ? forwardingNumber.display : PHONE;
-  const phoneLink = trackWebsiteCalls && forwardingNumber ? forwardingNumber.tel : TEL;
   if (!campaign || !item) return <NotFoundPage onNavigate={onNavigate} />;
 
   const defaultCopy = isSpanish ? item.es : item.en;
@@ -84,9 +77,9 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
     serviceCategory: local?.serviceCategory ?? campaign.serviceId,
   });
   const callButton = (location: string) => (
-    <a href={phoneLink} onClick={() => trackCall(location)} data-paid-cta={location} className="paid-call">
-      <span>{copy.call}</span><span className="paid-number">{displayNumber}</span>
-    </a>
+    <LocalizedA href={TEL} onClick={() => trackCall(location)} data-paid-cta={location} className="paid-call">
+      <span>{copy.call}</span><span className="paid-number"><PhoneText /></span>
+    </LocalizedA>
   );
   const keyTypes = isSpanish
     ? ['Llaves con chip', 'Llaves con control integrado', 'Llaves inteligentes', 'Llaves de proximidad', 'Controles remotos']
@@ -102,8 +95,8 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
             <img src="/brand/pro-locksmith-tech-128.webp" width={34} height={34} alt="" />
             <span>Pro Locksmith Tech</span>
           </div>
-          <a href={phoneLink} onClick={() => trackCall('ppc_header_call')}
-             data-paid-cta="ppc_header_call" aria-label={copy.call + ' ' + displayNumber}>{displayNumber}</a>
+          <LocalizedA href={TEL} onClick={() => trackCall('ppc_header_call')}
+             data-paid-cta="ppc_header_call" aria-label={copy.call + ' ' + PHONE}><PhoneText /></LocalizedA>
         </div>
       </header>
 

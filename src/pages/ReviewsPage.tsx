@@ -1,4 +1,5 @@
-import { PHONE, TEL } from '../config/business';
+import { PhoneText } from '../components/WebsitePhone';
+import { TEL } from '../config/business';
 import React from 'react';
 import { Phone, Star, ExternalLink, ShieldCheck, Truck, Clock } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
@@ -28,7 +29,7 @@ export function ReviewsPage() {
             onClick={() => trackPhoneClick({ ctaLocation: 'reviews_hero_call', pagePath: '/reviews' })}
             className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-amber-400 px-5 py-3 font-extrabold text-slate-950 hover:bg-amber-300">
             <Phone className="h-5 w-5" aria-hidden="true" />
-            {isSpanish ? 'Llamar al' : 'Call'} {PHONE}
+            {isSpanish ? 'Llamar al' : 'Call'} <PhoneText />
           </LocalizedA>
           <a href={MAPS} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center gap-2 font-semibold text-amber-300 underline underline-offset-4">
             {isSpanish ? 'Ver perfil y opiniones en Google Maps' : 'View our Google Maps profile and reviews'} <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -57,7 +58,7 @@ export function ReviewsPage() {
             <span className="inline-flex gap-1"><Truck className="h-4 w-4"/>{isSpanish ? 'Servicio móvil' : 'Mobile service'}</span>
             <span className="inline-flex gap-1"><ShieldCheck className="h-4 w-4"/>{isSpanish ? 'Perfil verificable' : 'Public Google profile'}</span>
           </div>
-          <LocalizedA href="tel:+17542616528" onClick={()=>trackPhoneClick({ctaLocation:'reviews_page_call',pagePath:'/reviews'})} className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-amber-400 px-5 py-3 font-extrabold text-slate-950 sm:w-auto"><Phone className="h-5 w-5"/>{isSpanish ? 'LLAMAR' : 'CALL NOW'} · (754) 261-6528</LocalizedA>
+          <LocalizedA href="tel:+17542616528" onClick={()=>trackPhoneClick({ctaLocation:'reviews_page_call',pagePath:'/reviews'})} className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-amber-400 px-5 py-3 font-extrabold text-slate-950 sm:w-auto"><Phone className="h-5 w-5"/>{isSpanish ? 'LLAMAR' : 'CALL NOW'} · <PhoneText /></LocalizedA>
         </div>
         <div className="grid grid-cols-2 gap-3"><img src={carKeyProgImg} alt={isSpanish ? 'Herramientas para llaves de autos' : 'Automotive key service equipment'} loading="lazy" className="aspect-[3/4] w-full rounded-xl object-cover"/><img src={techRekeyingImg} alt={isSpanish ? 'Trabajo con cerraduras residenciales' : 'Residential lock service tools'} loading="lazy" className="aspect-[3/4] w-full rounded-xl object-cover"/></div>
       </div>

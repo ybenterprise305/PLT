@@ -1,3 +1,4 @@
+import { PhoneText } from '../components/WebsitePhone';
 import React from 'react';
 import { FileText, Phone, Mail } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
@@ -122,13 +123,13 @@ export function TermsPage({ onNavigate: _onNavigate }: {onNavigate:(path:string)
       <article className="space-y-8 rounded-2xl border border-slate-800 bg-slate-950 p-6 text-base leading-8 text-slate-300 sm:p-10">
         {sections.map((section,i)=><section key={i} className="space-y-3">
           <h2 className="font-heading text-xl font-bold text-white sm:text-2xl">{section.heading}</h2>
-          {section.paragraphs.map((paragraph,j)=><p key={j}>{paragraph}</p>)}
+          {section.paragraphs.map((paragraph,j)=><p key={j}><PhoneText>{paragraph}</PhoneText></p>)}
           {section.bullets && <ul className="list-disc space-y-2 pl-6">{section.bullets.map((b,j)=><li key={j}>{b}</li>)}</ul>}
         </section>)}
         <section className="space-y-3 border-t border-slate-800 pt-6">
           <h2 className="font-heading text-xl font-bold text-white">15. Contact Us</h2>
           <p>Questions about these Terms or a service issue? Contact Pro Locksmith Tech LLC:</p>
-          <p className="flex flex-wrap items-center gap-2"><Phone className="h-4 w-4 text-amber-400"/><LocalizedA href="tel:+17542616528" className="font-semibold text-amber-300 underline">(754) 261-6528</LocalizedA></p>
+          <p className="flex flex-wrap items-center gap-2"><Phone className="h-4 w-4 text-amber-400"/><LocalizedA href="tel:+17542616528" className="font-semibold text-amber-300 underline"><PhoneText>(754) 261-6528</PhoneText></LocalizedA></p>
           <p className="flex flex-wrap items-center gap-2"><Mail className="h-4 w-4 text-amber-400"/><LocalizedA href="mailto:prolocksmithtech@gmail.com" className="text-amber-300 underline">prolocksmithtech@gmail.com</LocalizedA></p>
           <p>Also see our <LocalizedA href="/privacy" className="text-amber-300 underline">Privacy Policy</LocalizedA>.</p>
         </section>

@@ -1,3 +1,4 @@
+import { PhoneText } from './WebsitePhone';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronDown, Menu, Phone, X } from 'lucide-react';
@@ -96,7 +97,7 @@ export function Header({ currentPath }: { currentPath: string }) {
           <LocalizedA href={TEL} className="plt-header-phone"
             aria-label={isSpanish ? 'Llamar al ' + PHONE : 'Call ' + PHONE}
             onClick={() => track(window.matchMedia('(min-width: 64rem)').matches ? 'header_main_btn' : 'header_mobile_top_btn')}>
-            <Phone size={17} aria-hidden="true" /><span>{PHONE}</span>
+            <Phone size={17} aria-hidden="true" /><span><PhoneText /></span>
           </LocalizedA>
           <button type="button" className="plt-menu-toggle" ref={toggleRef} onClick={() => {
             setDrawerTop(Math.round(toggleRef.current?.closest('header')?.getBoundingClientRect().bottom ?? 68));
@@ -134,7 +135,7 @@ export function Header({ currentPath }: { currentPath: string }) {
             <div className="plt-mobile-primary-links">{links(true)}</div>
           </nav>
           <LocalizedA href={TEL} className="plt-cta plt-drawer-call" onClick={() => track('header_drawer_call_btn')}>
-            <Phone size={17} aria-hidden="true" /> {isSpanish ? 'Llamar al' : 'Call'} {PHONE}
+            <Phone size={17} aria-hidden="true" /> {isSpanish ? 'Llamar al' : 'Call'} <PhoneText />
           </LocalizedA>
         </dialog>, document.body)}
     </header>

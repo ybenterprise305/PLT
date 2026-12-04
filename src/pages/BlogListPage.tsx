@@ -1,3 +1,4 @@
+import { PhoneText } from '../components/WebsitePhone';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import React, { useState } from 'react';
 import { BookOpen, Clock, ArrowRight, Phone, Tag, ShieldCheck, Truck } from 'lucide-react';
@@ -50,7 +51,7 @@ export function BlogListPage({ onNavigate }: BlogListPageProps) {
                 className="inline-flex items-center gap-2 py-3 px-5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs sm:text-sm shadow-lg transition-transform hover:scale-[1.02] cursor-pointer"
               >
                 <Phone className="w-4 h-4 fill-current" />
-                <span>Call Dispatch: +1 754-261-6528</span>
+                <span><PhoneText>Call Dispatch: +1 754-261-6528</PhoneText></span>
               </LocalizedA>
 
               
@@ -171,7 +172,7 @@ export function BlogListPage({ onNavigate }: BlogListPageProps) {
             className="py-4 px-8 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-base shadow-xl flex items-center gap-2 shrink-0 transition-transform hover:scale-105 cursor-pointer"
           >
             <Phone className="w-5 h-5 fill-current" />
-            <span>CALL (754) 261-6528</span>
+            <span><PhoneText>CALL (754) 261-6528</PhoneText></span>
           </LocalizedA>
         </div>
       </section>

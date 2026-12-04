@@ -1,3 +1,4 @@
+import { PhoneText } from '../components/WebsitePhone';
 import React, { useState } from 'react';
 import { 
   HelpCircle, 
@@ -67,7 +68,7 @@ export function FAQPage({ onNavigate }: FAQPageProps) {
                 className="inline-flex items-center justify-center gap-2 py-3 px-6 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm uppercase tracking-wider shadow-lg transition-transform hover:scale-[1.02]"
               >
                 <Phone className="w-4 h-4 fill-current" />
-                <span>{isSpanish ? 'Llamar: +1 754-261-6528' : 'Call +1 754-261-6528'}</span>
+                <span><PhoneText>{isSpanish ? 'Llamar: +1 754-261-6528' : 'Call +1 754-261-6528'}</PhoneText></span>
               </LocalizedA>
 
               
@@ -149,7 +150,7 @@ export function FAQPage({ onNavigate }: FAQPageProps) {
                   </h2>
                 </summary>
                 <div className="border-t border-slate-900 px-5 pb-6 pt-4 text-sm leading-relaxed text-slate-300 sm:px-6 sm:text-base">
-                  <p>{faq.answer}</p>
+                  <p><PhoneText>{faq.answer}</PhoneText></p>
                   <LocalizedA href="tel:+17542616528" className="mt-3 inline-flex min-h-11 items-center font-semibold text-amber-300 underline">
                     {isSpanish ? 'Llamar para este servicio' : 'Call for this service'}
                   </LocalizedA>
@@ -172,7 +173,7 @@ export function FAQPage({ onNavigate }: FAQPageProps) {
                 className="inline-flex items-center gap-2 py-2.5 px-5 bg-amber-500 text-slate-950 font-bold text-xs uppercase tracking-wider rounded-lg"
               >
                 <Phone className="w-4 h-4 fill-current" />
-                <span>{isSpanish ? 'Llamar: +1 754-261-6528' : 'Call +1 754-261-6528'}</span>
+                <span><PhoneText>{isSpanish ? 'Llamar: +1 754-261-6528' : 'Call +1 754-261-6528'}</PhoneText></span>
               </LocalizedA>
             </div>
           )}
@@ -193,7 +194,7 @@ export function FAQPage({ onNavigate }: FAQPageProps) {
               href="tel:+17542616528"
               className="w-full sm:w-auto px-8 py-3.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm uppercase tracking-wider rounded-xl shadow-lg transition-transform hover:scale-105"
             >
-              <span>{isSpanish ? 'LLAMAR AHORA: +1 754-261-6528' : 'CALL NOW: +1 754-261-6528'}</span>
+              <span><PhoneText>{isSpanish ? 'LLAMAR AHORA: +1 754-261-6528' : 'CALL NOW: +1 754-261-6528'}</PhoneText></span>
             </LocalizedA>
             <LocalizedA href="/contact"
               className="w-full sm:w-auto px-6 py-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm rounded-xl border border-slate-700 transition-colors cursor-pointer inline-block text-center"

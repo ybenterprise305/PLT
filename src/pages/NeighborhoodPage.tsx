@@ -1,3 +1,4 @@
+import { PhoneText } from '../components/WebsitePhone';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { getCityBySlug } from '../data/locationsData';
 import { getLocalGuide, getLocalHelp } from '../data/localServiceContent';
@@ -49,7 +50,7 @@ function NeighborhoodContent({ city, county, area }: Props) {
         <p className="mt-3 text-slate-300">Pro Locksmith Tech serves {city.name} by mobile dispatch. Call with your location to confirm service and availability.</p>
         <LocalizedA href="tel:+17542616528" onClick={() => trackPhoneClick({ ctaLocation: 'neighborhood_call', pagePath: path })}
           className="mt-5 inline-flex min-h-12 items-center rounded-xl bg-amber-400 px-5 py-3 font-bold text-slate-950 hover:bg-amber-300">
-          Call (754) 261-6528
+          <PhoneText>Call (754) 261-6528</PhoneText>
         </LocalizedA>
       </div>
       <section className="plt-paper space-y-3 rounded-xl border p-5 sm:p-6">

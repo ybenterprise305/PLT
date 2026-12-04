@@ -1,3 +1,4 @@
+import { PhoneText } from '../components/WebsitePhone';
 import { ServiceCallPanel } from '../components/ServiceCallPanel';
 import { CompletedWorkLink } from '../components/CompletedWorkLink';
 import { ResourceLinks } from '../components/ResourceLinks';
@@ -40,7 +41,7 @@ export function SpanishContentPage({ path }: Props) {
   const call = (location: string) => trackPhoneClick({ ctaLocation: location, pagePath: '/es' + path });
   const cta = (location: string) => (
     <LocalizedA href={TEL} onClick={() => call(location)} className="inline-flex min-h-[54px] w-full items-center justify-center gap-2 rounded-xl bg-amber-400 px-5 py-3 text-base font-extrabold text-slate-950 hover:bg-amber-300 sm:w-auto">
-      <Phone className="h-5 w-5" /> LLAMAR AHORA · {PHONE}
+      <Phone className="h-5 w-5" /> LLAMAR AHORA · <PhoneText />
     </LocalizedA>
   );
   const sections: Record<string, {title:string; desc:string}> = {
@@ -127,7 +128,7 @@ export function SpanishContentPage({ path }: Props) {
         <section className="plt-paper mx-auto max-w-4xl space-y-4 rounded-xl border px-5 py-5">
           {SPANISH_FAQS.map((item,i) => (
             <article className="plt-paper-card rounded-xl border p-5" key={item.id || i}>
-              <h2 className="mb-2 text-lg font-bold">{item.question}</h2><p className="text-base leading-7 text-slate-300">{item.answer}</p>
+              <h2 className="mb-2 text-lg font-bold">{item.question}</h2><p className="text-base leading-7 text-slate-300"><PhoneText>{item.answer}</PhoneText></p>
             </article>
           ))}
         </section>
@@ -143,7 +144,7 @@ export function SpanishContentPage({ path }: Props) {
         <section className="mx-auto max-w-4xl space-y-3 px-5 py-6" aria-labelledby="contact-payment">
           <h2 id="contact-payment" className="font-heading text-2xl font-bold">Formas de pago y precios</h2>
           <p className="text-slate-300">Aceptamos {PAYMENT_METHODS.es}.</p>
-          <p className="text-slate-300">El precio depende del servicio, el vehículo o la cerradura, las piezas necesarias y la ubicación. Llame al {PHONE} para consultar el precio de su servicio.</p>
+          <p className="text-slate-300">El precio depende del servicio, el vehículo o la cerradura, las piezas necesarias y la ubicación. Llame al <PhoneText /> para consultar el precio de su servicio.</p>
         </section>
       )}
 
