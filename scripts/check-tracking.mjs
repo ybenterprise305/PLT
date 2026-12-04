@@ -6,8 +6,8 @@ const base = process.env.BASE_URL || 'http://127.0.0.1:4173';
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE });
 const inventory = JSON.parse(await readFile('src/generated/build-seo-inventory.json', 'utf8'));
 const routes = inventory.pages.filter(page => page.type === 'paid');
-assert.equal(routes.length, 47);
-assert.equal(routes.filter(({ path }) => path.startsWith('/lp/')).length, 17);
+assert.equal(routes.length, 52);
+assert.equal(routes.filter(({ path }) => path.startsWith('/lp/')).length, 22);
 const viewports = [{ width: 390, height: 844 }, { width: 1440, height: 900 }];
 const attribution = {
   gclid: 'synthetic-click', gbraid: 'synthetic-gbraid', wbraid: 'synthetic-wbraid',
@@ -15,7 +15,7 @@ const attribution = {
 };
 try {
   for (const [{ path }, viewport] of routes.flatMap(route => viewports.map(viewport => [route, viewport]))) {
-    const slug = path.split('/').filter(Boolean).at(-1);
+    const slug = path.startsWith('/lp/coral-springs') ? (path.split('/').filter(Boolean).at(-1) === 'coral-springs' ? 'emergency-locksmith' : path.split('/').filter(Boolean).at(-1)) : path.split('/').filter(Boolean).at(-1);
     const context = await browser.newContext({ viewport });
     await context.route('**/*', route => new URL(route.request().url()).origin === new URL(base).origin ? route.continue() : route.abort());
     await context.addInitScript(() => {
@@ -67,6 +67,10 @@ try {
     assert.equal(clicks.length, 1, slug);
     for (const [key, value] of Object.entries(attribution)) assert.equal(clicks[0][2][key], value);
     assert.equal(clicks[0][2].campaign_slug, slug);
+    if (path.startsWith('/lp/coral-springs')) {
+      assert.equal(clicks[0][2].city_slug, 'coral-springs');
+      assert.equal(clicks[0][2].page_path, path);
+    }
     assert.equal(new URL(page.url()).search, url.search);
     await context.close();
   }
@@ -116,7 +120,7 @@ try {
   assert.equal((await page.goto(base + '/missing-phase-i-route/')).status(), 404);
   assert.equal(await page.locator('h1').textContent(), 'Page Not Found');
   await noScript.close();
-  console.log('Verified all 47 forwarding-enabled canonicals and aliases on mobile and desktop, mocked forwarding and single Zaraz phone-click delivery, preserved attribution, JavaScript-free fallback, and a true 404.');
+  console.log('Verified all 52 forwarding-enabled regional and city-localized routes on mobile and desktop, mocked forwarding and single Zaraz phone-click delivery, preserved attribution, JavaScript-free fallback, and a true 404.');
 } finally {
   await browser.close();
 }
