@@ -118,8 +118,8 @@ const approvedPaidCallCoverage = base === 'a77ccaeb2a5dcbdf25719563523f177155674
 // Development-only Coral Springs architecture PR. Exact owner-requested
 // scope, base and source blobs; no ad-platform / CRM / production changes.
 const approvedCoralSpringsFoundation = base === 'f46806cfe8ea1bc6295e829894960ef71ebd086d'
-  && changed.length === 11
-  && ["scripts/check-protected-changes.mjs","scripts/check-tracking.mjs","scripts/check-phase-xiii.mjs","scripts/check-phase-x.mjs","scripts/check-phase-ix.mjs","scripts/check-paid-premium-browser.mjs","scripts/check-paid-via1.mjs","src/data/localPaidPages.ts","src/config/routeRegistry.ts","src/pages/AdLandingPage.tsx","src/utils/analytics.ts"].every(file => changed.includes(file))
+  && changed.length === 12
+  && ["scripts/check-protected-changes.mjs","scripts/check-tracking.mjs","scripts/check-phase-xiii.mjs","scripts/check-phase-x.mjs","scripts/check-phase-ix.mjs","scripts/check-paid-premium-browser.mjs","scripts/check-paid-via1.mjs","scripts/check-phase-viii.mjs","src/data/localPaidPages.ts","src/config/routeRegistry.ts","src/pages/AdLandingPage.tsx","src/utils/analytics.ts"].every(file => changed.includes(file))
   && touched.length === 4
   && ['src/pages/AdLandingPage.tsx','src/config/routeRegistry.ts','src/data/localPaidPages.ts','src/utils/analytics.ts'].every(file => touched.includes(file))
   && execFileSync('git', ['rev-parse', 'HEAD:src/pages/AdLandingPage.tsx'], { encoding: 'utf8' }).trim() === 'ecd67df6552c7eb484e5797e0de1c68a4531a07f'
