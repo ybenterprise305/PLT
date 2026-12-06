@@ -137,6 +137,15 @@ const approvedReactCallTrackingRelease = base === '1da60ae72a3f9a134fa7674758b76
     '.', ':(exclude)scripts/check-protected-changes.mjs',
   ])).digest('hex') === '12c81bde23caf4b4ee2ec5a30ec00c8f3e5d2da456c7771b8c3eb835ed002aba';
 
+// PR #59: owner-approved development candidate only; production release requires separate approval.
+const localExpansionFiles = new Map([["src/data/localPaidPages.ts","84a2734c6581e1a0b575c867121f495bd4d60043"],["src/pages/AdLandingPage.tsx","367b03cfd6c86a7e9e682e861ad87a82844ab031"],["scripts/check-local-paid-routing.mjs","ec57533d2b21cbf4ccccd0a5f7bf5bc99b4ca059"],["src/config/localPaidGeoIds.mjs","19598031d4b4c566abeec839a192856d80de982b"],["src/utils/localPaidRouting.mjs","de71ad0d5612624daeab09ca8cdd76149bbf0dd5"],["worker.mjs","f7af7f4f9983a44bfbdc23bf5082594a4d6a385f"],["wrangler.jsonc","93d063b9e220c5fec25e94afd7d765d182f7347c"]]);
+const approvedLocalExpansionDevelopment = base === 'c209e616d4d08e9a42110e6875b88452eb51e8cb'
+  && changed.length === localExpansionFiles.size + 1
+  && changed.includes('scripts/check-protected-changes.mjs')
+  && touched.length === 2
+  && [...localExpansionFiles].every(([file, blob]) => changed.includes(file)
+    && execFileSync('git', ['rev-parse', 'HEAD:' + file], { encoding: 'utf8' }).trim() === blob);
+
 const summary = [
   '### Phase X paid-page source change gate',
   '',
@@ -144,7 +153,9 @@ const summary = [
   'Protected source files modified: ' + touched.length,
   ...touched.map(file => '- ' + file),
   '',
-  approvedReactCallTrackingRelease
+  approvedLocalExpansionDevelopment
+    ? 'PASS: exact PR #59 development candidate; no production release approval.'
+    : approvedReactCallTrackingRelease
     ? 'PASS: exact owner-approved React-compatible website call tracking release.'
     : approvedCoralSpringsFoundation
     ? 'PASS: exactly scoped Coral Springs localization and content revisions on audited main base.'
@@ -172,5 +183,5 @@ if (process.env.GITHUB_STEP_SUMMARY) {
   fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
 }
 console.log(summary);
-assert(touched.length === 0 || approvedPaidPageRelease || approvedVehicleLockoutRelease || approvedCallTrackingRelease || approvedPremiumPaidRelease || approvedPaidImageRefresh || approvedCarKeyCopy || approvedPaidCallCoverage || approvedCoralSpringsFoundation || approvedReactCallTrackingRelease,
+assert(touched.length === 0 || approvedPaidPageRelease || approvedVehicleLockoutRelease || approvedCallTrackingRelease || approvedPremiumPaidRelease || approvedPaidImageRefresh || approvedCarKeyCopy || approvedPaidCallCoverage || approvedCoralSpringsFoundation || approvedReactCallTrackingRelease || approvedLocalExpansionDevelopment,
   'Revenue-critical paid landing/tracking sources must not change in an ordinary release');
