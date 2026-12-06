@@ -163,7 +163,7 @@ const LOCAL_CITIES = [
   ['local', 'North Broward'],
 ] as const;
 
-function localizeCopy(copy: LocalPaidPage['en'], city: LocalPaidPage['cityName']): LocalPaidPage['en'] {
+function localizeCopy(copy: LocalPaidPage['en'], city: LocalPaidPage['cityName'] | 'el norte de Broward'): LocalPaidPage['en'] {
   const replace = (value: string) => value.replaceAll('Coral Springs', city);
   return {
     headline: replace(copy.headline), lead: replace(copy.lead), call: replace(copy.call),
@@ -180,7 +180,7 @@ export const LOCAL_PAID_PAGES: LocalPaidPage[] = [
     path: page.path.replace('/lp/coral-springs', '/lp/' + citySlug),
     citySlug, cityName,
     en: localizeCopy(page.en, cityName),
-    es: localizeCopy(page.es, cityName),
+    es: localizeCopy(page.es, citySlug === 'local' ? 'el norte de Broward' : cityName),
   }))),
 ];
 
