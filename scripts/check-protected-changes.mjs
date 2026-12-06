@@ -137,9 +137,10 @@ const approvedReactCallTrackingRelease = base === '1da60ae72a3f9a134fa7674758b76
     '.', ':(exclude)scripts/check-protected-changes.mjs',
   ])).digest('hex') === '12c81bde23caf4b4ee2ec5a30ec00c8f3e5d2da456c7771b8c3eb835ed002aba';
 
-// PR #59 development only. Pin all changed paths, modes and full blob IDs
+// Owner-approved PR #59 production release of reviewed ff9bedaaf4795edb9168b31c61eae07dd755b594.
+// Pin all changed paths, modes and full blob IDs
 // against the reviewed base, excluding the gate that contains this digest.
-const approvedLocalExpansionDevelopment = base === 'c209e616d4d08e9a42110e6875b88452eb51e8cb'
+const approvedLocalExpansionRelease = base === 'c209e616d4d08e9a42110e6875b88452eb51e8cb'
   && changed.includes('scripts/check-protected-changes.mjs')
   && touched.length === 2
   && createHash('sha256').update(execFileSync('git', [
@@ -154,8 +155,8 @@ const summary = [
   'Protected source files modified: ' + touched.length,
   ...touched.map(file => '- ' + file),
   '',
-  approvedLocalExpansionDevelopment
-    ? 'PASS: exact PR #59 development candidate; no production release approval.'
+  approvedLocalExpansionRelease
+    ? 'PASS: exact owner-approved PR #59 local PPC expansion production release.'
     : approvedReactCallTrackingRelease
     ? 'PASS: exact owner-approved React-compatible website call tracking release.'
     : approvedCoralSpringsFoundation
@@ -184,5 +185,5 @@ if (process.env.GITHUB_STEP_SUMMARY) {
   fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
 }
 console.log(summary);
-assert(touched.length === 0 || approvedPaidPageRelease || approvedVehicleLockoutRelease || approvedCallTrackingRelease || approvedPremiumPaidRelease || approvedPaidImageRefresh || approvedCarKeyCopy || approvedPaidCallCoverage || approvedCoralSpringsFoundation || approvedReactCallTrackingRelease || approvedLocalExpansionDevelopment,
+assert(touched.length === 0 || approvedPaidPageRelease || approvedVehicleLockoutRelease || approvedCallTrackingRelease || approvedPremiumPaidRelease || approvedPaidImageRefresh || approvedCarKeyCopy || approvedPaidCallCoverage || approvedCoralSpringsFoundation || approvedReactCallTrackingRelease || approvedLocalExpansionRelease,
   'Revenue-critical paid landing/tracking sources must not change in an ordinary release');
