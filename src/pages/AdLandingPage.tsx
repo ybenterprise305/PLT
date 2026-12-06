@@ -104,7 +104,7 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
         <section className="paid-hero">
           <div className="paid-wrap paid-hero-grid">
             <div>
-              <p className="paid-eyebrow">{local ? (isSpanish ? 'Cerrajería móvil · Coral Springs' : 'Mobile locksmith · Coral Springs') : (isSpanish ? 'Cerrajería móvil · Sur de Florida' : 'Mobile locksmith · South Florida')}</p>
+              <p className="paid-eyebrow">{local ? (isSpanish ? 'Cerrajería móvil · ' + local.cityName : 'Mobile locksmith · ' + local.cityName) : (isSpanish ? 'Cerrajería móvil · Sur de Florida' : 'Mobile locksmith · South Florida')}</p>
               <h1>{copy.headline}</h1>
               <p className="paid-lead">{copy.lead}</p>
               {callButton('ppc_hero_call')}
@@ -191,7 +191,7 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
           <div className="paid-wrap paid-final-row">
             <div>
               <h2 id="paid-final">{local?.trackingSlug === 'general-locksmith'
-                ? (isSpanish ? '¿Necesita un cerrajero en Coral Springs?' : 'Need a locksmith in Coral Springs?')
+                ? (isSpanish ? '¿Necesita un cerrajero en ' + local.cityName + '?' : 'Need a locksmith in ' + local.cityName + '?')
                 : keyReplacement ? (isSpanish ? '¿Necesita una llave que funcione?' : 'Need a working car key?')
                 : urgent ? (isSpanish ? 'Pida un cerrajero móvil ahora' : 'Get a mobile locksmith on the way')
                 : (isSpanish ? 'Pida un cerrajero a domicilio' : 'Bring a locksmith to your door')}</h2>
