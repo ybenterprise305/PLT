@@ -81,8 +81,10 @@ const browser = await chromium.launch({
   args: ['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost'],
 });
 
+const truckLockout = paid.find(page => page.path === '/lp/truck-lockout');
+assert(truckLockout, 'The Truck Lockout ad destination must be in the paid registry');
 const viewportJobs = process.env.TRACKING_QUICK === '1'
-  ? [...viewports.flatMap(viewport => [paid.at(-1), ordinary[0], ordinary.find(page => page.path === '/services/residential-locksmith')]
+  ? [...viewports.flatMap(viewport => [truckLockout, paid.at(-1), ordinary[0], ordinary.find(page => page.path === '/services/residential-locksmith')]
     .flatMap(record => ['early', 'late', 'invalid', 'missing'].map(scenario => ({ record, viewport, scenario }))))]
   : viewports.flatMap(viewport => [
       ...[...paid, ...representative].flatMap(record => ['early', 'late', 'invalid', 'missing'].map(scenario => ({ record, viewport, scenario }))),
@@ -189,7 +191,9 @@ async function check({ record, viewport, scenario }) {
   const { page, context, requests, runtimeErrors } = await openVisit(viewport, scenario);
   const url = new URL(pathname(record), base);
   url.search = new URLSearchParams(attribution);
-  const spanish = record.type === 'paid' && scenario === 'late' && localCities.has(record.path.split('/')[2]);
+  const isTruckLockout = record === truckLockout;
+  const spanish = record.type === 'paid' && scenario === 'late'
+    && (isTruckLockout || localCities.has(record.path.split('/')[2]));
   if (spanish) url.searchParams.set('lang', 'es');
   try {
     const response = await page.goto(url.href, { timeout: 20000 });
@@ -212,10 +216,17 @@ async function check({ record, viewport, scenario }) {
       const city = record.path.split('/')[2];
       const names = { 'coral-springs': 'Coral Springs', parkland: 'Parkland', 'coconut-creek': 'Coconut Creek', margate: 'Margate', local: 'el norte de Broward' };
       await page.locator('.paid-page[lang=es]').waitFor();
-      assert.match(await page.locator('h1').innerText(), /cerrajero|llave de auto|quedó fuera|combinación/i);
-      assert((await page.locator('h1').innerText()).includes(names[city]));
+      const heading = await page.locator('h1').innerText();
+      assert.match(heading, /cerrajero|llave de auto|quedó fuera|combinación/i);
+      assert(heading.includes(isTruckLockout ? 'cabina de su camión' : names[city]));
       assert.match(await page.locator('#paid-faq').innerText(), /preguntas/i);
       assert.match(await page.locator('[data-paid-cta=ppc_hero_call]').innerText(), /llam/i);
+      if (isTruckLockout && viewport.width === 390) {
+        await page.locator('.paid-sticky').filter({ visible: true }).waitFor();
+        assert.match(await page.locator('.paid-sticky').innerText(), /llam/i);
+      }
+    } else if (isTruckLockout) {
+      assert.equal(await page.locator('h1').innerText(), 'Locked out of your truck cab?');
     }
     if (record.type === 'paid') {
       assert.equal(await page.locator(scope).count(), 4);
