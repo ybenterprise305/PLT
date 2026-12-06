@@ -55,9 +55,10 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
   // The static HTML and first hydration render stay identical. A Spanish ad
   // can opt into translated paid copy without adding indexable URLs.
   useEffect(() => {
+    const supportsSpanishQuery = Boolean(local) || slug === 'truck-lockout';
     const languages = new URLSearchParams(window.location.search).getAll('lang');
-    setSpanishQuery(Boolean(local) && languages.length === 1 && languages[0] === 'es');
-  }, [local]);
+    setSpanishQuery(supportsSpanishQuery && languages.length === 1 && languages[0] === 'es');
+  }, [local, slug]);
   const isSpanish = spanishPath || spanishQuery;
   const cityName = isSpanish && local?.citySlug === 'local' ? 'el norte de Broward' : local?.cityName;
   const serviceSlug = local?.serviceSlug ?? slug;
