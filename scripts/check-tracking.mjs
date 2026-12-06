@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
 import { parse } from 'parse5';
+import { CITY_IDS } from '../src/config/localPaidGeoIds.mjs';
 
 const base = new URL(process.env.BASE_URL || 'http://127.0.0.1:4173').origin;
 assert.match(base, /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/, 'Use a local build');
@@ -14,8 +15,8 @@ const fixtures = fixtureDirectory && Object.fromEntries(await Promise.all(
 
 const { pages } = JSON.parse(await readFile('src/generated/build-seo-inventory.json', 'utf8'));
 const paid = pages.filter(page => page.type === 'paid');
-assert.equal(paid.length, 52);
-assert.equal(paid.filter(page => page.path.startsWith('/lp/')).length, 22);
+assert.equal(paid.length, 72);
+assert.equal(paid.filter(page => page.path.startsWith('/lp/')).length, 42);
 const ordinary = pages.filter(page => page.type !== 'paid' && page.status === 200);
 const representative = [...new Map(ordinary.map(page => [page.page + ':' + page.language, page])).values()];
 const viewports = [{ width: 390, height: 844 }, { width: 1440, height: 900 }];
@@ -25,8 +26,13 @@ const scope = '#root a[href^="tel:"]';
 const target = '#website-call-forwarding-target';
 const action = '/pagead/conversion/18475105079/wcm';
 const label = 'qiWsCNj2jsAdELf2zulE';
+const localCities = new Set(['coral-springs', 'parkland', 'coconut-creek', 'margate', 'local']);
 const websiteAction = 'AW-18475105079/' + label;
-const attribution = { utm_campaign: 'tracking-local-test', utm_source: 'local-test' };
+const attribution = {
+  gclid: 'isolated-local-gclid', gbraid: 'isolated-local-gbraid', wbraid: 'isolated-local-wbraid',
+  utm_campaign: 'tracking-local-test', utm_source: 'local-test',
+  utm_medium: 'cpc', utm_term: 'local keys', utm_content: 'variant+1',
+};
 const businessMatch = /\(?7[^0-9]{0,3}5[^0-9]{0,3}4[^0-9]{0,3}2[^0-9]{0,3}6[^0-9]{0,3}1[^0-9]{0,3}6[^0-9]{0,3}5[^0-9]{0,3}2[^0-9]{0,3}8/g;
 
 function pathname(record) {
@@ -183,6 +189,8 @@ async function check({ record, viewport, scenario }) {
   const { page, context, requests, runtimeErrors } = await openVisit(viewport, scenario);
   const url = new URL(pathname(record), base);
   url.search = new URLSearchParams(attribution);
+  const spanish = record.type === 'paid' && scenario === 'late' && localCities.has(record.path.split('/')[2]);
+  if (spanish) url.searchParams.set('lang', 'es');
   try {
     const response = await page.goto(url.href, { timeout: 20000 });
     assert.equal(response.status(), record.status);
@@ -200,6 +208,15 @@ async function check({ record, viewport, scenario }) {
     await assertNumbers(page, expected);
     assert.equal(await page.locator(target).isVisible(), false);
     assert.deepEqual(requests, [{ method: 'GET', label, number: '7542616528' }]);
+    if (spanish) {
+      const city = record.path.split('/')[2];
+      const names = { 'coral-springs': 'Coral Springs', parkland: 'Parkland', 'coconut-creek': 'Coconut Creek', margate: 'Margate', local: 'el norte de Broward' };
+      await page.locator('.paid-page[lang=es]').waitFor();
+      assert.match(await page.locator('h1').innerText(), /cerrajero|llave de auto|quedó fuera|combinación/i);
+      assert((await page.locator('h1').innerText()).includes(names[city]));
+      assert.match(await page.locator('#paid-faq').innerText(), /preguntas/i);
+      assert.match(await page.locator('[data-paid-cta=ppc_hero_call]').innerText(), /llam/i);
+    }
     if (record.type === 'paid') {
       assert.equal(await page.locator(scope).count(), 4);
       assert.equal(await page.locator(scope).filter({ visible: true }).count(), viewport.width === 390 ? 4 : 3);
@@ -210,8 +227,8 @@ async function check({ record, viewport, scenario }) {
         assert.equal(clicks.length, 1);
         for (const [key, value] of Object.entries(attribution)) assert.equal(clicks[0][2][key], value);
         const [, , service, localService] = record.path.split('/');
-        assert.equal(clicks[0][2].campaign_slug, service === 'coral-springs' ? (localService || 'general-locksmith') : service);
-        if (service === 'coral-springs') assert.equal(clicks[0][2].city_slug, 'coral-springs');
+        assert.equal(clicks[0][2].campaign_slug, localCities.has(service) ? (localService || 'general-locksmith') : service);
+        assert.equal(clicks[0][2].city_slug, localCities.has(service) && service !== 'local' ? service : undefined);
         assertNoAdsTap(commands);
       }
     }
@@ -278,38 +295,80 @@ async function checkNavigation() {
   }
 }
 
-try {
-  const failures = [];
-  let next = 0;
-  let completed = 0;
-  await Promise.all(Array.from({ length: 6 }, async () => {
-    for (;;) {
-      const job = viewportJobs[next++];
-      if (!job) return;
-      try {
-        await check(job);
-      } catch (error) {
-        failures.push(error.message);
-        console.error(error.message);
+// Exercise the actual Wrangler redirect with both GA4 transports represented
+// elsewhere in this suite. No dialer or outbound measurement is allowed.
+async function checkRoutedAttribution() {
+  const cities = [...Object.entries(CITY_IDS), ['unknown', 'local']];
+  const services = ['', '/car-key-replacement', '/car-lockout', '/house-lockout', '/lock-rekeying'];
+  let cases = 0;
+  for (const viewport of viewports) {
+    for (const [id, city] of cities) {
+      for (const service of services) {
+        const { page, context, requests, runtimeErrors } = await openVisit(viewport, 'late');
+        try {
+          const query = '?' + new URLSearchParams({ loc_physical_ms: id, ...attribution, lang: 'es' });
+          const response = await page.goto(base + '/lp/local' + service + '/' + query);
+          assert.equal(response.status(), 200);
+          assert.equal(new URL(page.url()).pathname, '/lp/' + city + service + '/');
+          assert.equal(new URL(page.url()).search, query);
+          await page.locator('.paid-page[lang=es]').waitFor();
+          await assertNumbers(page, assigned);
+          await page.locator('[data-paid-cta=ppc_hero_call]').click();
+          const commands = await page.evaluate(() => window.localTracking.commands);
+          assertNoAdsTap(commands);
+          const clicks = commands.filter(args => args[0] === 'event' && args[1] === 'phone_click');
+          assert.equal(clicks.length, 1);
+          for (const [key, value] of Object.entries(attribution)) assert.equal(clicks[0][2][key], value);
+          assert.equal(clicks[0][2].campaign_slug, service.slice(1) || 'general-locksmith');
+          assert.equal(clicks[0][2].city_slug, city === 'local' ? undefined : city);
+          assert.deepEqual(requests, [{ method: 'GET', label, number: '7542616528' }]);
+          assert.deepEqual(runtimeErrors, []);
+          cases++;
+        } finally {
+          await context.close();
+        }
       }
-      if (++completed % 100 === 0) console.log(`Checked ${completed}/${viewportJobs.length} scenarios`);
     }
-  }));
-  assert.equal(failures.length, 0, failures.join('\n'));
-  await checkNavigation();
-  await Promise.all(viewports.map(checkStaticError));
-  const noScript = await browser.newContext({ javaScriptEnabled: false, serviceWorkers: 'block' });
-  await noScript.route('**/*', route =>
-    new URL(route.request().url()).origin === base ? route.continue() : route.abort());
-  for (const path of ['/', '/es/services/automotive-locksmith/', '/lp/car-lockout/', '/missing-local-tracking-test/']) {
-    const page = await noScript.newPage();
-    assert.equal((await page.goto(base + path)).status(), path.includes('missing') ? 404 : 200);
-    assert(await page.locator(scope + ':visible').count() > 0);
-    assert.equal(await page.locator(scope + ':not([href="' + fallback + '"])').count(), 0);
-    await page.close();
   }
-  await noScript.close();
-  console.log(`Passed ${viewportJobs.length} browser scenarios on ${new Set(viewportJobs.map(job => job.record.path)).size} routes using ${fixtures ? 'published GTM assets' : 'a local GTM stand-in'}, plus SPA navigation, one GA4 tap, static 404, and no-JS fallback.`);
+  console.log(`Wrangler route-to-GA4 attribution passed: ${cases} isolated desktop/mobile cases.`);
+}
+
+try {
+  if (process.env.TRACKING_WRANGLER === '1') {
+    await checkRoutedAttribution();
+  } else {
+    const failures = [];
+    let next = 0;
+    let completed = 0;
+    await Promise.all(Array.from({ length: 6 }, async () => {
+      for (;;) {
+        const job = viewportJobs[next++];
+        if (!job) return;
+        try {
+          await check(job);
+        } catch (error) {
+          failures.push(error.message);
+          console.error(error.message);
+        }
+        if (++completed % 100 === 0) console.log(`Checked ${completed}/${viewportJobs.length} scenarios`);
+      }
+    }));
+    assert.equal(failures.length, 0, failures.join('\n'));
+    await checkNavigation();
+    await Promise.all(viewports.map(checkStaticError));
+    const noScript = await browser.newContext({ javaScriptEnabled: false, serviceWorkers: 'block' });
+    await noScript.route('**/*', route =>
+      new URL(route.request().url()).origin === base ? route.continue() : route.abort());
+    for (const path of ['/', '/es/services/automotive-locksmith/', '/lp/car-lockout/', '/missing-local-tracking-test/']) {
+      const page = await noScript.newPage();
+      assert.equal((await page.goto(base + path)).status(), path.includes('missing') ? 404 : 200);
+      assert(await page.locator(scope + ':visible').count() > 0);
+      assert.equal(await page.locator(scope + ':not([href="' + fallback + '"])').count(), 0);
+      await page.close();
+    }
+    await noScript.close();
+    console.log(`Passed ${viewportJobs.length} browser scenarios on ${new Set(viewportJobs.map(job => job.record.path)).size} routes using ${fixtures ? 'published GTM assets' : 'a local GTM stand-in'}, plus SPA navigation, one GA4 tap, static 404, and no-JS fallback.`);
+  }
 } finally {
   await browser.close();
 }

@@ -47,18 +47,21 @@ for (const slug of ['truck-lockout', 'lock-repair']) {
   assert(!fs.existsSync('dist/landing/' + slug + '/index.html'));
   assert(!fs.readFileSync('dist/sitemap.xml', 'utf8').includes('/lp/' + slug + '/'));
 }
-const localPaths = [
-  '/lp/coral-springs/',
-  '/lp/coral-springs/car-key-replacement/',
-  '/lp/coral-springs/car-lockout/',
-  '/lp/coral-springs/house-lockout/',
-  '/lp/coral-springs/lock-rekeying/',
+const cities = [
+  ['coral-springs', 'Coral Springs'], ['parkland', 'Parkland'], ['coconut-creek', 'Coconut Creek'],
+  ['margate', 'Margate'], ['local', 'North Broward'],
 ];
+const services = ['', 'car-key-replacement/', 'car-lockout/', 'house-lockout/', 'lock-rekeying/'];
+const localPaths = cities.flatMap(([slug, city]) => services.map(service => ({
+  pagePath: '/lp/' + slug + '/' + service, city, slug,
+})));
+assert.equal(localPaths.length, 25);
 const sitemap = fs.readFileSync('dist/sitemap.xml', 'utf8');
-for (const pagePath of localPaths) {
+for (const { pagePath, city, slug } of localPaths) {
   const file = 'dist' + pagePath + 'index.html';
   const html = fs.readFileSync(file, 'utf8');
-  assert(html.includes('Coral Springs'), 'Localized copy missing: ' + pagePath);
+  assert(html.includes('data-paid-city="' + slug + '"'), 'City tracking marker missing: ' + pagePath);
+  assert(html.includes('Mobile locksmith · ' + city), 'Localized copy missing: ' + pagePath);
   assert.match(html, /<meta name="robots" content="noindex, follow"/, 'Local PPC page must be noindex: ' + pagePath);
   assert(html.includes('https://prolocksmith-tech.com' + pagePath), 'Missing self-referencing canonical: ' + pagePath);
   assert(html.includes('tel:+17542616528'), 'Unmodified business telephone required: ' + pagePath);
@@ -85,4 +88,4 @@ for (const [pagePath, headline, cta, faq] of requiredLocalCopy) {
     assert(!html.includes('Call Now for Emergency Locksmith Service'), 'General page inherited emergency CTA');
   }
 }
-console.log('All original 47 paid URL contracts remain protected; 5 Coral Springs routes pass static SEO, review, phone and localized content checks.');
+console.log('All original 47 paid URL contracts remain protected; 25 localized and neutral routes pass static SEO, review, phone and localized content checks.');

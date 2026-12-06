@@ -5,8 +5,8 @@
  */
 export type LocalPaidPage = {
   path: string;
-  citySlug: 'coral-springs';
-  cityName: 'Coral Springs';
+  citySlug: 'coral-springs' | 'parkland' | 'coconut-creek' | 'margate' | 'local';
+  cityName: 'Coral Springs' | 'Parkland' | 'Coconut Creek' | 'Margate' | 'North Broward';
   serviceSlug: string;
   serviceCategory?: string;
   // Only the city variant changes these; regional copy remains untouched.
@@ -17,7 +17,7 @@ export type LocalPaidPage = {
 };
 
 const area = 'coral-springs';
-export const LOCAL_PAID_PAGES: LocalPaidPage[] = [
+const CORAL_SPRINGS_PAGES: LocalPaidPage[] = [
   {
     path: '/lp/coral-springs',
     citySlug: area, cityName: 'Coral Springs',
@@ -154,6 +154,34 @@ export const LOCAL_PAID_PAGES: LocalPaidPage[] = [
       ],
     },
   },
+];
+
+const LOCAL_CITIES = [
+  ['parkland', 'Parkland'],
+  ['coconut-creek', 'Coconut Creek'],
+  ['margate', 'Margate'],
+  ['local', 'North Broward'],
+] as const;
+
+function localizeCopy(copy: LocalPaidPage['en'], city: LocalPaidPage['cityName'] | 'el norte de Broward'): LocalPaidPage['en'] {
+  const replace = (value: string) => value.replaceAll('Coral Springs', city);
+  return {
+    headline: replace(copy.headline), lead: replace(copy.lead), call: replace(copy.call),
+    benefits: copy.benefits.map(replace),
+    faqs: copy.faqs.map(([question, answer]): [string, string] => [replace(question), replace(answer)]),
+  };
+}
+
+// Only these explicitly approved cities and existing service combinations are registered.
+export const LOCAL_PAID_PAGES: LocalPaidPage[] = [
+  ...CORAL_SPRINGS_PAGES,
+  ...LOCAL_CITIES.flatMap(([citySlug, cityName]) => CORAL_SPRINGS_PAGES.map(page => ({
+    ...page,
+    path: page.path.replace('/lp/coral-springs', '/lp/' + citySlug),
+    citySlug, cityName,
+    en: localizeCopy(page.en, cityName),
+    es: localizeCopy(page.es, citySlug === 'local' ? 'el norte de Broward' : cityName),
+  }))),
 ];
 
 export function getLocalPaidPage(pathOrKey: string): LocalPaidPage | undefined {

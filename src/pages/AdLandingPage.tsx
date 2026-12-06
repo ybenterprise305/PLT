@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { TEL, PHONE } from '../config/business';
 import { PhoneText } from '../components/WebsitePhone';
 import { SEOHead } from '../components/SEOHead';
@@ -48,8 +49,17 @@ function ReviewCard({ review, isSpanish }: { review: CustomerReview; isSpanish: 
 }
 
 export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
-  const { isSpanish } = useLanguage();
+  const { isSpanish: spanishPath } = useLanguage();
+  const [spanishQuery, setSpanishQuery] = useState(false);
   const local = getLocalPaidPage(slug);
+  // The static HTML and first hydration render stay identical. A Spanish ad
+  // can opt into translated paid copy without adding indexable URLs.
+  useEffect(() => {
+    const languages = new URLSearchParams(window.location.search).getAll('lang');
+    setSpanishQuery(Boolean(local) && languages.length === 1 && languages[0] === 'es');
+  }, [local]);
+  const isSpanish = spanishPath || spanishQuery;
+  const cityName = isSpanish && local?.citySlug === 'local' ? 'el norte de Broward' : local?.cityName;
   const serviceSlug = local?.serviceSlug ?? slug;
   const campaign = getAdCampaignBySlug(serviceSlug);
   const item = paidPages[serviceSlug];
@@ -73,7 +83,7 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
     ctaLocation,
     pagePath,
     campaignSlug: local?.trackingSlug ?? serviceSlug,
-    citySlug: local?.citySlug,
+    citySlug: local?.citySlug === 'local' ? undefined : local?.citySlug,
     serviceCategory: local?.serviceCategory ?? campaign.serviceId,
   });
   const callButton = (location: string) => (
@@ -86,7 +96,7 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
     : ['Transponder keys', 'Remote-head keys', 'Smart keys', 'Proximity keys', 'Key fobs'];
 
   return (
-    <div className="paid-page" data-paid-intent={effectiveIntent} data-paid-city={local?.citySlug ?? ''}>
+    <div className="paid-page" lang={spanishQuery ? "es" : undefined} data-paid-intent={effectiveIntent} data-paid-city={local?.citySlug ?? ''}>
       <SEOHead title={copy.headline + ' | Pro Locksmith Tech'} description={copy.lead} canonicalPath={pagePath} noIndex={true} />
       <a href="#paid-main" className="paid-skip">{isSpanish ? 'Ir al contenido' : 'Skip to content'}</a>
       <header className="paid-header">
@@ -104,7 +114,7 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
         <section className="paid-hero">
           <div className="paid-wrap paid-hero-grid">
             <div>
-              <p className="paid-eyebrow">{local ? (isSpanish ? 'Cerrajería móvil · Coral Springs' : 'Mobile locksmith · Coral Springs') : (isSpanish ? 'Cerrajería móvil · Sur de Florida' : 'Mobile locksmith · South Florida')}</p>
+              <p className="paid-eyebrow">{local ? (isSpanish ? 'Cerrajería móvil · ' + cityName : 'Mobile locksmith · ' + cityName) : (isSpanish ? 'Cerrajería móvil · Sur de Florida' : 'Mobile locksmith · South Florida')}</p>
               <h1>{copy.headline}</h1>
               <p className="paid-lead">{copy.lead}</p>
               {callButton('ppc_hero_call')}
@@ -191,7 +201,7 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
           <div className="paid-wrap paid-final-row">
             <div>
               <h2 id="paid-final">{local?.trackingSlug === 'general-locksmith'
-                ? (isSpanish ? '¿Necesita un cerrajero en Coral Springs?' : 'Need a locksmith in Coral Springs?')
+                ? (isSpanish ? '¿Necesita un cerrajero en ' + cityName + '?' : 'Need a locksmith in ' + cityName + '?')
                 : keyReplacement ? (isSpanish ? '¿Necesita una llave que funcione?' : 'Need a working car key?')
                 : urgent ? (isSpanish ? 'Pida un cerrajero móvil ahora' : 'Get a mobile locksmith on the way')
                 : (isSpanish ? 'Pida un cerrajero a domicilio' : 'Bring a locksmith to your door')}</h2>

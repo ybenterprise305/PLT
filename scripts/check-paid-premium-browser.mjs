@@ -8,8 +8,8 @@ const captures = process.env.PAID_CAPTURE_DIR;
 const axe = process.env.PAID_AXE_PATH;
 const inventory = JSON.parse(await readFile('src/generated/build-seo-inventory.json', 'utf8'));
 const routes = inventory.pages.filter(page => page.type === 'paid');
-assert.equal(routes.length, 52);
-assert.equal(routes.filter(page => page.path.startsWith('/lp/')).length, 22);
+assert.equal(routes.length, 72);
+assert.equal(routes.filter(page => page.path.startsWith('/lp/')).length, 42);
 if (captures) await mkdir(captures, { recursive: true });
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE });
 try {
@@ -38,8 +38,18 @@ try {
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), note + ' horizontal overflow');
 
       const segments = url.split('/').filter(Boolean);
-      const slug = segments[1] === 'coral-springs' ? (segments[2] || 'emergency-locksmith') : segments[1];
-      const captureId = segments[1] === 'coral-springs' ? 'coral-springs-' + slug : slug;
+      const localCities = new Map([
+        ['coral-springs', 'Coral Springs'], ['parkland', 'Parkland'], ['coconut-creek', 'Coconut Creek'],
+        ['margate', 'Margate'], ['local', 'North Broward'],
+      ]);
+      const cityName = localCities.get(segments[1]);
+      const slug = cityName ? (segments[2] || 'emergency-locksmith') : segments[1];
+      const captureId = cityName ? segments[1] + '-' + slug : slug;
+      if (cityName) {
+        assert.equal(await page.locator('.paid-page').getAttribute('data-paid-city'), segments[1], note);
+        assert((await page.locator('h1').innerText()).includes(cityName), note);
+        assert((await page.locator('.paid-eyebrow').innerText()).includes(cityName), note);
+      }
       assert.equal(await page.locator('.paid-hero-image figcaption').count(), 0, note);
       const photo = page.locator('.paid-hero-image img');
       const picture = await photo.evaluate(async node => {
@@ -84,7 +94,7 @@ try {
         return link.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
       }), note + ' sticky obscures footer');
 
-      if (url.includes('/car-key-replacement/')) {
+      if (slug === 'car-key-replacement') {
         assert.equal(await page.locator('.paid-hero-proof [data-paid-review]').getAttribute('data-paid-review'), 'Jairo Cortez', note);
         assert.deepEqual(reviews, ['Jairo Cortez', 'Roger Celler', 'Shai Mengelgrein'], note);
         assert.match(await page.locator('#paid-tow').textContent(), /Skip the tow and dealership wait/, note);
