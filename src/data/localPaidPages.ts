@@ -5,8 +5,8 @@
  */
 export type LocalPaidPage = {
   path: string;
-  citySlug: 'coral-springs' | 'parkland' | 'coconut-creek' | 'margate';
-  cityName: 'Coral Springs' | 'Parkland' | 'Coconut Creek' | 'Margate';
+  citySlug: 'coral-springs' | 'parkland' | 'coconut-creek' | 'margate' | 'local';
+  cityName: 'Coral Springs' | 'Parkland' | 'Coconut Creek' | 'Margate' | 'North Broward';
   serviceSlug: string;
   serviceCategory?: string;
   // Only the city variant changes these; regional copy remains untouched.
@@ -160,6 +160,7 @@ const LOCAL_CITIES = [
   ['parkland', 'Parkland'],
   ['coconut-creek', 'Coconut Creek'],
   ['margate', 'Margate'],
+  ['local', 'North Broward'],
 ] as const;
 
 function localizeCopy(copy: LocalPaidPage['en'], city: LocalPaidPage['cityName']): LocalPaidPage['en'] {
