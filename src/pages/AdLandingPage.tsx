@@ -8,7 +8,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { getAdCampaignBySlug } from '../data/adLandingPagesData';
 import { paidPages } from '../data/paidPageContent';
 import { getLocalPaidPage } from '../data/localPaidPages';
-import { FEATURED_REVIEWS, GOOGLE_MAPS_REVIEWS_URL } from '../data/customerReviews';
+import { FEATURED_REVIEWS, GOOGLE_MAPS_REVIEWS_URL, PAID_PAGE_REVIEWS } from '../data/customerReviews';
 import type { CustomerReview } from '../data/customerReviews';
 import { trackPhoneClick } from '../utils/analytics';
 import './paidLanding.css';
@@ -18,7 +18,7 @@ interface AdLandingPageProps {
   onNavigate: (path: string) => void;
 }
 
-const reviewByAuthor = new Map(FEATURED_REVIEWS.map(review => [review.author, review]));
+const reviewByAuthor = new Map([...FEATURED_REVIEWS, ...PAID_PAGE_REVIEWS].map(review => [review.author, review]));
 const reviewLabelsEs: Record<string, string> = {
   'Vehicle lockout': 'Apertura de auto',
   'Home lockout': 'Apertura de vivienda',
@@ -29,6 +29,7 @@ const reviewLabelsEs: Record<string, string> = {
   'All keys lost': 'Pérdida de todas las llaves',
   'Car key replacement': 'Reemplazo de llave de auto',
   'Mobile locksmith service': 'Cerrajería móvil',
+  'Lock repair': 'Reparación de cerraduras',
 };
 
 function ReviewCard({ review, isSpanish }: { review: CustomerReview; isSpanish: boolean }) {
@@ -69,6 +70,7 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
   const copy = local ? { ...defaultCopy, ...(isSpanish ? local.es : local.en) } : defaultCopy;
   const pagePath = local?.path ?? '/lp/' + slug;
   const keyReplacement = serviceSlug === 'car-key-replacement';
+  const localLostKeys = Boolean(local) && serviceSlug === 'lost-car-keys';
   const effectiveIntent = local?.intent ?? item.intent;
   const urgent = effectiveIntent === 'urgent';
   const vehicleKeys = effectiveIntent === 'automotive' && serviceSlug !== 'ignition-repair';
@@ -118,6 +120,11 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
               <h1>{copy.headline}</h1>
               <p className="paid-lead">{copy.lead}</p>
               {callButton('ppc_hero_call')}
+              {localLostKeys && heroReview && (
+                <div className="paid-hero-proof paid-hero-inline-proof">
+                  <ReviewCard review={heroReview} isSpanish={isSpanish} />
+                </div>
+              )}
               <p className="paid-since">{cityLine}</p>
             </div>
             <figure className="paid-hero-image">
@@ -129,7 +136,7 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
           </div>
         </section>
 
-        {heroReview && (
+        {!localLostKeys && heroReview && (
           <section className="paid-wrap paid-hero-proof" aria-label={isSpanish ? 'Reseña de un cliente' : 'Customer review'}>
             <ReviewCard review={heroReview} isSpanish={isSpanish} />
           </section>
@@ -202,7 +209,7 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
             <div>
               <h2 id="paid-final">{local?.trackingSlug === 'general-locksmith'
                 ? (isSpanish ? '¿Necesita un cerrajero en ' + cityName + '?' : 'Need a locksmith in ' + cityName + '?')
-                : keyReplacement ? (isSpanish ? '¿Necesita una llave que funcione?' : 'Need a working car key?')
+                : keyReplacement || localLostKeys ? (isSpanish ? '¿Necesita una llave que funcione?' : 'Need a working car key?')
                 : urgent ? (isSpanish ? 'Pida un cerrajero móvil ahora' : 'Get a mobile locksmith on the way')
                 : (isSpanish ? 'Pida un cerrajero a domicilio' : 'Bring a locksmith to your door')}</h2>
               <p>{isSpanish ? 'Ofrecemos servicio móvil el mismo día. Llame ahora para coordinar la visita.' : 'Same-day mobile service is available. Call now to arrange your visit.'}</p>

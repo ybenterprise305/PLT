@@ -8,8 +8,8 @@ const captures = process.env.PAID_CAPTURE_DIR;
 const axe = process.env.PAID_AXE_PATH;
 const inventory = JSON.parse(await readFile('src/generated/build-seo-inventory.json', 'utf8'));
 const routes = inventory.pages.filter(page => page.type === 'paid');
-assert.equal(routes.length, 72);
-assert.equal(routes.filter(page => page.path.startsWith('/lp/')).length, 42);
+assert.equal(routes.length, 77);
+assert.equal(routes.filter(page => page.path.startsWith('/lp/')).length, 47);
 if (captures) await mkdir(captures, { recursive: true });
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE });
 try {
@@ -45,9 +45,11 @@ try {
       const cityName = localCities.get(segments[1]);
       const slug = cityName ? (segments[2] || 'emergency-locksmith') : segments[1];
       const captureId = cityName ? segments[1] + '-' + slug : slug;
+      const localLostKeys = Boolean(cityName) && slug === 'lost-car-keys';
+      if (slug === 'lost-car-keys') assert.equal(await page.locator('h1').innerText(), 'All Keys Lost? Get a Replacement Today!', note);
       if (cityName) {
         assert.equal(await page.locator('.paid-page').getAttribute('data-paid-city'), segments[1], note);
-        assert((await page.locator('h1').innerText()).includes(cityName), note);
+        if (!localLostKeys) assert((await page.locator('h1').innerText()).includes(cityName), note);
         assert((await page.locator('.paid-eyebrow').innerText()).includes(cityName), note);
       }
       assert.equal(await page.locator('.paid-hero-image figcaption').count(), 0, note);
@@ -75,11 +77,18 @@ try {
           );
         }), note + ' hero image cannot be viewed clear of the sticky call bar');
       }
-      const heroProof = page.locator('main > .paid-hero-proof');
-      assert.equal(await heroProof.count(), 1, note + ' featured review missing after hero');
-      assert.equal(await page.locator('.paid-hero > .paid-wrap .paid-review').count(), 0, note + ' featured review appears above hero image');
+      const heroProof = localLostKeys
+        ? page.locator('.paid-hero .paid-hero-inline-proof')
+        : page.locator('main > .paid-hero-proof');
+      assert.equal(await heroProof.count(), 1, note + ' featured review missing');
       assert.equal(await page.locator('main > section').first().getAttribute('class'), 'paid-hero', note);
-      assert(await heroProof.evaluate(node => node.previousElementSibling?.classList.contains('paid-hero')), note + ' featured review must immediately follow hero');
+      if (localLostKeys) {
+        assert.equal(await heroProof.locator('[data-paid-review]').getAttribute('data-paid-review'), 'Shai Mengelgrein', note);
+        assert(await heroProof.evaluate(node => node.previousElementSibling?.getAttribute('data-paid-cta') === 'ppc_hero_call'), note + ' lost-key proof must immediately follow the hero call button');
+      } else {
+        assert.equal(await page.locator('.paid-hero > .paid-wrap .paid-review').count(), 0, note + ' featured review appears above hero image');
+        assert(await heroProof.evaluate(node => node.previousElementSibling?.classList.contains('paid-hero')), note + ' featured review must immediately follow hero');
+      }
       const reviews = await page.locator('[data-paid-review]').evaluateAll(cards => cards.map(card => card.getAttribute('data-paid-review')));
       assert(reviews.length >= 2 && reviews.length <= 3 && new Set(reviews).size === reviews.length, note);
       const faq = page.locator('.paid-faq details');
@@ -95,12 +104,15 @@ try {
       }), note + ' sticky obscures footer');
 
       if (slug === 'car-key-replacement') {
-        assert.equal(await page.locator('.paid-hero-proof [data-paid-review]').getAttribute('data-paid-review'), 'Jairo Cortez', note);
-        assert.deepEqual(reviews, ['Jairo Cortez', 'Roger Celler', 'Shai Mengelgrein'], note);
+        assert.equal(await page.locator('.paid-hero-proof [data-paid-review]').getAttribute('data-paid-review'), 'Tyrique Lombar', note);
+        assert.deepEqual(reviews, ['Tyrique Lombar', 'ROBERTO YOUNG', 'Shai Mengelgrein'], note);
         assert.match(await page.locator('#paid-tow').textContent(), /Skip the tow and dealership wait/, note);
         assert(await page.locator('#paid-key-types').isVisible(), note);
         assert.equal(await page.getByText('If the vehicle needs to be present', { exact: false }).count(), 0, note);
       }
+      if (slug === 'lost-car-keys') assert.deepEqual(reviews, ['Shai Mengelgrein', 'Tyrique Lombar', 'ROBERTO YOUNG'], note);
+      if (slug === 'car-lockout') assert.equal(reviews[0], 'michelet silien', note);
+      if (slug === 'lock-repair') assert.equal(reviews[0], 'M L', note);
       if (axe && url.startsWith('/lp/')) {
         await page.addScriptTag({ path: axe });
         const violations = await page.evaluate(async () => (await window.axe.run({

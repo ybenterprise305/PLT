@@ -1,6 +1,6 @@
 import { CITY_IDS } from '../config/localPaidGeoIds.mjs';
 
-const services = new Set(['', 'car-key-replacement', 'car-lockout', 'house-lockout', 'lock-rekeying']);
+const services = new Set(['', 'car-key-replacement', 'lost-car-keys', 'car-lockout', 'house-lockout', 'lock-rekeying']);
 
 // Only neutral local campaign entry URLs are routed. Direct city pages remain stable.
 export function resolveLocalDestination(url) {

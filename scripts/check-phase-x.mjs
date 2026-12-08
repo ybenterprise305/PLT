@@ -13,7 +13,7 @@ const organic = pages.filter(page => page.indexable);
 const geographic = pages.filter(page => page.indexable && /^\/(?:es\/)?service-areas(?:\/|$)/.test(page.path));
 const requiredPaid = ['car-lockout','house-lockout','car-key-replacement','lost-car-keys','car-key-fob-programming','emergency-locksmith'];
 const toHtml = page => path.join(buildRoot,page.path,'index.html');
-assert.equal(paid.length,72,'Expected 47 regional + 25 local paid routes');
+assert.equal(paid.length,77,'Expected 47 regional + 30 local paid routes');
 assert.equal(organic.length,235,'Unexpected organic-page inventory: review and explicitly update expected baseline when approved');
 assert.equal(geographic.length,162,'Unexpected geographic-page inventory');
 for (const slug of requiredPaid) {

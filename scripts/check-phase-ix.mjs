@@ -43,14 +43,14 @@ for (const item of fs.readdirSync(root, { recursive: true })) {
 }
 const { pages } = JSON.parse(fs.readFileSync('src/generated/build-seo-inventory.json', 'utf8'));
 const paid = pages.filter(page => page.type === 'paid');
-assert.equal(paid.length, 72);
+assert.equal(paid.length, 77);
 for (const page of pages.filter(page => page.indexable || page.type === 'paid')) {
   const html = fs.readFileSync(path.join(root, page.path, 'index.html'), 'utf8');
   const tag = html.match(/<meta\b[^>]*\bname="robots"[^>]*>/i)?.[0];
   assert(tag, `Missing robots tag: ${page.path}`);
   assert.equal(/\bnoindex\b/i.test(tag), page.type === 'paid', `Unexpected robots policy: ${page.path}`);
 }
-console.log('Phase IX static security policy, 72 paid robots directives, and build exposure checks passed.');
+console.log('Phase IX static security policy, 77 paid robots directives, and build exposure checks passed.');
 
 // The Phase IX PR is the one-time deployed acceptance run. After release,
 // use --live with an immutable Workers preview origin for a repeatable check.

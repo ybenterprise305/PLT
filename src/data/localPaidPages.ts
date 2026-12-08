@@ -74,6 +74,33 @@ const CORAL_SPRINGS_PAGES: LocalPaidPage[] = [
     },
   },
   {
+    path: '/lp/coral-springs/lost-car-keys',
+    citySlug: area, cityName: 'Coral Springs',
+    serviceSlug: 'lost-car-keys',
+    en: {
+      headline: 'All Keys Lost? Get a Replacement Today!',
+      lead: 'No original key? No tow needed. We come to your vehicle in Coral Springs to cut and program a replacement for most makes and models. Call to check same-day availability.',
+      call: 'Call Now for Lost Car Keys',
+      benefits: ['Replacement keys without an original or spare for most vehicles', 'On-site cutting and programming', 'Transponder, remote and push-to-start key options'],
+      faqs: [
+        ['Can you make a key without the original?', 'Yes, for most compatible vehicles. We can cut and program a replacement where your car is parked.'],
+        ['Do I need a tow?', 'Usually not. For most compatible vehicles, we can replace your key at your location in Coral Springs.'],
+        ['Can I get a replacement today?', 'Same-day mobile service is available. Call to confirm vehicle compatibility and availability.'],
+      ],
+    },
+    es: {
+      headline: '¿Perdió todas las llaves? ¡Consiga una nueva hoy!',
+      lead: '¿No tiene la llave original? No necesita grúa. Vamos hasta su vehículo en Coral Springs para cortar y programar una llave nueva para la mayoría de las marcas y modelos. Llame para consultar disponibilidad el mismo día.',
+      call: 'Llame por una llave de auto nueva',
+      benefits: ['Reemplazo sin la llave original ni una copia para la mayoría de los vehículos', 'Corte y programación en el lugar', 'Opciones con chip, control remoto y botón de encendido'],
+      faqs: [
+        ['¿Pueden hacer una llave sin la original?', 'Sí, para la mayoría de los vehículos compatibles. Podemos cortar y programar una llave nueva donde esté estacionado su auto.'],
+        ['¿Necesito una grúa?', 'Por lo general, no. Para la mayoría de los vehículos compatibles, podemos reemplazar su llave en su ubicación en Coral Springs.'],
+        ['¿Puedo obtener una llave nueva hoy?', 'Ofrecemos servicio móvil el mismo día. Llame para confirmar compatibilidad y disponibilidad.'],
+      ],
+    },
+  },
+  {
     path: '/lp/coral-springs/car-lockout',
     citySlug: area, cityName: 'Coral Springs',
     serviceSlug: 'car-lockout',

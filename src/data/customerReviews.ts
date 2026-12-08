@@ -43,3 +43,23 @@ export const FEATURED_REVIEWS: CustomerReview[] = [
     quote: "In one word OUTSTANDING!!!   Everything including price was perfect. That's more than 1 word."
   }
 ];
+
+/** Public Google reviews selected specifically for PPC service matching. */
+export const PAID_PAGE_REVIEWS: CustomerReview[] = [
+  {
+    author: 'Tyrique Lombar', date: 'December 7, 2026', stars: 5, category: 'Replacement car key',
+    quote: 'Needed a new key made ASAP and they definitely delivered!', excerpt: true,
+  },
+  {
+    author: 'ROBERTO YOUNG', date: 'December 8, 2026', stars: 5, category: 'Car key replacement',
+    quote: 'They helped me out quick and efficient key for my 2019 ford escape',
+  },
+  {
+    author: 'michelet silien', stars: 5, category: 'Vehicle lockout',
+    quote: 'Fast, friendly, and no damage to the door', excerpt: true,
+  },
+  {
+    author: 'M L', stars: 5, category: 'Lock repair',
+    quote: 'I will definitely recommend his services.', excerpt: true,
+  },
+];

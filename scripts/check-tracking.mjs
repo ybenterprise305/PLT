@@ -15,8 +15,8 @@ const fixtures = fixtureDirectory && Object.fromEntries(await Promise.all(
 
 const { pages } = JSON.parse(await readFile('src/generated/build-seo-inventory.json', 'utf8'));
 const paid = pages.filter(page => page.type === 'paid');
-assert.equal(paid.length, 72);
-assert.equal(paid.filter(page => page.path.startsWith('/lp/')).length, 42);
+assert.equal(paid.length, 77);
+assert.equal(paid.filter(page => page.path.startsWith('/lp/')).length, 47);
 const ordinary = pages.filter(page => page.type !== 'paid' && page.status === 200);
 const representative = [...new Map(ordinary.map(page => [page.page + ':' + page.language, page])).values()];
 const viewports = [{ width: 390, height: 844 }, { width: 1440, height: 900 }];
@@ -212,8 +212,14 @@ async function check({ record, viewport, scenario }) {
       const city = record.path.split('/')[2];
       const names = { 'coral-springs': 'Coral Springs', parkland: 'Parkland', 'coconut-creek': 'Coconut Creek', margate: 'Margate', local: 'el norte de Broward' };
       await page.locator('.paid-page[lang=es]').waitFor();
-      assert.match(await page.locator('h1').innerText(), /cerrajero|llave de auto|quedó fuera|combinación/i);
-      assert((await page.locator('h1').innerText()).includes(names[city]));
+      const localLostKeys = record.path.endsWith('/lost-car-keys');
+      if (localLostKeys) {
+        assert.equal(await page.locator('h1').innerText(), '¿Perdió todas las llaves? ¡Consiga una nueva hoy!');
+        assert((await page.locator('.paid-eyebrow').innerText()).includes(names[city]));
+      } else {
+        assert.match(await page.locator('h1').innerText(), /cerrajero|llave de auto|quedó fuera|combinación/i);
+        assert((await page.locator('h1').innerText()).includes(names[city]));
+      }
       assert.match(await page.locator('#paid-faq').innerText(), /preguntas/i);
       assert.match(await page.locator('[data-paid-cta=ppc_hero_call]').innerText(), /llam/i);
     }
@@ -299,7 +305,7 @@ async function checkNavigation() {
 // elsewhere in this suite. No dialer or outbound measurement is allowed.
 async function checkRoutedAttribution() {
   const cities = [...Object.entries(CITY_IDS), ['unknown', 'local']];
-  const services = ['', '/car-key-replacement', '/car-lockout', '/house-lockout', '/lock-rekeying'];
+  const services = ['', '/car-key-replacement', '/lost-car-keys', '/car-lockout', '/house-lockout', '/lock-rekeying'];
   let cases = 0;
   for (const viewport of viewports) {
     for (const [id, city] of cities) {
