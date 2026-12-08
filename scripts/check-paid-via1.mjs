@@ -51,11 +51,11 @@ const cities = [
   ['coral-springs', 'Coral Springs'], ['parkland', 'Parkland'], ['coconut-creek', 'Coconut Creek'],
   ['margate', 'Margate'], ['local', 'North Broward'],
 ];
-const services = ['', 'car-key-replacement/', 'car-lockout/', 'house-lockout/', 'lock-rekeying/'];
+const services = ['', 'car-key-replacement/', 'lost-car-keys/', 'car-lockout/', 'house-lockout/', 'lock-rekeying/'];
 const localPaths = cities.flatMap(([slug, city]) => services.map(service => ({
   pagePath: '/lp/' + slug + '/' + service, city, slug,
 })));
-assert.equal(localPaths.length, 25);
+assert.equal(localPaths.length, 30);
 const sitemap = fs.readFileSync('dist/sitemap.xml', 'utf8');
 for (const { pagePath, city, slug } of localPaths) {
   const file = 'dist' + pagePath + 'index.html';
@@ -65,7 +65,13 @@ for (const { pagePath, city, slug } of localPaths) {
   assert.match(html, /<meta name="robots" content="noindex, follow"/, 'Local PPC page must be noindex: ' + pagePath);
   assert(html.includes('https://prolocksmith-tech.com' + pagePath), 'Missing self-referencing canonical: ' + pagePath);
   assert(html.includes('tel:+17542616528'), 'Unmodified business telephone required: ' + pagePath);
-  assert(html.indexOf('class="paid-hero"') < html.indexOf('class="paid-wrap paid-hero-proof"'), 'Review must follow hero: ' + pagePath);
+  if (pagePath.endsWith('/lost-car-keys/')) {
+    assert(html.includes('All Keys Lost? Get a Replacement Today!'), 'Urgent lost-key headline missing: ' + pagePath);
+    assert(html.includes('No original key? No tow needed.'), 'No-original and no-tow message missing: ' + pagePath);
+    assert.match(html, /class="paid-hero-proof paid-hero-inline-proof"[^>]*><figure[^>]*data-paid-review="Shai Mengelgrein"/, 'Verified lost-key review must be beside the hero CTA: ' + pagePath);
+  } else {
+    assert(html.indexOf('class="paid-hero"') < html.indexOf('class="paid-wrap paid-hero-proof"'), 'Review must follow hero: ' + pagePath);
+  }
   assert(!sitemap.includes('https://prolocksmith-tech.com' + pagePath), 'Paid page leaked into organic sitemap: ' + pagePath);
 }
 const requiredLocalCopy = [
@@ -88,4 +94,4 @@ for (const [pagePath, headline, cta, faq] of requiredLocalCopy) {
     assert(!html.includes('Call Now for Emergency Locksmith Service'), 'General page inherited emergency CTA');
   }
 }
-console.log('All original 47 paid URL contracts remain protected; 25 localized and neutral routes pass static SEO, review, phone and localized content checks.');
+console.log('All original 47 paid URL contracts remain protected; 30 localized and neutral routes pass static SEO, review, phone and localized content checks.');

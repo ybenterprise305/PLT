@@ -73,6 +73,8 @@
 .paid-hero:has(+ .paid-hero-proof) { padding-bottom: 12px; }
 .paid-hero-proof { max-width: 1160px; padding-bottom: 8px; }
 .paid-hero-proof .paid-review { max-width: 620px; }
+.paid-hero-inline-proof { margin-top: 15px; }
+.paid-hero-inline-proof .paid-review { font-size: .9rem; }
 .paid-hero-proof .paid-review { border-left: 3px solid var(--paid-ochre); padding: 11px 14px; }
 .paid-hero-image img { display: block; width: 100%; height: auto; border-radius: 14px; }
 

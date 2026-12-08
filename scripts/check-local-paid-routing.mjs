@@ -17,7 +17,7 @@ const expectedCities = {
 assert.deepEqual(CITY_IDS, expectedCities);
 
 const origin = 'https://prolocksmith-tech.com';
-const services = ['', '/car-key-replacement', '/car-lockout', '/house-lockout', '/lock-rekeying'];
+const services = ['', '/car-key-replacement', '/lost-car-keys', '/car-lockout', '/house-lockout', '/lock-rekeying'];
 const tags = 'gclid=local%2Bclick&gbraid=A%2Fb&wbraid=B%20c' +
   '&utm_source=google&utm_medium=cpc&utm_campaign=local&utm_term=locksmith+near+me' +
   '&utm_content=variant%2520&custom=&custom=kept&lang=es';
@@ -67,7 +67,7 @@ for (const service of services) {
   for (const query of disallowedQueries) await assertPassthrough('/lp/local' + service + '/' + query);
 }
 for (const path of ['/', '/contact/', '/lp/car-lockout/', '/landing/car-lockout/',
-  '/lp/coral-springs/', '/lp/parkland/car-lockout/', '/lp/local/unknown/', '/lp/Local/', '/lp/locality/']) {
+  '/lp/coral-springs/', '/lp/parkland/car-lockout/', '/lp/parkland/lost-car-keys/', '/lp/lost-car-keys/', '/lp/local/unknown/', '/lp/Local/', '/lp/locality/']) {
   await assertPassthrough(path + '?loc_physical_ms=9052641&' + tags);
 }
 for (const method of ['POST', 'OPTIONS']) await assertPassthrough('/lp/local/?loc_physical_ms=9052641', method);

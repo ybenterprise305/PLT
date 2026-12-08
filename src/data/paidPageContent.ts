@@ -32,7 +32,7 @@ export const paidPages: Record<string, PaidPage> = {
   "lock-repair": {
     intent: "planned",
     alt: ["Locksmith testing the lever on a closed interior door", "Cerrajero probando la manija de una puerta interior cerrada"],
-    reviews: ["Liad Mizrachi", "Leilani Winterdaal"],
+    reviews: ["M L", "Liad Mizrachi", "Leilani Winterdaal"],
     en: {
       headline: "Get your door locking properly again",
       lead: "A stuck latch or deadbolt shouldn’t leave you fighting your door. We come to you to find what’s binding and repair the lock when the hardware can be saved. Same-day service is available.",
@@ -59,7 +59,7 @@ export const paidPages: Record<string, PaidPage> = {
   "car-lockout": {
     intent: "urgent",
     alt: ["Locksmith using a slim tool at a car door lock", "Cerrajero usando una herramienta delgada en la cerradura de un auto"],
-    reviews: ["Jacob Maman", "orgest gjyli"],
+    reviews: ["michelet silien", "Jacob Maman", "orgest gjyli"],
     en: {
       headline: "Locked out of your car? We’ll come to you.",
       lead: "Keys locked inside? A mobile locksmith comes to your car, SUV, van or pickup across South Florida. Call now to get help where you’re parked.",
@@ -86,7 +86,7 @@ export const paidPages: Record<string, PaidPage> = {
   "car-key-replacement": {
     intent: "automotive",
     alt: ["Hand holding a car key and remote fob with Pro Locksmith Tech tags", "Mano sosteniendo una llave de auto y un control remoto con llaveros de Pro Locksmith Tech"],
-    reviews: ["Jairo Cortez", "Roger Celler", "Shai Mengelgrein"],
+    reviews: ["Tyrique Lombar", "ROBERTO YOUNG", "Shai Mengelgrein"],
     en: {
       headline: "Get a new car key made right at your location",
       lead: "Lost your car key, need a spare, or have a key fob that stopped working? Our mobile locksmiths come to your location to cut and program car keys and fobs. Same-day service is available.",
@@ -439,10 +439,10 @@ export const paidPages: Record<string, PaidPage> = {
   "lost-car-keys": {
     intent: "automotive",
     alt: ["Mobile locksmith handing a replacement key fob to a driver beside a parked car", "Cerrajero móvil entregando un control de repuesto a un conductor junto a un auto estacionado"],
-    reviews: ["Shai Mengelgrein", "Roger Celler", "Jairo Cortez"],
+    reviews: ["Shai Mengelgrein", "Tyrique Lombar", "ROBERTO YOUNG"],
     en: {
-      headline: "Lost every car key? Get a replacement where you’re parked.",
-      lead: "Even without a spare, we can cut and program a replacement at your location for most vehicle makes and models. Same-day service is available.",
+      headline: "All Keys Lost? Get a Replacement Today!",
+      lead: "No original key? No tow needed. We cut and program a replacement where your vehicle is parked for most makes and models. Call to check same-day availability.",
       call: "Call Now for Lost Car Keys",
       benefits: ["All-keys-lost service at your location", "Transponder, remote, and push-to-start key options", "On-site cutting and programming"],
       faqs: [
