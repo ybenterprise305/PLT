@@ -1,3 +1,4 @@
+import { CoralSpringsLink } from '../components/CoralSpringsLink';
 import { PhoneText } from '../components/WebsitePhone';
 import { ServiceCallPanel } from '../components/ServiceCallPanel';
 import { CompletedWorkLink } from '../components/CompletedWorkLink';
@@ -116,6 +117,7 @@ export function SpanishContentPage({ path }: Props) {
           </div>
           <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
             <CompletedWorkLink topic={service.slug} />
+            <CoralSpringsLink topic={service.slug} />
             <LocalizedA href="/service-areas" className="inline-flex min-h-11 items-center font-semibold text-amber-300 underline underline-offset-4">
               Consulte nuestras áreas de servicio
             </LocalizedA>
