@@ -1,3 +1,4 @@
+import { CoralSpringsLink } from '../components/CoralSpringsLink';
 import { PhoneText } from '../components/WebsitePhone';
 import { CompletedWorkLink } from '../components/CompletedWorkLink';
 import { StructuredData } from '../components/StructuredData';
@@ -60,6 +61,10 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
               <span className="flex items-center gap-2"><MapPin className="h-4 w-4 text-amber-400" />{isSpanish ? 'Sur de Florida' : 'South Florida'}</span>
               <span className="flex items-center gap-2"><Clock className="h-4 w-4 text-amber-400" />{isSpanish ? '24/7 día y noche' : '24/7 day and night'}</span>
             </div>
+            <p className="text-sm text-slate-300">
+              {isSpanish ? '¿Está cerca de nuestra zona base?' : 'Near our home base?'}{' '}
+              <CoralSpringsLink topic="home" />
+            </p>
           </div>
           <div className="overflow-hidden rounded-3xl border border-slate-700 bg-slate-900 plt-hero-frame">
             <picture>

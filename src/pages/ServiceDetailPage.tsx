@@ -1,3 +1,4 @@
+import { CoralSpringsLink } from '../components/CoralSpringsLink';
 import { PhoneText } from '../components/WebsitePhone';
 import { ServiceCallPanel } from '../components/ServiceCallPanel';
 import { PAYMENT_METHODS } from '../config/business';
@@ -180,6 +181,7 @@ export function ServiceDetailPage({ slug, onNavigate }: ServiceDetailPageProps) 
             <span className="inline-flex items-center gap-1.5"><MapPin className="h-4 w-4" />{isSpanish ? 'Servicio en el sur de Florida' : 'South Florida service area'}</span>
             <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-4 w-4" />{isSpanish ? 'Vamos a su ubicación' : 'We come to your location'}</span>
             <LocalizedA href="/reviews" className="underline underline-offset-4">{isSpanish ? 'Opiniones reales en Google' : 'Real Google customer reviews'}</LocalizedA>
+            <CoralSpringsLink topic={service.slug} />
           </div>
         </section>
 

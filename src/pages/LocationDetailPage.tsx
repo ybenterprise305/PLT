@@ -1,3 +1,4 @@
+import { getServiceImage } from '../assets/images/serviceImages';
 import { PhoneText } from '../components/WebsitePhone';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { CityLocalInformation } from '../components/CityLocalInformation';
@@ -25,6 +26,8 @@ export function LocationDetailPage({ slug, onNavigate }: RouteProps) {
 
   const city = cityMatch?.city;
   const place = city?.name ?? county.name;
+  const coralSprings = city?.slug === 'coral-springs';
+  const keyIllustration = coralSprings ? getServiceImage('key-replacement') : undefined;
   const path = '/service-areas/' + slug;
   const title = es ? 'Cerrajero móvil en ' + place : 'Mobile locksmith in ' + place;
   const intro = city
@@ -51,6 +54,18 @@ export function LocationDetailPage({ slug, onNavigate }: RouteProps) {
     return area ? [area] : [];
   });
 
+  const helpContent = help && (<>
+      <h2 className="font-heading text-2xl font-bold text-white">{help.title[language]}</h2>
+      <p className="mt-3 max-w-3xl leading-7 text-slate-300">{help.detail[language]}</p>
+      {coralSprings && <p className="mt-3 max-w-3xl leading-7 text-slate-300">{es
+        ? 'Si perdió la única llave, llame para consultar si podemos hacer otra en el lugar. La compatibilidad depende de la marca, el modelo y el año del vehículo.'
+        : 'If your only key is missing, call to find out if we can make a new one where the car is parked. Compatibility depends on the vehicle’s make, model and year.'}</p>}
+      <ul className="mt-4 flex flex-wrap gap-3">
+        <li><LocalizedA className={linkStyle} href={'/services/' + help.service}>{localServiceLabels[help.service][language]}</LocalizedA></li>
+        <li><LocalizedA className={linkStyle} href={guide[1]}>{guide[0]}</LocalizedA></li>
+      </ul>
+  </>);
+
   return (
     <div className="mx-auto max-w-6xl space-y-8 px-5 py-10 sm:py-14">
       <SEOHead title={title + ' | Pro Locksmith Tech'} description={description} canonicalPath={path} />
@@ -73,13 +88,42 @@ export function LocationDetailPage({ slug, onNavigate }: RouteProps) {
         </p>
       )}
 
-      {help && <section className={panel + ' plt-paper'}>
-        <h2 className="font-heading text-2xl font-bold text-white">{help.title[language]}</h2>
-        <p className="mt-3 max-w-3xl leading-7 text-slate-300">{help.detail[language]}</p>
-        <ul className="mt-4 flex flex-wrap gap-3">
-          <li><LocalizedA className={linkStyle} href={'/services/' + help.service}>{localServiceLabels[help.service][language]}</LocalizedA></li>
-          <li><LocalizedA className={linkStyle} href={guide[1]}>{guide[0]}</LocalizedA></li>
-        </ul>
+      {help && <section className={panel + ' plt-paper' + (keyIllustration ? ' grid items-start gap-5 lg:grid-cols-[2fr_1fr]' : '')}>
+        {keyIllustration ? <div>{helpContent}</div> : helpContent}
+        {keyIllustration && <figure className="max-w-sm">
+          <img src={keyIllustration.src} srcSet={keyIllustration.srcSet}
+            sizes="(min-width: 1024px) 325px, (min-width: 460px) 384px, calc(100vw - 5.5rem)"
+            width={960} height={640} loading="lazy" decoding="async"
+            alt={es ? keyIllustration.esAlt : keyIllustration.enAlt}
+            className="aspect-[3/2] w-full rounded-xl object-cover" />
+          <figcaption className="mt-1 text-xs text-slate-300">{es ? 'Imagen ilustrativa del servicio' : 'Service illustration'}</figcaption>
+        </figure>}
+      </section>}
+
+      {coralSprings && <section className={panel} aria-labelledby="coral-springs-lock-help">
+        <h2 id="coral-springs-lock-help" className="font-heading text-2xl font-bold text-white">
+          {es ? 'Aperturas y reparación de cerraduras en Coral Springs' : 'Lockouts and lock repair in Coral Springs'}
+        </h2>
+        <div className="mt-4 grid gap-5 sm:grid-cols-2">
+          <div>
+            <h3 className="text-lg font-bold text-white">{es ? '¿Quedó fuera de su auto o vivienda?' : 'Locked out of your car or home?'}</h3>
+            <p className="mt-2 leading-7 text-slate-300">{es
+              ? 'Ya sea en un estacionamiento o en la puerta de su casa, podemos ir a su ubicación. Llame para consultar la disponibilidad y el tiempo estimado de llegada.'
+              : 'Whether you’re in a parking lot or at your front door, we can come to you. Call to check availability and get an estimated arrival time.'}</p>
+            <LocalizedA className={linkStyle + ' mt-3'} href="/services/emergency-lockout-service">
+              {es ? 'Servicio de apertura' : 'Car and home lockouts'}
+            </LocalizedA>
+          </div>
+          <div>
+            <h3 className="text-lg font-bold text-white">{es ? '¿El cerrojo se atasca o no cierra?' : 'Deadbolt sticking or not latching?'}</h3>
+            <p className="mt-2 leading-7 text-slate-300">{es
+              ? 'Revisamos la cerradura y la alineación de la puerta. Si es posible repararla en vez de cambiarla, le explicamos la opción antes de empezar.'
+              : 'We check the lock and door alignment. If repair is an option instead of replacement, we can explain what would be involved before starting.'}</p>
+            <LocalizedA className={linkStyle + ' mt-3'} href="/services/lock-repair">
+              {es ? 'Reparación de cerraduras' : 'Door lock repair'}
+            </LocalizedA>
+          </div>
+        </div>
       </section>}
 
       <section className={panel}>
