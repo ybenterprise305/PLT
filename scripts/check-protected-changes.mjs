@@ -157,6 +157,15 @@ const reviewedLostKeysCandidate = base === '4bb2e11800633819d121f73f78e2cc86c721
     '.', ':(exclude)scripts/check-protected-changes.mjs',
   ])).digest('hex') === '9267ed1fe1d1d2bb92ae661b3ea6a56e7b10d2f1c1849aa669d12b9089a0f29a';
 
+// Owner-requested bilingual trust copy beside the existing paid phone CTA.
+const approvedPaidTrustCopy = base === 'fe7a39e2d63d59b3deeed5501fd280fef6ef7b45'
+  && changed.includes('scripts/check-protected-changes.mjs')
+  && touched.length === 2
+  && createHash('sha256').update(execFileSync('git', [
+    'diff', '--raw', '--no-abbrev', '--no-renames', base, 'HEAD', '--',
+    '.', ':(exclude)scripts/check-protected-changes.mjs',
+  ])).digest('hex') === 'c1060f8561d7cfc82b01664becadaf329d89ca629133ade0f6ed0ec18d9af6e8';
+
 const summary = [
   '### Phase X paid-page source change gate',
   '',
@@ -164,7 +173,9 @@ const summary = [
   'Protected source files modified: ' + touched.length,
   ...touched.map(file => '- ' + file),
   '',
-  reviewedLostKeysCandidate
+  approvedPaidTrustCopy
+    ? 'PASS: exact bilingual paid trust copy and its regression checks.'
+    : reviewedLostKeysCandidate
     ? 'PASS: exact lost-key landing page and PPC reviews candidate.'
     : approvedLocalExpansionRelease
     ? 'PASS: exact owner-approved PR #59 local PPC expansion production release.'
@@ -196,5 +207,5 @@ if (process.env.GITHUB_STEP_SUMMARY) {
   fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
 }
 console.log(summary);
-assert(touched.length === 0 || approvedPaidPageRelease || approvedVehicleLockoutRelease || approvedCallTrackingRelease || approvedPremiumPaidRelease || approvedPaidImageRefresh || approvedCarKeyCopy || approvedPaidCallCoverage || approvedCoralSpringsFoundation || approvedReactCallTrackingRelease || approvedLocalExpansionRelease || reviewedLostKeysCandidate,
+assert(touched.length === 0 || approvedPaidPageRelease || approvedVehicleLockoutRelease || approvedCallTrackingRelease || approvedPremiumPaidRelease || approvedPaidImageRefresh || approvedCarKeyCopy || approvedPaidCallCoverage || approvedCoralSpringsFoundation || approvedReactCallTrackingRelease || approvedLocalExpansionRelease || reviewedLostKeysCandidate || approvedPaidTrustCopy,
   'Revenue-critical paid landing/tracking sources must not change in an ordinary release');
