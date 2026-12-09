@@ -32,6 +32,15 @@ try {
       assert.equal(await page.locator('main input, main select, main form').count(), 0, note);
       const hero = await page.locator('[data-paid-cta=ppc_hero_call]').boundingBox();
       assert(hero && hero.y + hero.height <= height - (width < 1024 ? 70 : 0), note + ' hero call below fold');
+      const trust = page.locator('.paid-call-trust');
+      assert.equal(await trust.count(), 1, note + ' missing or repeated call trust copy');
+      assert(await trust.evaluate(node => node.previousElementSibling?.getAttribute('data-paid-cta') === 'ppc_hero_call'), note + ' trust copy must follow the hero call button');
+      assert.equal(await trust.locator('a').getAttribute('href'), 'https://maps.google.com/maps?cid=16992150185739281311', note + ' wrong Google review destination');
+      assert.match(await trust.textContent(), /5\.0 on Google.*Call for an ETA.*Ask if we can beat it\./, note + ' missing qualified trust copy');
+      if (width === 390) {
+        const rating = await trust.locator('a').boundingBox();
+        assert(rating && rating.y + rating.height <= height - 70, note + ' rating is behind sticky call bar');
+      }
       const sticky = page.locator('.paid-sticky');
       assert.equal(await sticky.isVisible(), width < 1024, note);
       if (width < 1024) assert.equal(await sticky.evaluate(node => getComputedStyle(node).position), 'fixed', note);
@@ -84,7 +93,7 @@ try {
       assert.equal(await page.locator('main > section').first().getAttribute('class'), 'paid-hero', note);
       if (localLostKeys) {
         assert.equal(await heroProof.locator('[data-paid-review]').getAttribute('data-paid-review'), 'Shai Mengelgrein', note);
-        assert(await heroProof.evaluate(node => node.previousElementSibling?.getAttribute('data-paid-cta') === 'ppc_hero_call'), note + ' lost-key proof must immediately follow the hero call button');
+        assert(await heroProof.evaluate(node => node.previousElementSibling?.classList.contains('paid-call-trust')), note + ' lost-key proof must immediately follow the hero trust copy');
       } else {
         assert.equal(await page.locator('.paid-hero > .paid-wrap .paid-review').count(), 0, note + ' featured review appears above hero image');
         assert(await heroProof.evaluate(node => node.previousElementSibling?.classList.contains('paid-hero')), note + ' featured review must immediately follow hero');
@@ -135,6 +144,13 @@ try {
         }
       }
     }
+    const spanishRoute = '/lp/local/lost-car-keys/?lang=es';
+    await page.goto(origin + spanishRoute);
+    const spanishTrust = page.locator('.paid-call-trust');
+    await spanishTrust.getByText('5 de 5 en Google · Ver reseñas', { exact: true }).waitFor();
+    assert.match(await spanishTrust.textContent(), /Llame para saber cuándo podemos llegar/);
+    assert.match(await spanishTrust.textContent(), /Pregunte si podemos mejorarlo/);
+    assert.equal(await page.locator('[data-paid-cta=ppc_hero_call]').getAttribute('href'), 'tel:+17542616528');
     console.log(`All ${routes.length} premium paid URLs passed at ${width} × ${height}`);
     await context.close();
   }));

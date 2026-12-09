@@ -69,6 +69,9 @@
   font-weight: 760;
 }
 .paid-call:hover { background: #ffda82; }
+.paid-call-trust { margin-top: 6px; max-width: 47ch; font-size: .9rem; }
+.paid-google-rating { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 7px; min-height: 32px; font-weight: 720; text-decoration: underline; text-underline-offset: 3px; }
+.paid-google-rating .paid-stars { align-self: center; text-decoration: none; }
 .paid-number { font-size: .88rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .paid-hero:has(+ .paid-hero-proof) { padding-bottom: 12px; }
 .paid-hero-proof { max-width: 1160px; padding-bottom: 8px; }

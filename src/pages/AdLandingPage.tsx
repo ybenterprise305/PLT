@@ -120,6 +120,15 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
               <h1>{copy.headline}</h1>
               <p className="paid-lead">{copy.lead}</p>
               {callButton('ppc_hero_call')}
+              <div className="paid-call-trust">
+                <a className="paid-google-rating" href={GOOGLE_MAPS_REVIEWS_URL}>
+                  <span className="paid-stars" aria-hidden="true">★★★★★</span>
+                  <span>{isSpanish ? '5 de 5 en Google · Ver reseñas' : '5.0 on Google · Read customer reviews'}</span>
+                </a>
+                <p>{isSpanish
+                  ? 'Servicio móvil rápido. Llame para saber cuándo podemos llegar. ¿Ya tiene un presupuesto? Pregunte si podemos mejorarlo.'
+                  : 'Fast mobile service. Call for an ETA. Already have a quote? Ask if we can beat it.'}</p>
+              </div>
               {localLostKeys && heroReview && (
                 <div className="paid-hero-proof paid-hero-inline-proof">
                   <ReviewCard review={heroReview} isSpanish={isSpanish} />
