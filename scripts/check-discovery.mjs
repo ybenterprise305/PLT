@@ -34,7 +34,7 @@ for (const token of ['*', 'googlebot', 'bingbot', 'oai-searchbot', 'chatgpt-user
 const guide = fs.readFileSync('dist/llms.txt', 'utf8');
 assert.equal(guide, fs.readFileSync('src/generated/llms.txt', 'utf8'));
 assert(guide.startsWith('# Pro Locksmith Tech\n') && guide.includes('(754) 261-6528') &&
-  guide.includes('24/7 mobile locksmith') && guide.includes('since 2000'), 'Incorrect business information');
+  guide.includes('mobile locksmith based in Coral Springs, Florida') && guide.includes('Broward, Miami-Dade and Palm Beach') && guide.includes('check availability'), 'Incorrect business information');
 const links = Array.from(guide.matchAll(/^\- \[[^\n]+\]\((https?:\/\/[^\n]+)\)$/gm), match => match[1]);
 assert.equal(new Set(links).size, links.length, 'Duplicate discovery links');
 const internal = links.filter(link => new URL(link).origin === site);

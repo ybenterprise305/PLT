@@ -22,8 +22,8 @@ export function ContactPage() {
     <div className="min-h-screen bg-slate-900 text-slate-100 py-12">
       <SEOHead
         title={isSpanish 
-          ? "Contacto Pro Locksmith Tech | Despacho Móvil 24/7 Sur de la Florida"
-          : "Contact Pro Locksmith Tech | 24/7 Mobile Dispatch South Florida"}
+          ? "Contacto de Pro Locksmith Tech | Florida"
+          : "Contact Pro Locksmith Tech | Florida"}
         description={isSpanish
           ? "Llame al +1 754-261-6528 para despacho de cerrajería móvil 24/7 en Broward, Miami-Dade y Palm Beach. Vamos directamente a donde esté."
           : "Call +1 754-261-6528 for 24/7 mobile locksmith dispatch across Broward, Miami-Dade, and Palm Beach counties. We come directly to you."}
@@ -297,7 +297,7 @@ export function ContactPage() {
         <div className="bg-slate-950 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-4">
           <h3 className="font-heading font-bold text-xl text-white flex items-center gap-2">
             <MapPin className="w-5 h-5 text-amber-400" />
-            <span>{isSpanish ? 'Territorio Móvil del Sur de la Florida' : 'South Florida Mobile Service Territory'}</span>
+            <span>{isSpanish ? 'Áreas de cerrajería móvil en Florida' : 'Mobile Locksmith Service Areas in Florida'}</span>
           </h3>
           <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
             {isSpanish 

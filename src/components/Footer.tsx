@@ -28,8 +28,8 @@ export function Footer() {
           <div className="space-y-3">
             <LocalizedA href="/" className="plt-brand" aria-label="Pro Locksmith Tech"><Logo size="md" /></LocalizedA>
             <p className="max-w-[33ch] text-slate-300">{isSpanish
-              ? 'Cerrajería móvil para autos, viviendas y negocios en el sur de Florida desde 2000. Atención las 24 horas.'
-              : 'Mobile locksmith service for vehicles, homes and businesses across South Florida since 2000. Available 24 hours.'}</p>
+              ? 'Cerrajería móvil para autos, viviendas y negocios. Con base en Coral Springs y en expansión en Florida.'
+              : 'Mobile locksmith service for cars, homes and businesses. Based in Coral Springs and expanding in Florida.'}</p>
             <LocalizedA href={TEL} className="plt-text-link"
               onClick={() => trackPhoneClick({ ctaLocation: 'footer_call_link', pagePath: window.location.pathname })}>
               <Phone size={16} className="mr-2" aria-hidden="true" /><PhoneText />

@@ -5,6 +5,7 @@ import { discoveryResource } from './discovery-resource.mjs';
 const { outputFiles } = await build({
   stdin: {
     contents: `
+      export { getExpansionRoutes } from './src/data/floridaExpansion';
       import * as business from './src/config/business';
       export { business };
       export { getRouteRegistry, errorRoute, serviceRedirects } from './src/config/routeRegistry';
@@ -28,14 +29,15 @@ const { outputFiles } = await build({
 });
 
 const encoded = Buffer.from(outputFiles[0].text).toString('base64');
-const { business, services, counties, getRouteRegistry, errorRoute, serviceRedirects } = await import(`data:text/javascript;base64,${encoded}`);
+const { business, services, counties, getRouteRegistry, getExpansionRoutes, errorRoute, serviceRedirects } = await import(`data:text/javascript;base64,${encoded}`);
 await mkdir('src/generated', { recursive: true });
 await writeFile('src/generated/navigation.ts',
   `// Generated from service and area data by scripts/generate-navigation.mjs.\nexport const services = ${JSON.stringify(services, null, 2)};\nexport const counties = ${JSON.stringify(counties, null, 2)};\n`);
 
-const registry = getRouteRegistry();
+const registry = [...getRouteRegistry(), ...getExpansionRoutes()];
+if (new Set(registry.map(route => route.path)).size !== registry.length) throw new Error('Duplicate registered routes');
 const clients = Object.fromEntries(registry.map(route => [route.path, [route.page, route.slug || '']]));
-const translations = registry.filter(route => route.language === 'en' && route.alternates).map(route => route.path);
+const translations = registry.filter(route => route.language === 'en' && (route.alternates || route.type === 'expansion')).map(route => route.path);
 await writeFile('src/generated/routeData.ts',
   `// Generated from the publication registry.
 export const clients: Record<string, [string, string]> = ${JSON.stringify(clients)};
