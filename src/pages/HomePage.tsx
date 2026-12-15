@@ -28,10 +28,10 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
   return (
     <div className="bg-slate-950 text-white">
       <SEOHead
-        title={isSpanish ? 'Cerrajero móvil 24/7 en el sur de Florida | Pro Locksmith Tech' : '24/7 Mobile Locksmith South Florida | Pro Locksmith Tech'}
+        title={isSpanish ? 'Cerrajería móvil en Florida | Pro Locksmith Tech' : 'Mobile Locksmith in Florida | Pro Locksmith Tech'}
         description={isSpanish
-          ? 'Cerrajería móvil las 24 horas en el sur de Florida: aperturas de autos y casas, llaves de auto, programación de controles y cambio de cerraduras. Llame al (754) 261-6528.'
-          : '24/7 mobile locksmith in South Florida. Car lockouts, replacement car keys, key fob programming, home lockouts and rekeying. Call (754) 261-6528.'}
+          ? 'Cerrajería móvil con base en Coral Springs para autos, viviendas y negocios. Consulta las áreas de servicio en Florida y la disponibilidad.'
+          : 'Mobile locksmith based in Coral Springs for cars, homes and businesses. See our Florida service areas and check local availability.'}
         canonicalPath="/"
       />
       {!isSpanish && <StructuredData data={siteIdentity} />}
@@ -40,16 +40,16 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
           <div className="space-y-5">
             <p className="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-amber-400/10 px-3 py-2 text-sm font-semibold text-amber-300">
               <Clock className="h-4 w-4" aria-hidden="true" />
-              {isSpanish ? 'Servicio móvil 24/7, día y noche · Vamos hasta usted' : '24/7 day and night · We Come to You'}
+              {isSpanish ? 'Cerrajería móvil · Vamos hasta usted' : 'Mobile Locksmith · We Come to You'}
             </p>
             <h1 className="max-w-2xl font-heading text-4xl font-extrabold leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl">
-              {isSpanish ? '¿Necesita un cerrajero en el sur de Florida?' : 'Need a Locksmith in South Florida?'}
+              {isSpanish ? '¿Necesita un cerrajero en Florida?' : 'Need a Locksmith in Florida?'}
               <span className="mt-2 block text-amber-400">{isSpanish ? 'Llámenos ahora.' : 'We’re One Call Away.'}</span>
             </h1>
             <p className="max-w-xl text-base leading-7 text-slate-200 sm:text-lg">
               {isSpanish
-                ? 'Aperturas de autos y casas, llaves de auto, programación de controles y cambio de cerraduras. Servicio móvil en el sur de Florida, todos los días.'
-                : 'Serving South Florida since 2000. Get same-day car key replacement, on-site key fob programming, car and home lockouts, lock changes and more across Miami-Dade, Broward and Palm Beach counties.'}
+                ? 'Aperturas de autos y casas, llaves de auto y cambios de cerraduras. Con base en Coral Springs, atendemos el sur de Florida y otras ciudades del estado.'
+                : 'Car keys, car and home lockouts, and lock changes. Based in Coral Springs, we serve South Florida and select cities across the state.'}
             </p>
             <LocalizedA href={TEL} onClick={() => call('homepage_hero_call')}
               className="inline-flex min-h-[58px] w-full items-center justify-center gap-3 rounded-xl bg-amber-400 px-6 py-4 text-lg font-extrabold text-slate-950 shadow-lg hover:bg-amber-300 sm:w-auto">
@@ -58,8 +58,8 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
             </LocalizedA>
             <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-300">
               <span className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-amber-400" />{isSpanish ? 'Servicio móvil' : 'Mobile service'}</span>
-              <span className="flex items-center gap-2"><MapPin className="h-4 w-4 text-amber-400" />{isSpanish ? 'Sur de Florida' : 'South Florida'}</span>
-              <span className="flex items-center gap-2"><Clock className="h-4 w-4 text-amber-400" />{isSpanish ? '24/7 día y noche' : '24/7 day and night'}</span>
+              <span className="flex items-center gap-2"><MapPin className="h-4 w-4 text-amber-400" />{isSpanish ? 'Con base en Coral Springs, FL' : 'Based in Coral Springs, FL'}</span>
+              <span className="flex items-center gap-2"><Clock className="h-4 w-4 text-amber-400" />{isSpanish ? 'Consulta de disponibilidad' : 'Check Availability'}</span>
             </div>
             <p className="text-sm text-slate-300">
               {isSpanish ? '¿Está cerca de nuestra zona base?' : 'Near our home base?'}{' '}
@@ -91,8 +91,8 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
               esBody: 'Reemplazos de llaves perdidas, controles y llaves inteligentes compatibles.',
             },
             {
-              enTitle: 'Call our team 24/7',
-              esTitle: 'Llámenos las 24 horas',
+              enTitle: 'Call to check availability',
+              esTitle: 'Llame para consultar disponibilidad',
               enBody: 'Emergency lockouts, rekeying, lock repair and business lock service.',
               esBody: 'Aperturas urgentes, cambios de combinación, reparación y cerraduras comerciales.',
             },
@@ -144,7 +144,7 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
       <section className="border-y border-slate-800 bg-slate-950 py-12 sm:py-16" aria-labelledby="popular-locksmith-requests">
         <div className="mx-auto max-w-7xl px-5">
           <h2 id="popular-locksmith-requests" className="font-heading text-2xl font-bold sm:text-3xl">{isSpanish ? 'Servicios de cerrajería más solicitados' : 'Popular Locksmith Requests'}</h2>
-          <p className="mt-3 max-w-3xl text-base leading-7 text-slate-300">{isSpanish ? '¿Necesita un cerrajero hoy? Llámenos para solicitar servicio móvil el mismo día, atención de emergencia y un presupuesto para su trabajo.' : 'Need a locksmith today? Call our 24/7 team for same-day service, emergency assistance and an estimate for your job.'}</p>
+          <p className="mt-3 max-w-3xl text-base leading-7 text-slate-300">{isSpanish ? '¿Necesita un cerrajero hoy? Llámenos para solicitar servicio móvil el mismo día, atención de emergencia y un presupuesto para su trabajo.' : 'Need a locksmith today? Call to check local availability for same-day service or emergency help.'}</p>
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
               { href: '/services/automotive-locksmith', en: 'Car Lockouts & Replacement Keys', es: 'Apertura y llaves de auto' },
@@ -168,7 +168,7 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
           {[
             {
               question: isSpanish ? '¿Atienden las 24 horas?' : 'Are you available 24/7?',
-              answer: isSpanish ? 'Sí. Nuestro equipo de despacho recibe llamadas las 24 horas, los 7 días de la semana para coordinar un cerrajero móvil donde lo necesite.' : 'Yes. Our dispatch team answers calls 24 hours a day, seven days a week to arrange mobile locksmith service at your location.'
+              answer: isSpanish ? 'Llame para confirmar si hay un técnico disponible según su ubicación, servicio y horario.' : 'Contact us to confirm whether a technician is available for your location, service and time.'
             },
             {
               question: isSpanish ? '¿Pueden acudir a mi ubicación?' : 'Can a locksmith come to my location?',
@@ -205,12 +205,12 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
       <section className="border-t border-slate-800 bg-slate-900 py-12 sm:py-16" aria-labelledby="south-florida-locksmith-areas">
         <div className="mx-auto max-w-7xl px-5">
           <h2 id="south-florida-locksmith-areas" className="font-heading text-2xl font-bold sm:text-3xl">
-            {isSpanish ? 'Servicio de cerrajería móvil en todo el sur de Florida' : 'Mobile Locksmith Service Throughout South Florida'}
+            {isSpanish ? 'Áreas de cerrajería móvil en Florida' : 'Florida Mobile Locksmith Service Areas'}
           </h2>
           <p className="mt-3 max-w-4xl text-base leading-7 text-slate-300">
             {isSpanish
-              ? 'Pro Locksmith Tech ofrece servicio móvil de cerrajería las 24 horas en todo el sur de Florida, incluidas ciudades de los condados de Broward, Miami-Dade y Palm Beach. Vamos a su ubicación para ayudarle con llaves y cerraduras.'
-              : 'Pro Locksmith Tech offers 24/7 mobile locksmith service throughout South Florida, including cities across Broward, Miami-Dade and Palm Beach counties. We come to your location for lockouts, car keys, key fobs, rekeying and other locksmith services.'}
+              ? 'Atendemos el sur de Florida desde 2000. Nuestras áreas de servicio incluyen comunidades de Broward, Miami-Dade y Palm Beach. Consulta qué otras ciudades atendemos en Florida.'
+              : 'We’ve served South Florida since 2000. Our established service areas include communities in Broward, Miami-Dade and Palm Beach. See the other Florida cities we serve and check availability for your location.'}
           </p>
           <div className="mt-7 grid gap-7 md:grid-cols-3">
             {[
@@ -262,7 +262,7 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
             <div>
               <h3 className="text-lg font-bold text-white">{isSpanish ? 'Cerrajería móvil cerca de usted' : 'Mobile locksmiths near you'}</h3>
               <p className="mt-1 text-sm leading-6 text-slate-300">
-                {isSpanish ? 'Explore nuestras áreas de servicio o llámenos para solicitar un cerrajero en su ubicación.' : 'Explore our South Florida service areas or call to request a locksmith at your location.'}
+                {isSpanish ? 'Explore nuestras áreas de servicio o llámenos para solicitar un cerrajero en su ubicación.' : 'Explore our Florida service areas or call to check availability at your location.'}
               </p>
             </div>
             <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto">
@@ -295,7 +295,7 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
                 ? 'Díganos qué servicio necesita. Nuestro equipo le ayudará a coordinar un cerrajero móvil para su ubicación.'
                 : 'Tell us what locksmith service you need. Our team will help arrange mobile service at your location.'}
             </p>
-            <p className="text-base font-semibold text-amber-300">{isSpanish ? 'Atención disponible las 24 horas' : 'Available 24 hours a day'}</p>
+            <p className="text-base font-semibold text-amber-300">{isSpanish ? 'Consulte la disponibilidad' : 'Check local availability'}</p>
             <LocalizedA href={TEL} onClick={() => call('homepage_mid_call')}
               className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-amber-400 px-5 py-3 text-base font-bold text-slate-950 hover:bg-amber-300 sm:w-auto">
               <Phone className="h-5 w-5" /> {isSpanish ? 'Llamar' : 'Call'} <PhoneText />
@@ -308,7 +308,7 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
         <div className="mx-auto max-w-7xl px-5">
           <div className="grid items-center gap-8 md:grid-cols-2">
             <div className="space-y-4">
-              <h2 className="font-heading text-2xl font-bold sm:text-4xl">{isSpanish ? 'Servicio móvil en el sur de Florida' : 'Mobile Locksmiths Across South Florida'}</h2>
+              <h2 className="font-heading text-2xl font-bold sm:text-4xl">{isSpanish ? 'Servicio móvil con base en Coral Springs' : 'Mobile Locksmiths Based in Coral Springs'}</h2>
               <p className="text-base leading-7 text-slate-300">
                 {isSpanish
                   ? 'Atendemos comunidades de Broward, Miami-Dade y Palm Beach. Explore nuestras ciudades de servicio y llámenos para recibir atención móvil en su ubicación.'
@@ -326,7 +326,7 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
       <section className="mx-auto max-w-4xl px-5 py-12 text-center sm:py-16">
         <KeyRound className="mx-auto mb-4 h-9 w-9 text-amber-400" aria-hidden="true" />
         <h2 className="mb-3 font-heading text-2xl font-bold sm:text-4xl">{isSpanish ? '¿Necesita ayuda con una cerradura o una llave?' : 'Need Help With a Lock or Key?'}</h2>
-        <p className="mb-6 text-base leading-7 text-slate-300">{isSpanish ? 'Estamos disponibles las 24 horas. Llámenos ahora.' : 'We’re available around the clock. Give us a call.'}</p>
+        <p className="mb-6 text-base leading-7 text-slate-300">{isSpanish ? 'Llámenos para consultar la disponibilidad.' : 'Give us a call to check availability near you.'}</p>
         <LocalizedA href={TEL} onClick={() => call('homepage_final_call')} className="inline-flex min-h-[56px] w-full items-center justify-center gap-2 rounded-xl bg-amber-400 px-6 py-4 text-lg font-extrabold text-slate-950 hover:bg-amber-300 sm:w-auto">
           <Phone className="h-6 w-6" /> <PhoneText />
         </LocalizedA>

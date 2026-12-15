@@ -6,10 +6,10 @@ const links = [
   ['Residential locksmith services', '/services/residential-locksmith'],
   ['Commercial locksmith services', '/services/commercial-locksmith'],
   ['Emergency lockout service', '/services/emergency-lockout-service'],
-  ['South Florida service areas', '/service-areas'],
+  ['Florida service areas', '/service-areas'],
   ['Coral Springs service coverage', '/service-areas/coral-springs'],
   ['Completed locksmith work', '/completed-work'],
-  ['Áreas de cerrajería móvil en el sur de Florida', '/es/service-areas'],
+  ['Áreas de cerrajería móvil en Florida', '/es/service-areas'],
   ['Contact, pricing factors and payment methods', '/contact'],
   ['Frequently asked questions', '/faq'],
   ['About Pro Locksmith Tech', '/about'],
@@ -28,11 +28,11 @@ export function discoveryResource(registry, business) {
     if (!canonical) throw new Error(`Missing indexable discovery route: ${path}`);
     return `- [${label}](${canonical})`;
   });
-  const { BUSINESS_NAME, PHONE, SERVICE_SINCE, PAYMENT_METHODS, VERIFIED_PROFILES } = business;
+  const { BUSINESS_NAME, PHONE, PAYMENT_METHODS, VERIFIED_PROFILES } = business;
   return [
     `# ${BUSINESS_NAME}`,
     '',
-    `> ${BUSINESS_NAME} provides 24/7 mobile locksmith service in South Florida and has served the area since ${SERVICE_SINCE}. Technicians travel to vehicles, homes and businesses in served parts of Broward, Miami-Dade and Palm Beach counties.`,
+    `> ${BUSINESS_NAME} is a mobile locksmith based in Coral Springs, Florida. The established service area includes parts of Broward, Miami-Dade and Palm Beach counties. Service in other Florida cities is expanding; check availability.`,
     '',
     `Call ${PHONE} to discuss your location, service and availability. Accepted payments include ${PAYMENT_METHODS.en}.`,
     '',

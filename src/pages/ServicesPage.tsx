@@ -42,11 +42,11 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
     <div className="min-h-screen bg-slate-900 text-slate-100 py-12">
       <SEOHead
         title={isSpanish 
-          ? "Servicios de Cerrajería en el Sur de la Florida | Cerrajería Móvil 24/7 | Pro Locksmith Tech"
-          : "Locksmith Services in South Florida | 24/7 Mobile Locksmith | Pro Locksmith Tech"}
+          ? "Servicios de cerrajería en Florida | Pro Locksmith Tech"
+          : "Locksmith Services in Florida | Pro Locksmith Tech"}
         description={isSpanish
-          ? "Servicios integrales de cerrajería móvil en el Sur de la Florida. Aperturas de emergencia, rekeying residencial, cerraduras comerciales y llaves de auto. Llame al +1 754-261-6528."
-          : "Comprehensive mobile locksmith services across South Florida. Emergency lockouts, residential rekeying, commercial hardware & automotive car keys. Call +1 754-261-6528."}
+          ? "Servicios para autos, viviendas y negocios. Con base en Coral Springs y en expansión a otras ciudades de Florida."
+          : "Explore mobile locksmith services for cars, homes and businesses. Based in Coral Springs, with service expanding to select Florida cities."}
         canonicalPath="/services"
         keywords="emergency lockout service, residential locksmith, commercial locksmith, automotive locksmith, lock rekeying, lock repair, key duplication, locksmith South Florida, cerrajero South Florida"
       />
@@ -65,7 +65,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
               </div>
 
               <h1 className="font-heading font-black text-3xl sm:text-5xl text-white tracking-tight leading-tight">
-                {isSpanish ? 'Servicios de Cerrajería en el Sur de la Florida' : 'Locksmith Services in South Florida'}
+                {isSpanish ? 'Servicios de cerrajería en Florida' : 'Locksmith Services in Florida'}
               </h1>
 
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
@@ -229,8 +229,8 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
           </h3>
           <p className="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto">
             {isSpanish 
-              ? 'Nuestras camionetas de cerrajería móvil están listas para asistirle en todo el Sur de la Florida.' 
-              : 'Our mobile locksmith vans are ready to assist you throughout South Florida.'}
+              ? 'Llame para consultar los servicios de cerrajería móvil disponibles en su ubicación en Florida.'
+              : 'Call to see which mobile locksmith services are available at your Florida location.'}
           </p>
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
             <LocalizedA

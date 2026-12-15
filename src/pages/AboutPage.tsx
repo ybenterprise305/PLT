@@ -27,11 +27,11 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
     <div className="min-h-screen bg-slate-900 text-slate-100 py-12">
       <SEOHead
         title={isSpanish 
-          ? "Sobre Pro Locksmith Tech | Cerrajería Móvil en el Sur de la Florida"
-          : "About Pro Locksmith Tech | South Florida Mobile Locksmith"}
+          ? "Sobre Pro Locksmith Tech | Cerrajería móvil en Florida"
+          : "About Pro Locksmith Tech | Florida Mobile Locksmith"}
         description={isSpanish
-          ? "Conozca nuestro enfoque centrado en el cliente, nuestra flota de cerrajería móvil 24/7 y nuestro territorio de servicio en el Sur de la Florida. Llame al +1 754-261-6528."
-          : "Learn about Pro Locksmith Tech's customer-focused service approach, 24/7 mobile locksmith fleet, and dedicated service territory across South Florida. Call +1 754-261-6528."}
+          ? "Conozca Pro Locksmith Tech, una cerrajería móvil con base en Coral Springs y en expansión a otras ciudades de Florida."
+          : "Meet Pro Locksmith Tech, a mobile locksmith based in Coral Springs and expanding to select Florida cities."}
         canonicalPath="/about"
         keywords="about Pro Locksmith Tech, cerrajero movil Sur de la Florida, South Florida mobile locksmith, locksmith Broward County, locksmith Miami, locksmith Palm Beach"
       />
@@ -200,7 +200,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         {/* Contact Banner */}
         <div className="bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 border border-slate-800 rounded-3xl p-8 sm:p-12 text-center space-y-4">
           <h2 className="font-heading font-black text-2xl sm:text-3xl text-white">
-            {isSpanish ? '¿Necesita Servicio de Cerrajería en el Sur de la Florida?' : 'Need Locksmith Service in South Florida?'}
+            {isSpanish ? '¿Necesita cerrajería en Florida?' : 'Need Locksmith Service in Florida?'}
           </h2>
           <p className="text-xs sm:text-sm text-slate-400 max-w-xl mx-auto">
             {isSpanish 

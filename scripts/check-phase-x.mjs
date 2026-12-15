@@ -14,8 +14,8 @@ const geographic = pages.filter(page => page.indexable && /^\/(?:es\/)?service-a
 const requiredPaid = ['car-lockout','house-lockout','car-key-replacement','lost-car-keys','car-key-fob-programming','emergency-locksmith'];
 const toHtml = page => path.join(buildRoot,page.path,'index.html');
 assert.equal(paid.length,77,'Expected 47 regional + 30 local paid routes');
-assert.equal(organic.length,235,'Unexpected organic-page inventory: review and explicitly update expected baseline when approved');
-assert.equal(geographic.length,162,'Unexpected geographic-page inventory');
+assert.equal(organic.length,257,'Unexpected organic-page inventory: review and explicitly update expected baseline when approved');
+assert.equal(geographic.length,184,'Unexpected geographic-page inventory');
 for (const slug of requiredPaid) {
   const p = paid.find(page => page.path === '/lp/' + slug);
   assert(p, 'Missing active advertising destination: ' + slug);

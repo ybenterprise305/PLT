@@ -46,8 +46,8 @@ export function SpanishContentPage({ path }: Props) {
     </LocalizedA>
   );
   const sections: Record<string, {title:string; desc:string}> = {
-    '/services': {title:'Servicios de cerrajería móvil',desc:'Asistencia móvil para autos, viviendas y negocios en el sur de Florida.'},
-    '/about': {title:'Acerca de Pro Locksmith Tech',desc:'Somos un servicio de cerrajería móvil. Nuestros técnicos se desplazan hasta su vehículo, vivienda o negocio en el sur de Florida.'},
+    '/services': {title:'Servicios de cerrajería móvil',desc:'Asistencia móvil para autos, viviendas y negocios. Con base en Coral Springs y en expansión en Florida.'},
+    '/about': {title:'Acerca de Pro Locksmith Tech',desc:'Somos una cerrajería móvil con base en Coral Springs. Atendemos el sur de Florida y estamos ampliando la cobertura a otras ciudades del estado.'},
     '/contact': {title:'Contacte a Pro Locksmith Tech',desc:'¿Necesita un cerrajero móvil? Llámenos las 24 horas del día. Vamos hasta su ubicación.'},
     '/faq': {title:'Preguntas frecuentes sobre cerrajería',desc:'Respuestas claras a las preguntas más comunes sobre nuestros servicios móviles.'}
   };
