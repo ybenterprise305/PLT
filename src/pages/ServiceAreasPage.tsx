@@ -42,14 +42,14 @@ export function ServiceAreasPage() {
     <div className="mx-auto max-w-6xl space-y-8 px-5 py-10 sm:py-14">
       <SEOHead title={title} canonicalPath="/service-areas"
         description={es
-          ? 'Cerrajería móvil con base en Coral Springs. Consulte las áreas de servicio del sur de Florida y las ciudades donde estamos ampliando la cobertura.'
-          : 'Find our established mobile locksmith service areas in South Florida and check availability in Florida cities where we’re expanding.'} />
+          ? 'Cerrajería móvil con base en Coral Springs. Encuentre ciudades atendidas en Florida y consulte la disponibilidad de un técnico.'
+          : 'Find Florida cities we serve, from our Coral Springs base to destinations across the state. Call to confirm local locksmith availability.'} />
       <Breadcrumbs trail={[[es ? 'Áreas de servicio' : 'Service areas', '/service-areas']]} />
       <section className="rounded-2xl border border-slate-800 bg-slate-950 p-6 sm:p-8">
         <h1 className="font-heading text-3xl font-bold tracking-tight text-white sm:text-5xl">{title}</h1>
         <p className="mt-4 max-w-3xl text-lg leading-8 text-slate-300">{es
-          ? 'Con base en Coral Springs, atendemos comunidades de Broward, Miami-Dade y Palm Beach. Estamos ampliando la cobertura a otras ciudades de Florida. Consulte la disponibilidad según su ubicación y el servicio que necesite.'
-          : 'Based in Coral Springs, we serve communities across Broward, Miami-Dade and Palm Beach. We’re expanding to other Florida cities. Check availability for your location and the service you need.'}</p>
+          ? 'Con base en Coral Springs, atendemos comunidades de Broward, Miami-Dade y Palm Beach. También coordinamos servicio móvil en otras ciudades de Florida. Consulte la disponibilidad según su ubicación y el servicio que necesite.'
+          : 'Based in Coral Springs, we serve communities across Broward, Miami-Dade and Palm Beach. We also dispatch mobile technicians in select cities across Florida. Check availability for your location and the service you need.'}</p>
         <p className="mt-3 text-sm text-slate-300">{es ? `Aceptamos ${PAYMENT_METHODS.es}.` : `We accept ${PAYMENT_METHODS.en}.`}</p>
         <LocalizedA href={TEL} onClick={() => trackPhoneClick({ ctaLocation: 'service_areas_hero_call', pagePath: es ? '/es/service-areas' : '/service-areas' })}
           className="mt-5 inline-flex min-h-12 items-center rounded-xl bg-amber-400 px-5 py-3 font-bold text-slate-950 hover:bg-amber-300">
@@ -112,10 +112,10 @@ export function ServiceAreasPage() {
       ))}
       {expansion.length > 0 && (
         <section aria-labelledby="expansion-heading" className="rounded-2xl border border-slate-800 bg-slate-950 p-6 sm:p-8">
-          <h2 id="expansion-heading" className="font-heading text-2xl font-bold text-white">{es ? 'Ampliación de cobertura en Florida' : 'Where we’re expanding in Florida'}</h2>
+          <h2 id="expansion-heading" className="font-heading text-2xl font-bold text-white">{es ? 'Otras ciudades que atendemos en Florida' : 'More Florida cities we serve'}</h2>
           <p className="mt-3 max-w-3xl leading-7 text-slate-300">{es
-            ? 'Estas ciudades están en expansión. Consulte la disponibilidad antes de contar con una visita.'
-            : 'These are expansion areas. Check local availability before counting on a visit.'}</p>
+            ? 'Consulte el servicio que necesita y la disponibilidad de un técnico para su dirección.'
+            : 'Select a city for service details, or call to confirm technician availability at your address.'}</p>
           <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {expansionRegions.map(([region, enLabel, esLabel]) => {
               const entries = expansion.filter(city => city[2] === region);

@@ -37,7 +37,7 @@ await writeFile('src/generated/navigation.ts',
 const registry = [...getRouteRegistry(), ...getExpansionRoutes()];
 if (new Set(registry.map(route => route.path)).size !== registry.length) throw new Error('Duplicate registered routes');
 const clients = Object.fromEntries(registry.map(route => [route.path, [route.page, route.slug || '']]));
-const translations = registry.filter(route => route.language === 'en' && (route.alternates || route.type === 'expansion')).map(route => route.path);
+const translations = registry.filter(route => route.language === 'en' && route.alternates).map(route => route.path);
 await writeFile('src/generated/routeData.ts',
   `// Generated from the publication registry.
 export const clients: Record<string, [string, string]> = ${JSON.stringify(clients)};

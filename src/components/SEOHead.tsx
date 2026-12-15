@@ -31,7 +31,7 @@ export function resolveHead(input: SEOHeadProps, language: 'en' | 'es', path: st
   const translated = hasSpanishVersion(base);
   const canonical = base === '/404.html' ? null : SITE + canonicalSitePath(language === 'es' && translated ? localizePath(base, 'es') : base);
   const robots = input.noIndex || (language === 'es' && !translated) ? 'noindex, follow' : 'index, follow, max-image-preview:large';
-  const alternates: [string, string][] = translated && !input.noIndex ? [
+  const alternates: [string, string][] = translated ? [
     ['en', SITE + canonicalSitePath(base)],
     ['es', SITE + canonicalSitePath(localizePath(base, 'es'))],
     ['x-default', SITE + canonicalSitePath(base)],

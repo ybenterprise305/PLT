@@ -20,16 +20,16 @@ export function ExpansionCityPage({ slug, path }: RouteProps) {
       <SEOHead title={es ? `Cerrajería móvil en ${name} | Pro Locksmith Tech` : `Mobile Locksmith in ${name} | Pro Locksmith Tech`}
         description={es ? `Consulta la disponibilidad de cerrajería móvil en ${name}, Florida, y qué información ayuda al técnico a evaluar tu solicitud.`
           : `Check mobile locksmith availability in ${name}, Florida, and see what details can help a technician assess your request.`}
-        canonicalPath={path} noIndex />
-      <Breadcrumbs structured={false} trail={[[es ? 'Áreas de servicio' : 'Service areas', '/service-areas'], [name, path]]} />
+        canonicalPath={path} />
+      <Breadcrumbs trail={[[es ? 'Áreas de servicio' : 'Service areas', '/service-areas'], [name, path]]} />
       <section className="rounded-2xl border border-slate-800 bg-slate-950 p-6 sm:p-8">
-        <p className="font-semibold text-amber-300">{es ? 'Zona de expansión' : 'Expansion area'}</p>
+        <p className="font-semibold text-amber-300">{es ? 'Servicio móvil a domicilio' : 'On-site mobile service'}</p>
         <h1 className="mt-2 font-heading text-3xl font-bold tracking-tight text-white sm:text-5xl">
           {es ? `Cerrajería móvil en ${name}, Florida` : `Mobile locksmith in ${name}, Florida`}
         </h1>
         <p className="mt-4 max-w-3xl text-lg leading-8 text-slate-300">{es
-          ? `Con base en Coral Springs, estamos ampliando nuestra red móvil hacia ${name}. Llama para consultar si hay un técnico disponible para tu ubicación y tipo de trabajo antes de contar con una visita.`
-          : `Based in Coral Springs, we’re expanding our mobile network to ${name}. Call to check whether a technician is available for your location and type of job before counting on a visit.`}</p>
+          ? `Pro Locksmith Tech coordina servicio móvil en ${name} para autos, viviendas y negocios. Llámanos para confirmar la disponibilidad de un técnico según tu ubicación y el trabajo que necesites.`
+          : `Pro Locksmith Tech dispatches mobile technicians in ${name} for vehicles, homes and businesses. Call to confirm availability for your address and the locksmith service you need.`}</p>
         <LocalizedA href={TEL} onClick={() => trackPhoneClick({ ctaLocation: 'expansion_city_check_availability', pagePath: es ? '/es' + path : path })}
           className="mt-6 inline-flex min-h-12 flex-wrap items-center gap-2 rounded-xl bg-amber-400 px-5 py-3 font-bold text-slate-950 hover:bg-amber-300">
           <Phone className="h-4 w-4" aria-hidden="true" />{es ? 'Consultar disponibilidad' : 'Check availability'} · <PhoneText />

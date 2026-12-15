@@ -48,8 +48,8 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
             </h1>
             <p className="max-w-xl text-base leading-7 text-slate-200 sm:text-lg">
               {isSpanish
-                ? 'Aperturas de autos y casas, llaves de auto y cambios de cerraduras. Con base en Coral Springs, atendemos el sur de Florida y ampliamos la cobertura a otras ciudades del estado.'
-                : 'Car keys, car and home lockouts, and lock changes. Based in Coral Springs, we serve South Florida and are expanding to select cities across Florida.'}
+                ? 'Aperturas de autos y casas, llaves de auto y cambios de cerraduras. Con base en Coral Springs, atendemos el sur de Florida y otras ciudades del estado.'
+                : 'Car keys, car and home lockouts, and lock changes. Based in Coral Springs, we serve South Florida and select cities across the state.'}
             </p>
             <LocalizedA href={TEL} onClick={() => call('homepage_hero_call')}
               className="inline-flex min-h-[58px] w-full items-center justify-center gap-3 rounded-xl bg-amber-400 px-6 py-4 text-lg font-extrabold text-slate-950 shadow-lg hover:bg-amber-300 sm:w-auto">
@@ -209,8 +209,8 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
           </h2>
           <p className="mt-3 max-w-4xl text-base leading-7 text-slate-300">
             {isSpanish
-              ? 'Atendemos el sur de Florida desde 2000. Nuestras áreas de servicio incluyen comunidades de Broward, Miami-Dade y Palm Beach. Consulta dónde estamos ampliando la cobertura en Florida.'
-              : 'We’ve served South Florida since 2000. Our established service areas include communities in Broward, Miami-Dade and Palm Beach. See where we’re expanding and check availability in other Florida cities.'}
+              ? 'Atendemos el sur de Florida desde 2000. Nuestras áreas de servicio incluyen comunidades de Broward, Miami-Dade y Palm Beach. Consulta qué otras ciudades atendemos en Florida.'
+              : 'We’ve served South Florida since 2000. Our established service areas include communities in Broward, Miami-Dade and Palm Beach. See the other Florida cities we serve and check availability for your location.'}
           </p>
           <div className="mt-7 grid gap-7 md:grid-cols-3">
             {[

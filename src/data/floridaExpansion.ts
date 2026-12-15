@@ -45,11 +45,21 @@ export const expansionRegions = [
   ['panhandle', 'Florida Panhandle', 'Noroeste de Florida'],
 ] as const;
 
+// Coverage for these 11 markets confirmed by the owner. Verify each job’s
+// ZIP, service and technician availability at intake; do not imply local offices.
 export function getExpansionRoutes() {
-  return expansionCities.flatMap(([slug]) => (['en', 'es'] as const).map(language => {
-    const parent = language === 'es' ? '/es/service-areas' : '/service-areas';
-    const path = parent + '/' + slug;
-    return { path, slug, language, parent, page: 'ExpansionCityPage', type: 'expansion', source: 'floridaExpansion',
-      status: 200, indexable: false, sitemap: false, canonical: SITE + canonicalSitePath(path), alternates: null };
-  }));
+  return expansionCities.flatMap(([slug]) => {
+    const home = '/service-areas';
+    const alternates = {
+      en: SITE + canonicalSitePath(home + '/' + slug),
+      es: SITE + canonicalSitePath('/es' + home + '/' + slug),
+      'x-default': SITE + canonicalSitePath(home + '/' + slug),
+    };
+    return (['en', 'es'] as const).map(language => {
+      const parent = language === 'es' ? '/es' + home : home;
+      const path = parent + '/' + slug;
+      return { path, slug, language, parent, page: 'ExpansionCityPage', type: 'expansion', source: 'floridaExpansion',
+        status: 200, indexable: true, sitemap: true, canonical: alternates[language], alternates };
+    });
+  });
 }

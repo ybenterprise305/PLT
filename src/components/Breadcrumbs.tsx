@@ -3,12 +3,12 @@ import { breadcrumbData } from '../utils/structuredData';
 import { LocalizedA } from './LocalizedA';
 import { useLanguage } from '../context/LanguageContext';
 
-export function Breadcrumbs({ trail, structured = true }: { trail: [string, string][]; structured?: boolean }) {
+export function Breadcrumbs({ trail }: { trail: [string, string][] }) {
   const { isSpanish, language, t } = useLanguage();
   const items: [string, string][] = [[t('nav.home'), '/'], ...trail];
   return (
     <nav aria-label={isSpanish ? 'Ruta de navegación' : 'Breadcrumb'}>
-      {structured && <StructuredData data={breadcrumbData(items, language)} />}
+      <StructuredData data={breadcrumbData(items, language)} />
       <ol className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
         {items.map(([name, href], index) => (
           <li key={href} className="flex items-center gap-2">
