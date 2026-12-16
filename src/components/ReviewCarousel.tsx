@@ -49,7 +49,7 @@ export function ReviewCarousel({ compact=false }: { compact?: boolean }) {
         <div aria-live={paused?'polite':'off'} className="grid min-h-[328px] items-center min-[370px]:min-h-[280px] sm:min-h-[230px]">
           <figure key={index} className="space-y-4 motion-safe:animate-[reviewFade_650ms_ease-in-out]">
             <div className="flex gap-1 text-amber-400" role="img" aria-label={isSpanish ? '5 de 5 estrellas' : '5 out of 5 stars'}>{Array.from({length:5},(_,i)=><Star key={i} className="h-4 w-4 fill-current"/>)}</div>
-            <blockquote className="text-base leading-8 text-white sm:text-lg">“{review.quote}”</blockquote>
+            <blockquote lang="en" className="text-base leading-8 text-white sm:text-lg">“{review.quote}”</blockquote>
             <figcaption className="text-sm text-slate-300"><span className="font-bold text-white">{review.author}</span><span className="mx-2" aria-hidden="true">·</span>{review.date && `${review.date} · `}Google{review.excerpt && (isSpanish ? ' · Extracto' : ' · Excerpt')}</figcaption>
           </figure>
         </div>

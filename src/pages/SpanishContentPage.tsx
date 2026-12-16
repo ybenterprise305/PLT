@@ -1,6 +1,7 @@
 import { CoralSpringsLink } from '../components/CoralSpringsLink';
 import { PhoneText } from '../components/WebsitePhone';
 import { ServiceCallPanel } from '../components/ServiceCallPanel';
+import { ServiceTestimonials } from '../components/ServiceTestimonials';
 import { CompletedWorkLink } from '../components/CompletedWorkLink';
 import { ResourceLinks } from '../components/ResourceLinks';
 import { spanishDecisionResources } from '../data/editorialLinks';
@@ -102,6 +103,7 @@ export function SpanishContentPage({ path }: Props) {
       {service && (
         <div className="mx-auto max-w-6xl px-5">
           <ServiceCallPanel slug={service.slug} />
+          <ServiceTestimonials slug={service.slug} className="mt-5" />
         </div>
       )}
 

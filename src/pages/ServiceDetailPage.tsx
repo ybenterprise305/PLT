@@ -1,6 +1,7 @@
 import { CoralSpringsLink } from '../components/CoralSpringsLink';
 import { PhoneText } from '../components/WebsitePhone';
 import { ServiceCallPanel } from '../components/ServiceCallPanel';
+import { ServiceTestimonials } from '../components/ServiceTestimonials';
 import { PAYMENT_METHODS } from '../config/business';
 import { CompletedWorkLink } from '../components/CompletedWorkLink';
 import { ResourceLinks } from '../components/ResourceLinks';
@@ -168,6 +169,7 @@ export function ServiceDetailPage({ slug, onNavigate }: ServiceDetailPageProps) 
         </div>
 
         <ServiceCallPanel slug={service.slug} />
+        <ServiceTestimonials slug={service.slug} />
 
         <section className="plt-paper max-w-4xl mx-auto rounded-xl border p-6 sm:p-8">
           <h2 className="font-heading text-xl sm:text-2xl font-bold text-white mb-3">{isSpanish ? 'Acerca de este servicio de cerrajería' : 'About This Locksmith Service'}</h2>
