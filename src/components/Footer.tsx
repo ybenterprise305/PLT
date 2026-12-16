@@ -11,6 +11,7 @@ import { SocialLinks } from './SocialLinks';
 
 const resources = [
   ['/completed-work', 'Our work', 'Nuestro trabajo'],
+  ['/recent-jobs', 'Recent Jobs', 'Trabajos recientes'],
   ['/faq', 'Frequently asked questions', 'Preguntas frecuentes'],
   ['/about', 'About us', 'Acerca de nosotros'],
   ['/tips', 'Locksmith guides', 'Guías de cerrajería'],

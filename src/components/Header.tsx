@@ -12,6 +12,7 @@ import { Logo } from './Logo';
 const navigation = [
   ['/service-areas', 'Service areas', 'Cobertura'],
   ['/completed-work', 'Our work', 'Trabajos'],
+  ['/recent-jobs', 'Recent Jobs', 'Trabajos recientes'],
   ['/contact', 'Contact', 'Contacto'],
 ] as const;
 
