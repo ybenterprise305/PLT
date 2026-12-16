@@ -1,11 +1,11 @@
 type PaidCopy = { headline: string; lead: string; call: string; benefits: string[]; faqs: [string, string][] };
-type PaidPage = { intent: "automotive" | "urgent" | "planned"; en: PaidCopy; es: PaidCopy; reviews: string[]; alt: [string, string] };
+type PaidPage = { intent: "automotive" | "urgent" | "planned"; en: PaidCopy; es: PaidCopy; reviews: string[]; generalReviews?: boolean; alt: [string, string] };
 
 export const paidPages: Record<string, PaidPage> = {
   "truck-lockout": {
     intent: "urgent",
     alt: ["Locksmith at the driver door of a semi truck", "Cerrajero en la puerta del conductor de un tractocamión"],
-    reviews: ["Jacob Maman", "Leilani Winterdaal"],
+    reviews: ["Jacob Maman", "michelet silien"],
     en: {
       headline: "Locked out of your truck cab?",
       lead: "We come to your truck stop, yard or job site to help you get back into your cab. Same-day service for commercial trucks and semis is available.",
@@ -32,7 +32,7 @@ export const paidPages: Record<string, PaidPage> = {
   "lock-repair": {
     intent: "planned",
     alt: ["Locksmith testing the lever on a closed interior door", "Cerrajero probando la manija de una puerta interior cerrada"],
-    reviews: ["M L", "Leilani Winterdaal"],
+    reviews: ["M L", "max katz"],
     en: {
       headline: "Get your door locking properly again",
       lead: "A stuck latch or deadbolt shouldn’t leave you fighting your door. We come to you to find what’s binding and repair the lock when the hardware can be saved. Same-day service is available.",
@@ -142,7 +142,8 @@ export const paidPages: Record<string, PaidPage> = {
   "lock-rekeying": {
     intent: "planned",
     alt: ["Locksmith inspecting a lock cylinder and new key on a work mat", "Cerrajero revisando un cilindro y una llave nueva sobre un tapete de trabajo"],
-    reviews: ["Leilani Winterdaal", "Liad Mizrachi"],
+    reviews: ["M L", "max katz"],
+    generalReviews: true,
     en: {
       headline: "Keep your locks. Change which keys open them.",
       lead: "Moved in or need to take back control of who has a key? We rekey compatible locks and cut new keys right at your home or business. Same-day service is available.",
@@ -169,7 +170,8 @@ export const paidPages: Record<string, PaidPage> = {
   "commercial-locksmith": {
     intent: "planned",
     alt: ["Locksmith servicing the lock on an aluminum-framed glass business door", "Cerrajero revisando la cerradura de una puerta comercial de vidrio con marco de aluminio"],
-    reviews: ["Leilani Winterdaal", "Liad Mizrachi"],
+    reviews: ["M L", "max katz"],
+    generalReviews: true,
     en: {
       headline: "Keep your business doors working",
       lead: "Get your doors opening, closing and locking as they should. We come to your business for lockouts, repairs, rekeying and replacement. Same-day service is available.",
@@ -223,7 +225,8 @@ export const paidPages: Record<string, PaidPage> = {
   "smart-lock-installation": {
     intent: "planned",
     alt: ["Locksmith fitting a keypad smart lock on a wood door", "Cerrajero instalando una cerradura inteligente con teclado en una puerta de madera"],
-    reviews: ["Leilani Winterdaal", "Liad Mizrachi"],
+    reviews: ["M L", "max katz"],
+    generalReviews: true,
     en: {
       headline: "Get your smart lock fitted and working",
       lead: "Use your keypad or smart lock with confidence. We install compatible hardware at your home or business, test it on the door and walk you through the access options.",
@@ -250,7 +253,8 @@ export const paidPages: Record<string, PaidPage> = {
   "ignition-repair": {
     intent: "automotive",
     alt: ["Locksmith inspecting the ignition area beside a steering wheel", "Cerrajero revisando el encendido junto al volante de un auto"],
-    reviews: ["Leilani Winterdaal", "Liad Mizrachi"],
+    reviews: ["Jennifer Julien", "Ben A"],
+    generalReviews: true,
     en: {
       headline: "Car key stuck or won’t turn? Get mobile ignition help.",
       lead: "We come to your parked vehicle, check the key and ignition cylinder, and repair or replace compatible hardware on site. Same-day service is available.",
@@ -277,7 +281,8 @@ export const paidPages: Record<string, PaidPage> = {
   "broken-key-extraction": {
     intent: "urgent",
     alt: ["Locksmith showing a customer two pieces of a broken key at a home entrance", "Cerrajero mostrando a una clienta las dos piezas de una llave rota en la entrada de una casa"],
-    reviews: ["Leilani Winterdaal", "Liad Mizrachi"],
+    reviews: ["M L", "Jacob Maman"],
+    generalReviews: true,
     en: {
       headline: "Key broken in the lock? We’ll come to you.",
       lead: "Call for a mobile locksmith to remove the broken key at your door or vehicle. We’ll check the lock and can make a replacement key when the hardware supports it.",
@@ -304,7 +309,8 @@ export const paidPages: Record<string, PaidPage> = {
   "deadbolt-installation": {
     intent: "planned",
     alt: ["Locksmith fitting an interior deadbolt plate on a wood front door", "Cerrajero instalando la placa interior de un cerrojo en una puerta de madera"],
-    reviews: ["Leilani Winterdaal", "Liad Mizrachi"],
+    reviews: ["M L", "max katz"],
+    generalReviews: true,
     en: {
       headline: "Install a deadbolt that fits your door",
       lead: "Upgrade a worn deadbolt or add one to a suitable door. We come to you, fit compatible hardware and test that the bolt locks smoothly.",
@@ -331,7 +337,8 @@ export const paidPages: Record<string, PaidPage> = {
   "lock-change": {
     intent: "planned",
     alt: ["Locksmith showing an old doorknob beside the newly installed lever", "Cerrajero mostrando un pomo antiguo junto a la manija recién instalada"],
-    reviews: ["Leilani Winterdaal", "Liad Mizrachi"],
+    reviews: ["M L", "max katz"],
+    generalReviews: true,
     en: {
       headline: "Replace worn locks at your door",
       lead: "We bring replacement locks and tools to your home or business and fit the new hardware on site. Same-day service is available.",
@@ -358,7 +365,8 @@ export const paidPages: Record<string, PaidPage> = {
   "safe-lockout": {
     intent: "urgent",
     alt: ["Locksmith kneeling beside a closed safe", "Cerrajero arrodillado junto a una caja fuerte cerrada"],
-    reviews: ["Leilani Winterdaal", "Liad Mizrachi"],
+    reviews: ["max katz", "Ben A"],
+    generalReviews: true,
     en: {
       headline: "Locked out of your safe? Get help on site.",
       lead: "Lost the key, forgot the combination or have a keypad that won’t respond? We come to your home or business and assess how to restore access.",
@@ -385,7 +393,8 @@ export const paidPages: Record<string, PaidPage> = {
   "storage-unit-lockout": {
     intent: "urgent",
     alt: ["Locksmith checking the padlock on a self-storage roll-up door", "Cerrajero revisando el candado de la puerta enrollable de una unidad de almacenamiento"],
-    reviews: ["Leilani Winterdaal", "Liad Mizrachi"],
+    reviews: ["max katz", "Jacob Maman"],
+    generalReviews: true,
     en: {
       headline: "Locked out of your storage unit? We’ll meet you there.",
       lead: "Keys missing or the padlock jammed? A mobile locksmith comes to your South Florida storage facility to help you get back into your unit.",

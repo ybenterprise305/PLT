@@ -12,7 +12,7 @@ import { LocalizedA } from '../components/LocalizedA';
 import { useLanguage } from '../context/LanguageContext';
 import { getServiceImage, realServicePhoto } from '../assets/images/serviceImages';
 import { trackPhoneClick } from '../utils/analytics';
-import { ReviewCarousel } from '../components/ReviewCarousel';
+import { ServiceTestimonials } from '../components/ServiceTestimonials';
 
 interface HomePageProps { onNavigate: (path: string) => void; }
 
@@ -163,6 +163,10 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
         </div>
       </section>
 
+      <div className="mx-auto w-full max-w-7xl px-5 py-10">
+        <ServiceTestimonials />
+      </div>
+
       {/* Answers to common questions before calling. */}
       <section className="plt-paper py-12 sm:py-16" aria-labelledby="locksmith-quick-answers">
         <div className="mx-auto max-w-5xl px-5">
@@ -282,7 +286,6 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      <ReviewCarousel compact />
 
       <div className="mx-auto max-w-7xl px-5 pt-6">
         <CompletedWorkLink />

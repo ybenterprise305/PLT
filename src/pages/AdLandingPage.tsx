@@ -8,7 +8,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { getAdCampaignBySlug } from '../data/adLandingPagesData';
 import { paidPages } from '../data/paidPageContent';
 import { getLocalPaidPage } from '../data/localPaidPages';
-import { GOOGLE_MAPS_REVIEWS_URL, reviewByAuthor } from '../data/customerReviews';
+import { GOOGLE_MAPS_REVIEWS_URL, reviewByAuthor, reviewCategory } from '../data/customerReviews';
 import type { CustomerReview } from '../data/customerReviews';
 import { trackPhoneClick } from '../utils/analytics';
 import './paidLanding.css';
@@ -18,22 +18,6 @@ interface AdLandingPageProps {
   onNavigate: (path: string) => void;
 }
 
-const reviewLabelsEs: Record<string, string> = {
-  'Vehicle lockout': 'Apertura de auto',
-  'Pickup truck lockout': 'Apertura de camioneta',
-  'Car key programming': 'Programación de llave de auto',
-  'Lost car keys': 'Pérdida de llaves de auto',
-  'Home lockout': 'Apertura de vivienda',
-  'Customer service': 'Atención al cliente',
-  'Response time': 'Tiempo de respuesta',
-  'Locksmith service': 'Servicio de cerrajería',
-  'Replacement car key': 'Llave nueva para auto',
-  'All keys lost': 'Pérdida de todas las llaves',
-  'Car key replacement': 'Reemplazo de llave de auto',
-  'Mobile locksmith service': 'Cerrajería móvil',
-  'Lock repair': 'Reparación de cerraduras',
-};
-
 function ReviewCard({ review, isSpanish }: { review: CustomerReview; isSpanish: boolean }) {
   return (
     <figure className="paid-review" data-paid-review={review.author}>
@@ -42,7 +26,7 @@ function ReviewCard({ review, isSpanish }: { review: CustomerReview; isSpanish: 
       <figcaption>
         <strong>{review.author}</strong>
         <span>
-          {isSpanish ? reviewLabelsEs[review.category] ?? review.category : review.category}
+          {reviewCategory(review, isSpanish)}
           {' · '}{isSpanish ? 'Reseña de Google' : 'Google review'}
           {review.excerpt && (isSpanish ? ' · Extracto' : ' · Excerpt')}
         </span>
@@ -187,6 +171,9 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
 
         <section className="paid-wrap paid-section" aria-labelledby="paid-reviews">
           <h2 id="paid-reviews">{isSpanish ? 'Reseñas de clientes en Google' : 'Google customer reviews'}</h2>
+          {item.generalReviews && <p>{isSpanish
+            ? 'Estas reseñas describen otros trabajos de nuestro equipo de cerrajería móvil.'
+            : 'These reviews describe other jobs handled by our mobile locksmith team.'}</p>}
           <div className="paid-review-grid">
             {lowerReviews.map(review => <ReviewCard key={review.author} review={review} isSpanish={isSpanish} />)}
           </div>
