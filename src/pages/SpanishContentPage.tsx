@@ -59,6 +59,7 @@ export function SpanishContentPage({ path }: Props) {
     : [[title, '/services']];
   const showServiceTrail = path === '/services' || Boolean(service);
   const serviceImage = service ? getServiceImage(service.slug) : undefined;
+  const fobPhoto = service?.slug === 'automotive-locksmith' ? getServiceImage('key-replacement') : null;
 
   return (
     <div className="min-h-screen bg-slate-950 pb-12 text-white">
@@ -108,6 +109,11 @@ export function SpanishContentPage({ path }: Props) {
         <section className="plt-paper mx-auto my-4 max-w-6xl rounded-xl border px-5 py-7 sm:px-8">
           <h2 className="mb-5 font-heading text-2xl font-bold">¿Cómo podemos ayudarle?</h2>
           <p className="mb-6 max-w-3xl text-base leading-8 text-slate-300">{details?.fullDescription || desc}</p>
+          {fobPhoto && (
+            <img src={fobPhoto.src} srcSet={fobPhoto.srcSet} sizes="(min-width: 640px) 480px, calc(100vw - 80px)"
+              width={480} height={320} className="mb-6 h-auto w-full max-w-[480px] rounded-xl"
+              alt={fobPhoto.esAlt} loading="lazy" decoding="async" />
+          )}
           <div className="grid gap-4 md:grid-cols-2">
             {(details?.features || fallback?.features || []).map((feature, i) => (
               <div key={i} className="flex gap-3 plt-paper-card rounded-xl border p-4 text-base"><ShieldCheck className="h-5 w-5 shrink-0 text-amber-400"/>{feature}</div>

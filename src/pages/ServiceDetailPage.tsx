@@ -80,6 +80,7 @@ export function ServiceDetailPage({ slug, onNavigate }: ServiceDetailPageProps) 
   const serviceFeatures = isSpanish && esData ? esData.features : service.features;
 
   const serviceImage = getServiceImage(service.slug);
+  const fobPhoto = service.slug === 'automotive-locksmith' ? getServiceImage('key-replacement') : null;
   const searchMetadata = SERVICE_SEARCH_METADATA[service.slug];
 
   const trail: [string, string][] = [[t('nav.services'), '/services'], [serviceName, '/services/' + service.slug]];
@@ -250,6 +251,11 @@ export function ServiceDetailPage({ slug, onNavigate }: ServiceDetailPageProps) 
                   ? 'Vamos hasta su puerta para aperturas, cambios de combinación y cerraduras dañadas. Un técnico puede revisar el problema en el lugar y explicarle sus opciones.'
                   : 'We come to your door for lockouts, rekeying and damaged locks. A technician can assess the problem on site and explain your options.')}
             </p>
+            {fobPhoto && (
+              <img src={fobPhoto.src} srcSet={fobPhoto.srcSet} sizes="(min-width: 640px) 480px, calc(100vw - 96px)"
+                width={480} height={320} className="mt-5 h-auto w-full max-w-[480px] rounded-xl"
+                alt={isSpanish ? fobPhoto.esAlt : fobPhoto.enAlt} loading="lazy" decoding="async" />
+            )}
             <p className="mt-3 text-sm leading-6 text-slate-300">
               {isSpanish
                 ? 'Pro Locksmith Tech ofrece servicio móvil todos los días durante el horario de atención. Llámenos para solicitar un técnico en su ubicación.'
