@@ -6,10 +6,9 @@ import { SEOHead } from '../components/SEOHead';
 import { LocalizedA } from '../components/LocalizedA';
 import { useLanguage } from '../context/LanguageContext';
 import { trackPhoneClick } from '../utils/analytics';
-import { ReviewCarousel } from '../components/ReviewCarousel';
 import { techRekeyingImg, carKeyProgImg } from '../assets/images';
 
-import { FEATURED_REVIEWS as REVIEWS, GOOGLE_MAPS_REVIEWS_URL as MAPS } from '../data/customerReviews';
+import { FEATURED_REVIEWS as REVIEWS, GOOGLE_MAPS_REVIEWS_URL as MAPS, reviewCategory } from '../data/customerReviews';
 
 export function ReviewsPage() {
   const { isSpanish } = useLanguage();
@@ -37,11 +36,12 @@ export function ReviewsPage() {
         </div>
       </div>
     </section>
-    <ReviewCarousel compact />
-    <section className="mx-auto max-w-6xl px-5 pb-12 sm:pb-16">
+    <section id="page-reviews" aria-labelledby="review-list-heading" className="mx-auto max-w-6xl px-5 pb-12 sm:pb-16">
+      <h2 id="review-list-heading" className="mb-5 font-heading text-2xl font-bold">{isSpanish ? 'Reseñas sobre trabajos concretos' : 'Reviews that describe the job'}</h2>
       <div className="grid gap-5 md:grid-cols-2">
-        {REVIEWS.map(review=><figure key={review.author} className="flex flex-col rounded-2xl border border-slate-700 bg-slate-900 p-6">
+        {REVIEWS.map(review=><figure key={review.author} data-site-review={review.author} className="flex flex-col rounded-2xl border border-slate-700 bg-slate-900 p-6">
           <div className="mb-3 flex gap-1 text-amber-400" role="img" aria-label="5 out of 5 stars">{Array.from({length:5},(_,i)=><Star key={i} className="h-4 w-4 fill-current" />)}</div>
+          <p className="mb-2 text-sm font-semibold text-amber-300">{reviewCategory(review, isSpanish)}</p>
           <blockquote lang="en" className="flex-1 text-base leading-7 text-slate-100">“{review.quote}”</blockquote>
           <figcaption className="mt-4 border-t border-slate-700 pt-4">
             <span className="block font-bold">{review.author}</span>

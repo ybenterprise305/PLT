@@ -37,7 +37,7 @@ export function validateStructuredData({ document, page, pathname, byPath, site,
   const canonical = page.canonical;
   const expected = [];
   if (pathname === '/') expected.push('Organization', 'WebSite');
-  if (hierarchicalTypes.has(page.type) || directoryTrails.has(pathname)) expected.push('BreadcrumbList');
+  if (hierarchicalTypes.has(page.type) || directoryTrails.has(pathname) || /^\/(?:es\/)?recent-jobs\/[^/]+\/$/.test(pathname)) expected.push('BreadcrumbList');
   if (page.type === 'article') expected.push('BlogPosting');
   if (page.type === 'guide') expected.push('Article');
   if (nodes.map(type).sort().join(',') !== expected.sort().join(',')) issue('types do not match the route policy');

@@ -7,6 +7,7 @@ import { LOCKSMITH_TIPS_DATA } from '../data/locksmithTipsData';
 import { AD_CAMPAIGNS } from '../data/adLandingPagesData';
 import { LOCAL_PAID_PAGES } from '../data/localPaidPages';
 import { canonicalSitePath } from '../utils/paths';
+import { jobPhotos, recentJobPath, recentJobsPath } from '../data/recentJobsMedia';
 
 interface RouteDefinition {
   path: string;
@@ -43,6 +44,10 @@ const service = (slug: string) => '/services/' + slug;
 
 export function getRouteRegistry() {
   const english: RouteDefinition[] = [...core];
+  for (const photo of jobPhotos) {
+    english.push({ path: recentJobPath(photo.stem), slug: photo.stem, page: 'RecentJobDetailPage',
+      type: 'core', parent: recentJobsPath, source: 'recentJobsMedia', translate: true });
+  }
   for (const entry of SERVICES_DATA) {
     english.push({ path: service(entry.slug), slug: entry.slug, page: 'ServiceDetailPage', type: 'service', parent: '/services', source: 'servicesData', translate: true });
   }
@@ -68,7 +73,7 @@ export function getRouteRegistry() {
     const published = { ...route, language: 'en', indexable: true, sitemap: true, status: 200, canonical: SITE + canonicalSitePath(route.path), alternates };
     if (!route.translate) return [published];
     const parent = route.parent && localized.has(route.parent) ? es(route.parent) : route.parent;
-    const localizedPage = ['HomePage', 'LocksmithTipsPage', 'TipDetailPage', 'LocationDetailPage', 'ServiceAreasPage', 'CompletedWorkPage', 'RecentJobsPage'].includes(route.page) ? route.page : 'SpanishContentPage';
+    const localizedPage = ['HomePage', 'LocksmithTipsPage', 'TipDetailPage', 'LocationDetailPage', 'ServiceAreasPage', 'CompletedWorkPage', 'RecentJobsPage', 'RecentJobDetailPage'].includes(route.page) ? route.page : 'SpanishContentPage';
     return [published, {
       ...published, path: es(route.path), parent, language: 'es', canonical: SITE + canonicalSitePath(es(route.path)),
       page: localizedPage,

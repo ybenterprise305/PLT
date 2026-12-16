@@ -1,0 +1,434 @@
+{
+  "two-car-key-fobs": {
+    "en": {
+      "title": "Making a spare car key fob",
+      "paragraphs": [
+        "Two car key fobs sit side by side inside a vehicle. A spare is useful while you still have a working key; it gives you something to fall back on if the original goes missing or stops working.",
+        "For a spare, a locksmith matches the replacement to the vehicle. Depending on the design, the job may include cutting a backup blade, programming the fob, and checking the functions it supports."
+      ],
+      "faq": [
+        [
+          "Is making a spare the same as replacing all lost keys?",
+          "No. A working key can make some spare-key jobs simpler. When every key is missing, the technician first checks what the vehicle supports without an original."
+        ],
+        [
+          "Can you tell if a spare fits by looking at the buttons?",
+          "No. Two fobs can look alike and use different electronics. The technician checks the exact vehicle and fob before programming."
+        ]
+      ]
+    },
+    "es": {
+      "title": "Cómo se hace un control de repuesto para el auto",
+      "paragraphs": [
+        "La foto muestra dos controles de llave juntos dentro de un vehículo. Hacer un repuesto mientras aún funciona el original le deja una alternativa si lo pierde o deja de funcionar.",
+        "Para hacer un repuesto, el cerrajero busca un control compatible con el vehículo. Según el modelo, el trabajo puede incluir cortar una llave de emergencia, programar el control y comprobar sus funciones."
+      ],
+      "faq": [
+        [
+          "¿Hacer un repuesto es igual que reemplazar todas las llaves perdidas?",
+          "No. Tener una llave que funcione puede simplificar algunos trabajos. Si se perdieron todas, el técnico primero verifica qué opciones admite el vehículo sin la original."
+        ],
+        [
+          "¿Se puede saber si un control es compatible por sus botones?",
+          "No. Dos controles pueden verse iguales y llevar componentes distintos. El técnico verifica el vehículo y el control exactos antes de programarlo."
+        ]
+      ]
+    }
+  },
+  "mobile-locksmith-at-vehicle": {
+    "en": {
+      "title": "What a mobile locksmith checks at your car",
+      "paragraphs": [
+        "This photo shows a mobile locksmith working beside an open driver’s door. An on-site visit lets the technician look at the vehicle in person rather than trying to diagnose the problem over the phone.",
+        "Car lockouts, lost keys, and remotes that have stopped responding call for different work. After confirming authorization, the technician checks whether the problem is access, the key, or the vehicle’s lock or starting system, then explains the options."
+      ],
+      "faq": [
+        [
+          "If my keys are inside the car, do I need a new one?",
+          "Not necessarily. If the original key is inside and still works, you may only need help opening the vehicle."
+        ],
+        [
+          "Do I need to tow my car to get a replacement key?",
+          "Many compatible vehicles can be serviced where they’re parked. The technician can confirm whether that’s an option for your vehicle."
+        ]
+      ]
+    },
+    "es": {
+      "title": "Qué revisa un cerrajero móvil junto a su auto",
+      "paragraphs": [
+        "La foto muestra a un cerrajero móvil junto a la puerta abierta del conductor. Una visita permite revisar el vehículo en persona en vez de intentar diagnosticar el problema por teléfono.",
+        "Las llaves encerradas, las llaves perdidas y un control que no responde requieren trabajos distintos. Tras confirmar la autorización, el técnico revisa si el problema es de acceso, de la llave, de la cerradura o del sistema de arranque, y le explica las opciones."
+      ],
+      "faq": [
+        [
+          "Si dejé las llaves dentro del auto, ¿necesito una nueva?",
+          "No necesariamente. Si la llave original está dentro y funciona, quizá solo necesite ayuda para abrir el vehículo."
+        ],
+        [
+          "¿Tengo que llevar el auto en grúa para reemplazar la llave?",
+          "Muchos vehículos compatibles pueden atenderse donde están estacionados. El técnico puede confirmar si esa opción está disponible para su vehículo."
+        ]
+      ]
+    }
+  },
+  "car-key-fob-closeup": {
+    "en": {
+      "title": "When a car key fob stops responding",
+      "paragraphs": [
+        "A car key fob is shown in front of the vehicle’s dashboard. A remote that won’t unlock the doors doesn’t automatically need replacement or programming. It matters whether the buttons are the only thing that stopped working or the vehicle no longer recognizes the key at all.",
+        "A technician can check the existing fob and vehicle before recommending a battery, a repair, or a compatible replacement. If replacement is needed, the technician can confirm which functions the new fob should support."
+      ],
+      "faq": [
+        [
+          "My car starts, but the remote buttons don’t work. Is the key still programmed?",
+          "It may be. Starting and remote locking can work separately. The symptom alone doesn’t tell you whether the remote needs a battery, repair, or reprogramming."
+        ],
+        [
+          "Can a locksmith program a fob I bought online?",
+          "Sometimes. The technician needs to verify that the specific fob matches your vehicle and can be programmed to it."
+        ]
+      ]
+    },
+    "es": {
+      "title": "Qué hacer cuando el control del auto no responde",
+      "paragraphs": [
+        "En la foto se ve un control de llave frente al tablero. Si el control no abre las puertas, eso no significa necesariamente que haga falta reemplazarlo o programarlo. Conviene distinguir entre botones que no responden y un vehículo que ya no reconoce la llave.",
+        "El técnico puede revisar el control y el vehículo antes de recomendar una pila, una reparación o un repuesto compatible. Si necesita reemplazarlo, puede confirmar qué funciones debe admitir el nuevo control."
+      ],
+      "faq": [
+        [
+          "El auto arranca, pero los botones no funcionan. ¿La llave sigue programada?",
+          "Puede que sí. El arranque y el cierre a distancia pueden funcionar por separado. Ese síntoma por sí solo no indica si hace falta una pila, una reparación o una nueva programación."
+        ],
+        [
+          "¿Pueden programar un control que compré por internet?",
+          "En algunos casos. El técnico debe verificar que ese control sea compatible con su vehículo y se pueda programar para él."
+        ]
+      ]
+    }
+  },
+  "lock-rekeying-at-workbench": {
+    "en": {
+      "title": "Rekeying a lock without replacing the handle",
+      "paragraphs": [
+        "This photo shows a locksmith handling a lock cylinder at a mobile workbench. The cylinder is the part that accepts the key. Rekeying changes which key works without replacing the whole lock or handle, provided the hardware is in good condition.",
+        "A typical rekey starts with checking the cylinder and how the door closes. The technician can explain whether the cylinder can be kept, then check the new keys with the door open and closed. A binding door or damaged latch may need separate repair."
+      ],
+      "faq": [
+        [
+          "Does rekeying stop old copies from working?",
+          "Yes, for the cylinders that were rekeyed. Old copies can still work in any matching lock that was not included."
+        ],
+        [
+          "Can I keep my existing handles after buying a home?",
+          "Often, yes. Rekeying can preserve your handles and deadbolts if the cylinders can be serviced and the hardware is in working order."
+        ]
+      ]
+    },
+    "es": {
+      "title": "Cambiar la combinación sin reemplazar la manija",
+      "paragraphs": [
+        "La foto muestra a un cerrajero trabajando con un cilindro en su banco móvil. El cilindro es la pieza donde entra la llave. Si los herrajes están en buen estado, se puede cambiar qué llave abre la cerradura sin reemplazar toda la pieza ni la manija.",
+        "El trabajo suele empezar por revisar el cilindro y cómo cierra la puerta. El técnico puede explicar si conviene conservarlo y luego probar las llaves nuevas con la puerta abierta y cerrada. Una puerta que roza o un pestillo dañado puede necesitar una reparación aparte."
+      ],
+      "faq": [
+        [
+          "¿Dejan de funcionar las copias viejas?",
+          "Sí, en los cilindros a los que se les cambió la combinación. Las copias anteriores todavía pueden abrir cerraduras iguales que no se incluyeron."
+        ],
+        [
+          "¿Puedo conservar las manijas al comprar una vivienda?",
+          "Con frecuencia, sí. Se pueden conservar las manijas y los cerrojos si los cilindros admiten el cambio y los herrajes funcionan bien."
+        ]
+      ]
+    }
+  },
+  "lock-rekeying-pin-kit": {
+    "en": {
+      "title": "Can several door locks use one key?",
+      "paragraphs": [
+        "A rekeying pin kit and lock parts are laid out on the workbench in this photo. The kit holds small parts for specific cylinder designs, which helps explain why a locksmith first checks whether different locks can share one key.",
+        "Matching locks to one key is an option when the cylinders are compatible. If the front door and garage use different key systems, the technician may suggest keeping separate keys or changing one cylinder so the key systems match."
+      ],
+      "faq": [
+        [
+          "Does it matter if the locks are different brands?",
+          "It can. Compatibility depends on the cylinder and which kind of key it accepts, not just the brand printed on the outside."
+        ],
+        [
+          "Can rekeying fix a key that turns but won’t move the bolt?",
+          "Not by itself. That symptom may come from a damaged part or door alignment. The technician checks the hardware before recommending a rekey."
+        ]
+      ]
+    },
+    "es": {
+      "title": "¿Pueden varias puertas abrir con una sola llave?",
+      "paragraphs": [
+        "En la foto se ve un juego de pernos y piezas de cerradura sobre el banco. El juego contiene piezas pequeñas para determinados cilindros, por eso el cerrajero primero revisa si las distintas cerraduras pueden compartir una llave.",
+        "Se puede usar una sola llave cuando los cilindros son compatibles. Si la entrada y el garaje usan sistemas distintos, el técnico puede recomendar conservar llaves separadas o cambiar uno de los cilindros para que ambos acepten el mismo tipo de llave."
+      ],
+      "faq": [
+        [
+          "¿Importa si las cerraduras son de marcas distintas?",
+          "Puede importar. La compatibilidad depende del cilindro y del tipo de llave que acepta, no solo de la marca que se ve por fuera."
+        ],
+        [
+          "¿Cambiar la combinación arregla una llave que gira pero no mueve el cerrojo?",
+          "No por sí solo. El problema puede ser una pieza dañada o una puerta desalineada. El técnico revisa los herrajes antes de recomendar el cambio."
+        ]
+      ]
+    }
+  },
+  "mobile-locksmith-van-workbench": {
+    "en": {
+      "title": "Inside a mobile locksmith workshop",
+      "paragraphs": [
+        "The workbench in this photo is inside a mobile locksmith van. It holds a key-cutting machine and tools we can bring to the vehicle or property, rather than asking you to bring the job to a shop.",
+        "What can be completed on-site depends on the job. Some car keys require a particular blank and compatible programming equipment; a door repair may need a matching cylinder or latch. The technician checks those details before committing to a solution."
+      ],
+      "faq": [
+        [
+          "Does the van carry every car key and lock part?",
+          "No. A mobile workshop carries common equipment and parts, but some vehicles and door hardware require specific components that may need to be sourced."
+        ],
+        [
+          "What’s the benefit of a mobile workbench?",
+          "The technician can examine the actual vehicle or door and, when the right parts are available, do compatible key or lock work at that location."
+        ]
+      ]
+    },
+    "es": {
+      "title": "Por dentro de un taller móvil de cerrajería",
+      "paragraphs": [
+        "El banco de trabajo de la foto está dentro de una camioneta de cerrajería. Allí llevamos una máquina de corte de llaves y herramientas para ir hasta el vehículo o la propiedad, sin que usted tenga que trasladarse a un taller.",
+        "Lo que se puede resolver en el lugar depende del trabajo. Algunas llaves de auto requieren una pieza específica y equipo de programación compatible. Una reparación de puerta puede necesitar un cilindro o pestillo que encaje. El técnico verifica esos detalles antes de confirmar una solución."
+      ],
+      "faq": [
+        [
+          "¿La camioneta lleva todas las llaves de auto y piezas de cerradura?",
+          "No. El taller móvil lleva herramientas y piezas comunes, pero algunos vehículos y puertas requieren componentes específicos que quizá haya que conseguir."
+        ],
+        [
+          "¿Qué ventaja tiene un banco de trabajo móvil?",
+          "El técnico puede examinar el vehículo o la puerta y, cuando tiene las piezas adecuadas, hacer el trabajo compatible en el mismo lugar."
+        ]
+      ]
+    }
+  },
+  "residential-entry-handle-and-deadbolt": {
+    "en": {
+      "title": "A Front-Door Handle and Deadbolt",
+      "paragraphs": [
+        "This photo shows a decorative handle and a separate deadbolt on a home’s front door. The handle operates the latch that holds the door closed. The deadbolt locks the door when the bolt extends into the frame.",
+        "On a job like this, we check how the door closes and how each piece moves. A loose handle, a worn latch, and a deadbolt rubbing against the frame call for different fixes. Checking them separately helps determine which parts can stay."
+      ],
+      "faq": [
+        [
+          "Can I replace the deadbolt and keep the decorative handle?",
+          "Often, yes. If the handle works independently, we check whether the replacement deadbolt fits the existing opening and lines up with the frame."
+        ],
+        [
+          "Why do I have to pull the door toward me to lock it?",
+          "The bolt may not line up with the opening in the frame. We check how the door sits before recommending an adjustment or new hardware."
+        ]
+      ]
+    },
+    "es": {
+      "title": "Manija y cerrojo de una puerta principal",
+      "paragraphs": [
+        "La foto muestra una manija decorativa y un cerrojo independiente en la entrada de una vivienda. La manija mueve el pestillo que mantiene la puerta cerrada. El cerrojo asegura la puerta cuando el pasador entra en el marco.",
+        "En un trabajo así, comprobamos cómo cierra la puerta y cómo se mueve cada pieza. Una manija floja, un pestillo desgastado y un cerrojo que roza con el marco requieren soluciones distintas. Revisarlos por separado ayuda a decidir qué piezas se pueden conservar."
+      ],
+      "faq": [
+        [
+          "¿Puedo cambiar el cerrojo y conservar la manija decorativa?",
+          "Con frecuencia, sí. Si la manija funciona por separado, revisamos que el cerrojo nuevo encaje en la abertura existente y quede alineado con el marco."
+        ],
+        [
+          "¿Por qué tengo que jalar la puerta hacia mí para cerrarla con llave?",
+          "Es posible que el pasador no coincida con la abertura del marco. Revisamos cómo asienta la puerta antes de recomendar un ajuste o un cambio de piezas."
+        ]
+      ]
+    }
+  },
+  "keypad-deadbolt-on-door": {
+    "en": {
+      "title": "A Keypad Deadbolt on an Existing Door",
+      "paragraphs": [
+        "This photo shows an electronic keypad deadbolt fitted to a white door. A keypad lets authorized users unlock the door with a code. Key backup, app controls, and other features depend on the model.",
+        "Before installing a keypad lock, we check door thickness, the existing opening, and how smoothly the bolt travels into the frame. If the bolt binds now, that’s worth checking before fitting a motorized lock."
+      ],
+      "faq": [
+        [
+          "Can a keypad lock replace my existing deadbolt?",
+          "Many can, as long as the door’s measurements and hardware layout match. We also check whether the bolt reaches the frame without rubbing."
+        ],
+        [
+          "Do I need Wi-Fi for a keypad deadbolt?",
+          "Often, no. Many models accept codes at the door without Wi-Fi. Remote management may require an app, a hub, or a network connection, depending on the model."
+        ]
+      ]
+    },
+    "es": {
+      "title": "Cerrojo con teclado en una puerta existente",
+      "paragraphs": [
+        "La foto muestra un cerrojo electrónico con teclado instalado en una puerta blanca. El teclado permite que las personas autorizadas abran con un código. La llave de respaldo, el control desde una aplicación y otras funciones dependen del modelo.",
+        "Antes de instalar un cerrojo con teclado, revisamos el grosor de la puerta, la abertura existente y si el pasador entra con suavidad en el marco. Si ya se traba, conviene revisar la causa antes de colocar un modelo con motor."
+      ],
+      "faq": [
+        [
+          "¿Puedo cambiar mi cerrojo actual por uno con teclado?",
+          "En muchos casos, sí, si coinciden las medidas y la distribución de los herrajes. También comprobamos que el pasador entre en el marco sin rozar."
+        ],
+        [
+          "¿Un cerrojo con teclado necesita Wi-Fi?",
+          "No siempre. Muchos modelos aceptan códigos directamente en el teclado sin Wi-Fi. El control a distancia puede requerir una aplicación, un dispositivo central o conexión a la red, según el modelo."
+        ]
+      ]
+    }
+  },
+  "satin-deadbolt-and-door-hardware": {
+    "en": {
+      "title": "A Satin-Finish Deadbolt on a Dark Door",
+      "paragraphs": [
+        "This close-up shows a satin-finish deadbolt mounted on a dark door. The finish describes how the hardware looks. When choosing a replacement, we also check that the lock fits and that the bolt moves freely.",
+        "If you moved in or want old keys to stop working, rekeying may let you keep hardware that’s in good shape. If the lock is worn, damaged, or no longer fits the door properly, replacement may make more sense."
+      ],
+      "faq": [
+        [
+          "Do I need a whole new deadbolt to stop old keys from working?",
+          "Not necessarily. Many compatible deadbolts can be rekeyed so they work with a different key. We check the cylinder and the condition of the lock first."
+        ],
+        [
+          "Can my front and back deadbolts use the same key?",
+          "Sometimes. The cylinders need to accept the same type of key and be suitable for rekeying together. Two locks with the same finish aren’t necessarily compatible."
+        ]
+      ]
+    },
+    "es": {
+      "title": "Cerrojo de acabado satinado en una puerta oscura",
+      "paragraphs": [
+        "Este primer plano muestra un cerrojo de acabado satinado montado en una puerta oscura. El acabado describe la apariencia del herraje. Al elegir un repuesto, también comprobamos que la pieza encaje y que el pasador se mueva sin trabarse.",
+        "Si acaba de mudarse o quiere que las llaves anteriores dejen de funcionar, cambiar la combinación puede permitirle conservar una cerradura en buen estado. Si la pieza está desgastada, dañada o ya no ajusta bien, puede convenir reemplazarla."
+      ],
+      "faq": [
+        [
+          "¿Necesito un cerrojo nuevo para que las llaves anteriores dejen de servir?",
+          "No necesariamente. A muchos cerrojos compatibles se les puede cambiar la combinación para que funcionen con otra llave. Primero revisamos el cilindro y el estado de la cerradura."
+        ],
+        [
+          "¿Puedo usar la misma llave en los cerrojos de la entrada y de atrás?",
+          "A veces. Los cilindros deben aceptar el mismo tipo de llave y permitir un cambio de combinación compatible. Que dos cerraduras tengan el mismo acabado no significa que sean compatibles."
+        ]
+      ]
+    }
+  },
+  "commercial-door-lock-hardware": {
+    "en": {
+      "title": "Checking a Commercial Door Lever and Latch",
+      "paragraphs": [
+        "This photo shows work on a commercial door lever and latch. The lever is the part people use to open the door. The latch needs to meet its opening in the frame for the door to stay closed.",
+        "For a door that won’t latch reliably, we check the lever, casing, and frame together. A latch can work while the door is open and still miss the frame when the door closes. That distinction helps narrow down what needs attention."
+      ],
+      "faq": [
+        [
+          "Why does the lever move normally but the door won’t stay closed?",
+          "The latch may be missing the opening in the frame, or there may be wear in the latch itself. We check how both parts move before recommending a repair."
+        ],
+        [
+          "Can I keep the same keys if the lever needs repair?",
+          "Often, if the cylinder is working and can stay in place. We check the hardware configuration and condition before confirming."
+        ]
+      ]
+    },
+    "es": {
+      "title": "Revisión de la manija y el pestillo de una puerta comercial",
+      "paragraphs": [
+        "La foto muestra un trabajo en la manija y el pestillo de una puerta comercial. La manija es la pieza que se acciona para abrir. Para que la puerta quede cerrada, el pestillo debe entrar en la abertura del marco.",
+        "Si una puerta no queda bien cerrada, revisamos juntos la manija, el mecanismo y el marco. El pestillo puede moverse bien con la puerta abierta y no coincidir con el marco al cerrarla. Esa diferencia ayuda a identificar qué necesita atención."
+      ],
+      "faq": [
+        [
+          "¿Por qué se mueve bien la manija pero la puerta no queda cerrada?",
+          "Puede que el pestillo no coincida con la abertura del marco o que esté desgastado. Comprobamos cómo se mueven las piezas antes de recomendar una reparación."
+        ],
+        [
+          "¿Puedo conservar las mismas llaves si hay que reparar la manija?",
+          "Con frecuencia, sí, si el cilindro funciona y puede quedarse en su sitio. Lo confirmamos después de revisar el tipo de herraje y su estado."
+        ]
+      ]
+    }
+  },
+  "electronic-door-lever": {
+    "en": {
+      "title": "A SALTO Electronic Door Lever",
+      "paragraphs": [
+        "This photo shows a SALTO electronic door lever mounted on a door. The specific model and access setup determine which credentials it can accept and how authorized users are managed.",
+        "If access stops working, it helps to know whether one credential is affected or several, and whether the door closes and latches normally. That information helps separate a permission or credential issue from a hardware problem."
+      ],
+      "faq": [
+        [
+          "Can I replace one electronic lever and keep the existing credentials?",
+          "Possibly. The replacement needs to work with the existing setup. The model and the person who manages the access system can help confirm compatibility."
+        ],
+        [
+          "What should I report if an electronic door won’t unlock?",
+          "Let your property or access administrator know which door is affected, whether one or several authorized users have the problem, and whether the door closes normally."
+        ]
+      ]
+    },
+    "es": {
+      "title": "Manija electrónica SALTO",
+      "paragraphs": [
+        "La foto muestra una manija electrónica SALTO montada en una puerta. El modelo y la configuración del sistema determinan qué credenciales acepta y cómo se administran los permisos de acceso.",
+        "Si falla el acceso, conviene saber si el problema afecta a una credencial o a varias, y si la puerta cierra y queda asegurada normalmente. Esa información ayuda a distinguir un problema de permisos o credenciales de una falla en los herrajes."
+      ],
+      "faq": [
+        [
+          "¿Puedo cambiar una manija electrónica y conservar las credenciales?",
+          "Es posible. La pieza nueva tiene que ser compatible con la configuración existente. El modelo y la persona que administra el sistema ayudan a confirmarlo."
+        ],
+        [
+          "¿Qué debo informar si una puerta electrónica no abre?",
+          "Indique a la administración del inmueble o del sistema qué puerta falla, si afecta a una o varias personas autorizadas y si la puerta cierra normalmente."
+        ]
+      ]
+    }
+  },
+  "metal-door-lever-and-cylinder": {
+    "en": {
+      "title": "A Metal Door Lever and Key Cylinder",
+      "paragraphs": [
+        "This photo shows a metal lever and keyed cylinder on a commercial door. The lever operates the latch, and the cylinder is where the key goes. Trouble turning a key isn’t always a reason to replace the whole handle assembly.",
+        "On a service visit, we check whether the problem is with the key and cylinder, the lever, or how the door meets the frame. If access needs to change after a staff or tenant turnover, we also check whether the existing cylinder can be rekeyed or needs replacing."
+      ],
+      "faq": [
+        [
+          "Can the key cylinder be changed without replacing the lever?",
+          "On some commercial doors, yes. We confirm the cylinder type and whether it can be serviced separately from the lever."
+        ],
+        [
+          "Should a business rekey after a key is lost or a tenant moves out?",
+          "If copies may still be in circulation, rekeying a compatible cylinder can make old keys stop working. The authorized property contact should confirm who needs access afterward."
+        ]
+      ]
+    },
+    "es": {
+      "title": "Manija metálica y cilindro con llave en una puerta comercial",
+      "paragraphs": [
+        "La foto muestra una manija metálica y un cilindro con llave en una puerta comercial. La manija acciona el pestillo y el cilindro es donde se introduce la llave. Si cuesta girar la llave, no siempre es necesario cambiar toda la manija.",
+        "Durante una visita, comprobamos si el problema está en la llave y el cilindro, en la manija o en cómo cierra la puerta contra el marco. Si hay un cambio de personal o de inquilinos, también revisamos si se puede cambiar la combinación del cilindro existente o si hay que reemplazarlo."
+      ],
+      "faq": [
+        [
+          "¿Se puede cambiar el cilindro sin reemplazar la manija?",
+          "En algunas puertas comerciales, sí. Confirmamos el tipo de cilindro y si se puede atender por separado."
+        ],
+        [
+          "¿Conviene cambiar la combinación si se pierde una llave o cambia el inquilino?",
+          "Si aún puede haber copias en circulación, cambiar la combinación de un cilindro compatible hace que las llaves anteriores dejen de servir. La persona autorizada por la propiedad debe confirmar quién necesitará acceso."
+        ]
+      ]
+    }
+  }
+}

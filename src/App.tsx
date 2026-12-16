@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { MobileCallBar } from './components/MobileCallBar';
+import { ServiceTestimonials } from './components/ServiceTestimonials';
 import { LanguageProvider, type Language } from './context/LanguageContext';
 import { canonicalLink, isEsPath, localizePath, switchPath } from './utils/locale';
 import { loadRoute, matchRoute, type LoadedRoute } from './routes';
@@ -72,6 +73,9 @@ export default function App({ initialRoute }: { initialRoute: LoadedRoute }) {
   const { Component } = route;
   const content = <Component key={route.fullPath} path={route.path} slug={route.slug} onNavigate={navigate} />;
   const spanishContent = route.name === 'SpanishContentPage';
+  const hasOwnReviews = route.path === '/' || route.path === '/reviews' || route.path.startsWith('/services/');
+  const showPageReviews = !hasOwnReviews && route.name !== 'NotFoundPage'
+    && route.path !== '/privacy' && route.path !== '/terms';
 
   if (route.name === 'AdLandingPage') {
     return <LanguageProvider path={route.fullPath} onSwitch={switchLanguage}>{content}</LanguageProvider>;
@@ -89,6 +93,9 @@ export default function App({ initialRoute }: { initialRoute: LoadedRoute }) {
         {/* Main Page Area with generous smartphone bottom clearance for the sticky call bar */}
         <main id="main-content" tabIndex={-1} className={spanishContent ? "organic-content flex-1 pb-24 lg:pb-0" : "organic-content flex-1 pb-24 sm:pb-28 lg:pb-0 w-full"}>
           {content}
+          {showPageReviews && <div className="mx-auto w-full max-w-7xl px-5 pb-12 pt-8">
+            <ServiceTestimonials path={route.path} slug={route.slug} />
+          </div>}
         </main>
 
         {/* Footer */}

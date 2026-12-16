@@ -91,3 +91,37 @@ const serviceReviewAuthors: Record<string, readonly string[]> = {
 export function reviewsForService(slug: string) {
   return (serviceReviewAuthors[slug] ?? []).map(author => reviewByAuthor.get(author)).filter(review => review !== undefined);
 }
+
+const EXAMPLE_REVIEWS = ['Ben A', 'max katz', 'Jacob Maman'] as const;
+
+const categoryEs: Record<string, string> = {
+  'Vehicle lockout': 'Apertura de auto',
+  'Pickup truck lockout': 'Apertura de camioneta',
+  'Home lockout': 'Apertura de vivienda',
+  'Car key programming': 'Programación de llave de auto',
+  'Lost car keys': 'Pérdida de llaves de auto',
+  'Replacement car key': 'Llave nueva para auto',
+  'All keys lost': 'Pérdida de todas las llaves',
+  'Car key replacement': 'Reemplazo de llave de auto',
+  'Lock repair': 'Reparación de cerraduras',
+  'Mobile locksmith service': 'Cerrajería móvil',
+  'Customer service': 'Atención al cliente',
+};
+export function reviewCategory(review: CustomerReview, isSpanish: boolean) {
+  return isSpanish ? categoryEs[review.category] ?? review.category : review.category;
+}
+
+export function reviewsForPage(path: string, slug = '') {
+  const direct = path.startsWith('/services/') ? reviewsForService(slug) : [];
+  if (direct.length) return { reviews: direct, matched: true };
+  const fallback = EXAMPLE_REVIEWS.map(author => reviewByAuthor.get(author)).filter(review => review !== undefined);
+  if (path.startsWith('/recent-jobs/') || path.startsWith('/blog/') || path.startsWith('/tips/')) {
+    if (/car-key|key-fob|vehicle-key|key-programming|two-car-key|mobile-locksmith-at-vehicle/.test(slug)) {
+      return { reviews: reviewsForService('key-replacement'), matched: false };
+    }
+    if (/door|deadbolt|rekey|lock-changing|lock-repair/.test(slug)) {
+      return { reviews: reviewsForService('residential-locksmith'), matched: false };
+    }
+  }
+  return { reviews: fallback, matched: false };
+}

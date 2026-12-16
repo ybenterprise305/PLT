@@ -3,63 +3,12 @@ import { LocalizedA } from '../components/LocalizedA';
 import { SEOHead } from '../components/SEOHead';
 import { useLanguage } from '../context/LanguageContext';
 
-const pagePath = '/recent-jobs';
-type Text = readonly [en: string, es: string];
+import { recentJobsPath as pagePath, recentJobGroups as groups, recentJobPath, photoSource, photoSources, type Text } from '../data/recentJobsMedia';
 
-interface Photo {
-  stem: string;
-  label: Text;
-  alt: Text;
-}
-interface Group {
-  title: Text;
-  path: string;
-  photos: Photo[];
-}
-
-const groups: Group[] = [
-  {
-    title: ['Car keys and mobile automotive jobs', 'Llaves de auto y trabajos de cerrajería automotriz'],
-    path: '/services/automotive-locksmith',
-    photos: [
-      { stem: 'two-car-key-fobs', label: ['Car key fobs', 'Controles de automóvil'], alt: ['Two car key fobs held side by side inside a vehicle', 'Dos controles de auto sostenidos juntos dentro de un vehículo'] },
-      { stem: 'mobile-locksmith-at-vehicle', label: ['On-site automotive service', 'Servicio automotriz en el lugar'], alt: ['Mobile locksmith working beside the open driver door of a car', 'Cerrajero móvil trabajando junto a la puerta abierta del conductor'] },
-      { stem: 'car-key-fob-closeup', label: ['Replacement car key fob', 'Control de reemplazo para auto'], alt: ['Hand holding a car key fob in front of the dashboard', 'Mano sosteniendo un control de auto frente al tablero'] },
-    ],
-  },
-  {
-    title: ['Home locks and door hardware', 'Cerraduras y herrajes de viviendas'],
-    path: '/services/residential-locksmith',
-    photos: [
-      { stem: 'residential-entry-handle-and-deadbolt', label: ['Decorative entry hardware', 'Herrajes decorativos de entrada'], alt: ['Decorative handle and deadbolt on a residential entry door', 'Manija decorativa y cerrojo de una puerta exterior de vivienda'] },
-      { stem: 'keypad-deadbolt-on-door', label: ['Electronic keypad deadbolt', 'Cerrojo electrónico con teclado'], alt: ['Electronic keypad deadbolt fitted to a white door', 'Cerrojo electrónico con teclado colocado en una puerta blanca'] },
-      { stem: 'satin-deadbolt-and-door-hardware', label: ['Satin-finish deadbolt', 'Cerrojo de acabado satinado'], alt: ['Close-up of a satin-finish deadbolt mounted on a dark door', 'Primer plano de un cerrojo satinado instalado en una puerta oscura'] },
-    ],
-  },
-  {
-    title: ['Commercial lock and door work', 'Trabajos en puertas y cerraduras comerciales'],
-    path: '/services/commercial-locksmith',
-    photos: [
-      { stem: 'commercial-door-lock-hardware', label: ['Commercial lever and latch', 'Manija y pestillo comerciales'], alt: ['Locksmith working on a commercial door lever and latch', 'Cerrajero trabajando en la manija y el pestillo de una puerta comercial'] },
-      { stem: 'electronic-door-lever', label: ['Electronic access hardware', 'Herrajes electrónicos de acceso'], alt: ['SALTO electronic lever mounted on a door', 'Manija electrónica SALTO instalada en una puerta'] },
-      { stem: 'metal-door-lever-and-cylinder', label: ['Door lever and cylinder', 'Manija y cilindro de puerta'], alt: ['Metal door lever and lock cylinder on a commercial door', 'Manija metálica y cilindro de cerradura de una puerta comercial'] },
-    ],
-  },
-  {
-    title: ['Rekeying and the mobile workbench', 'Cambios de combinación y banco de trabajo móvil'],
-    path: '/services/lock-rekeying',
-    photos: [
-      { stem: 'lock-rekeying-at-workbench', label: ['Rekeying at the workbench', 'Cambio de combinación en el banco'], alt: ['Locksmith handling a lock cylinder at a mobile workbench', 'Cerrajero trabajando con un cilindro en un banco de trabajo móvil'] },
-      { stem: 'lock-rekeying-pin-kit', label: ['Rekeying tools and parts', 'Herramientas y piezas de cerrajería'], alt: ['Rekeying pin kit and lock components arranged on a workbench', 'Juego de pernos y piezas de cerradura sobre un banco de trabajo'] },
-      { stem: 'mobile-locksmith-van-workbench', label: ['Inside the mobile workshop', 'Interior del taller móvil'], alt: ['Key-cutting machine and tools inside the mobile locksmith van', 'Máquina de corte de llaves y herramientas dentro de la camioneta'] },
-    ],
-  },
-];
-
-const videos: { stem: string; label: Text; caption: Text }[] = [
-  { stem: 'key-fob-function-check', label: ['Checking a car key fob', 'Prueba de un control de auto'], caption: ['The vehicle’s light flashes when the technician presses the remote.', 'La luz del auto parpadea cuando el técnico presiona el control.'] },
-  { stem: 'entry-door-hardware-inspection', label: ['Checking an entry-door latch', 'Revisión del pestillo de una puerta'], caption: ['A technician checks the handle and latch on an open entry door.', 'Un técnico revisa la manija y el pestillo de una puerta de entrada abierta.'] },
-  { stem: 'mobile-locksmith-workshop', label: ['Inside our mobile locksmith van', 'Dentro de nuestra camioneta de cerrajería'], caption: ['A short tour of the key-cutting bench, tool drawers and storage inside the van.', 'Un recorrido breve por el banco de corte, los cajones de herramientas y el espacio de la camioneta.'] },
+const videos: { stem: string; label: Text; caption: Text; seconds: Text }[] = [
+  { stem: 'vehicle-key-fob-check', label: ['Checking a vehicle key fob', 'Prueba de un control de auto'], caption: ['A remote is tested beside a vehicle. The clip plays in full with the original sound.', 'Se prueba un control junto a un vehículo. El video está completo y conserva el audio original.'], seconds: ['0:10', '0:10'] },
+  { stem: 'key-cutting-machine', label: ['A key-cutting machine at work', 'Una máquina cortadora de llaves en acción'], caption: ['A close-up of the machine cutting a car key. The sound comes from the original recording.', 'Un primer plano de la máquina mientras corta una llave de auto. Se conserva el audio original.'], seconds: ['0:11', '0:11'] },
+  { stem: 'full-mobile-locksmith-van-tour', label: ['Full tour of our mobile locksmith van', 'Recorrido completo por nuestra camioneta de cerrajería'], caption: ['See the workbench, tool drawers, and storage in our mobile workshop, with the original sound.', 'Vea el banco de trabajo, los cajones de herramientas y el espacio de almacenamiento del taller móvil, con el audio original.'], seconds: ['1:19', '1:19'] },
 ];
 
 export function RecentJobsPage() {
@@ -68,7 +17,7 @@ export function RecentJobsPage() {
   const title = isSpanish ? 'Trabajos recientes' : 'Recent Jobs';
   const description = isSpanish
     ? 'Fotos y videos reales de Pro Locksmith Tech: llaves de auto, cerraduras residenciales, herrajes comerciales y nuestro taller móvil.'
-    : 'See real photos and short videos of Pro Locksmith Tech’s car key jobs, home locks, commercial door hardware and mobile workshop.';
+    : 'See real photos and videos of Pro Locksmith Tech’s car key jobs, home locks, commercial door hardware and mobile workshop.';
 
   return (
     <div className="mx-auto max-w-6xl space-y-10 px-5 py-10 sm:space-y-14 sm:py-14">
@@ -93,14 +42,15 @@ export function RecentJobsPage() {
             </div>
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {group.photos.map(photo => {
-                const stem = '/real-service-media/' + photo.stem;
                 return (
                   <li key={photo.stem} className="plt-paper overflow-hidden rounded-xl border">
                     <figure>
-                      <img src={stem + '-720.webp'} srcSet={[360, 480, 720].map(w => stem + '-' + w + '.webp ' + w + 'w').join(', ')}
+                      <LocalizedA href={recentJobPath(photo.stem)} className="block hover:text-amber-300 focus-visible:outline-2 focus-visible:outline-amber-300 focus-visible:outline-offset-[-3px]">
+                      <img src={photoSource(photo.stem)} srcSet={photoSources(photo.stem)}
                         sizes="(min-width: 1152px) 360px, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 42px)"
                         width={720} height={480} alt={photo.alt[lang]} loading="lazy" decoding="async" className="aspect-[3/2] w-full object-cover" />
-                      <figcaption className="px-4 py-3 font-semibold">{photo.label[lang]}</figcaption>
+                      <span className="block px-4 py-3 font-semibold">{photo.label[lang]} <span aria-hidden="true">›</span></span>
+                      </LocalizedA>
                     </figure>
                   </li>
                 );
@@ -111,8 +61,8 @@ export function RecentJobsPage() {
       </section>
 
       <section id="job-videos" aria-labelledby="job-video-heading" className="scroll-mt-28 space-y-4">
-        <h2 id="job-video-heading" className="font-heading text-3xl font-bold text-white">{isSpanish ? 'Videos cortos' : 'Short videos'}</h2>
-        <p className="text-slate-300">{isSpanish ? 'Los videos no tienen audio. Cada uno tiene una descripción.' : 'These clips are silent, with a description below each video.'}</p>
+        <h2 id="job-video-heading" className="font-heading text-3xl font-bold text-white">{isSpanish ? 'Videos completos' : 'Full videos'}</h2>
+        <p className="text-slate-300">{isSpanish ? 'Los videos conservan el audio original. Presione reproducir para verlos.' : 'Each video has its original sound. Press play to watch.'}</p>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {videos.map(video => {
             const file = '/recent-jobs-media/' + video.stem;
@@ -120,13 +70,13 @@ export function RecentJobsPage() {
               <li key={video.stem} className="plt-paper overflow-hidden rounded-xl border">
                 <figure>
                   <video aria-label={video.label[lang]} aria-describedby={video.stem + '-description'}
-                    controls playsInline muted preload="none" poster={file + '.webp'}
-                    width={480} height={854} className="h-auto w-full bg-slate-950">
+                    controls playsInline preload="none" poster={file + '.webp'}
+                    width={540} height={960} className="h-auto w-full bg-slate-950">
                     <source src={file + '.mp4'} type="video/mp4" />
                     <a href={file + '.mp4'}>{isSpanish ? 'Abrir video' : 'Open video'}</a>
                   </video>
                   <figcaption className="space-y-2 p-4">
-                    <h3 className="font-heading text-lg font-bold">{video.label[lang]}</h3>
+                    <h3 className="font-heading text-lg font-bold">{video.label[lang]} <span className="ml-1 text-xs font-normal text-slate-300">({video.seconds[lang]})</span></h3>
                     <p id={video.stem + '-description'} className="text-sm leading-6 text-slate-300">{video.caption[lang]}</p>
                   </figcaption>
                 </figure>
