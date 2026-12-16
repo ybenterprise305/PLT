@@ -13,7 +13,7 @@ export const siteIdentity = {
       url: homeURL,
       telephone: PHONE_E164,
       logo: SITE + '/brand/pro-locksmith-tech-512.png',
-      description: `Serving South Florida since ${SERVICE_SINCE}, ${BUSINESS_NAME} provides 24/7 mobile automotive, residential and commercial locksmith services.`,
+      description: `Serving South Florida since ${SERVICE_SINCE}, ${BUSINESS_NAME} provides mobile automotive, residential and commercial locksmith services daily from 6:45 a.m. to 11:30 p.m. local time.`,
       sameAs: VERIFIED_PROFILES.map(([, url]) => url),
     },
     {

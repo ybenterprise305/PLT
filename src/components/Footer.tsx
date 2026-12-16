@@ -30,6 +30,7 @@ export function Footer() {
             <p className="max-w-[33ch] text-slate-300">{isSpanish
               ? 'Cerrajería móvil para autos, viviendas y negocios. Con base en Coral Springs y en expansión en Florida.'
               : 'Mobile locksmith service for cars, homes and businesses. Based in Coral Springs and expanding in Florida.'}</p>
+            <p className="text-sm text-slate-200">{isSpanish ? 'Todos los días, de 6:45 a. m. a 11:30 p. m. (hora local)' : 'Daily, 6:45 a.m.–11:30 p.m. (local time)'}</p>
             <LocalizedA href={TEL} className="plt-text-link"
               onClick={() => trackPhoneClick({ ctaLocation: 'footer_call_link', pagePath: window.location.pathname })}>
               <Phone size={16} className="mr-2" aria-hidden="true" /><PhoneText />

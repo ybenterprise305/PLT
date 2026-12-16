@@ -1,6 +1,5 @@
-// Every organic service has its own dedicated, service-relevant marketing image.
-// Sources: approved Pro Locksmith Tech Marketing Assets Google Drive folders.
-// These are illustrative marketing photos, not evidence of actual completed customer jobs.
+// Preserve existing service illustrations when a matching job photo is unavailable.
+// Real photo placements below are service examples, not city-specific job evidence.
 
 export interface ServiceImage {
   src: string;
@@ -9,7 +8,7 @@ export interface ServiceImage {
   esAlt: string;
 }
 
-export const SERVICE_IMAGES: Record<string, Omit<ServiceImage, 'srcSet'>> = {
+const ORIGINAL_SERVICE_IMAGES: Record<string, Omit<ServiceImage, 'srcSet'>> = {
   'emergency-lockout-service': {
     src: '/service-images/emergency-lockout-service-960.webp',
     enAlt: 'Mobile locksmith assisting at a residential door during a lockout',
@@ -71,10 +70,34 @@ export const SERVICE_IMAGES: Record<string, Omit<ServiceImage, 'srcSet'>> = {
     esAlt: 'Camioneta de servicio móvil de cerrajería en el sur de Florida',
   },
 };
-export function getServiceImage(slug: string): ServiceImage {
-  const image = SERVICE_IMAGES[slug] ?? SERVICE_IMAGES['emergency-locksmith-service'];
-  const srcSet = [360, 480, 720, 960]
-    .map(width => image.src.replace('-960.webp', '-' + width + '.webp') + ' ' + width + 'w')
-    .join(', ');
+const widths = [360, 480, 720, 960];
+
+function withResponsiveSizes(image: Omit<ServiceImage, 'srcSet'>): ServiceImage {
+  const srcSet = widths.map(width => image.src.replace('-960.webp', '-' + width + '.webp') + ' ' + width + 'w').join(', ');
   return { ...image, srcSet };
+}
+
+export function realServicePhoto(stem: string, enAlt: string, esAlt: string): ServiceImage {
+  return withResponsiveSizes({ src: '/real-service-media/' + stem + '-960.webp', enAlt, esAlt });
+}
+
+// The local page keeps its original, explicitly labeled illustration.
+export function getServiceIllustration(slug: string): ServiceImage {
+  return withResponsiveSizes(ORIGINAL_SERVICE_IMAGES[slug] ?? ORIGINAL_SERVICE_IMAGES['emergency-locksmith-service']);
+}
+
+const realPhotos: Partial<Record<string, ServiceImage>> = {
+  'residential-locksmith': realServicePhoto('residential-entry-handle-and-deadbolt', 'Decorative front-door handle and deadbolt on a residential entry door', 'Manija decorativa y cerrojo en una puerta exterior de vivienda'),
+  'commercial-locksmith': realServicePhoto('commercial-door-lock-hardware', 'Locksmith working on a commercial door lever and latch', 'Cerrajero trabajando en la manija y el pestillo de una puerta comercial'),
+  'automotive-locksmith': realServicePhoto('mobile-locksmith-at-vehicle', 'Mobile locksmith working beside the open driver door of a car', 'Cerrajero móvil trabajando junto a la puerta abierta de un auto'),
+  'lock-repair': realServicePhoto('entry-door-lock-hardware', 'Close-up of an entry door handle and latch during service', 'Primer plano de la manija y el pestillo de una puerta durante el servicio'),
+  'lock-replacement': realServicePhoto('satin-deadbolt-and-door-hardware', 'Satin-finish deadbolt on a dark door', 'Cerrojo de acabado satinado en una puerta oscura'),
+  'lock-rekeying': realServicePhoto('lock-rekeying-at-workbench', 'Locksmith handling a lock cylinder at the mobile rekeying bench', 'Cerrajero trabajando con un cilindro en su banco móvil de cerrajería'),
+  'key-replacement': realServicePhoto('car-key-fob-closeup', 'Car key fob held in front of a vehicle dashboard', 'Control de llave de auto frente al tablero del vehículo'),
+  'lock-installation': realServicePhoto('keypad-deadbolt-on-door', 'Electronic keypad deadbolt fitted to a white door', 'Cerrojo electrónico con teclado colocado en una puerta blanca'),
+  'security-hardware': realServicePhoto('electronic-door-lever', 'SALTO electronic door lever installed on a door', 'Manija electrónica SALTO colocada en una puerta'),
+};
+
+export function getServiceImage(slug: string): ServiceImage {
+  return realPhotos[slug] ?? getServiceIllustration(slug);
 }

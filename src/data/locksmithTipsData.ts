@@ -27,7 +27,7 @@ const auto: ResourceLink = ['Automotive locksmith and key programming', '/servic
 const keys: ResourceLink = ['Mobile car key replacement', '/services/key-replacement'];
 const home: ResourceLink = ['Residential locksmith services', '/services/residential-locksmith'];
 const business: ResourceLink = ['Commercial locksmith services', '/services/commercial-locksmith'];
-const urgent: ResourceLink = ['24/7 emergency lockout service', '/services/emergency-lockout-service'];
+const urgent: ResourceLink = ['emergency lockout service', '/services/emergency-lockout-service'];
 const compatibility: ResourceLink = ['Car key and fob compatibility guide', '/tips/vehicle-key-compatibility'];
 const pricing: ResourceLink = ['Locksmith pricing factors', '/tips/locksmith-pricing-factors'];
 
@@ -104,7 +104,7 @@ export const LOCKSMITH_TIPS_DATA: LocksmithGuide[] = [
   },
   {
     slug: 'lockout-what-to-do', title: 'Locked out? How to decide what help you need',
-    summary: 'Locked out of your car, home or business? Call Pro Locksmith Tech. We offer mobile help around the clock and can come to your location.',
+    summary: 'Locked out of your car, home or business? Call Pro Locksmith Tech. We offer mobile help daily from 6:45 a.m. to 11:30 p.m. local time and can come to your location.',
     category: 'Emergency', service: urgent,
     related: [['Vehicle lockout guidance', '/blog/what-to-do-when-locked-out-of-car'], ['Home lockout guidance', '/blog/what-to-do-when-locked-out-of-house'], pricing],
     sections: [
@@ -114,8 +114,8 @@ export const LOCKSMITH_TIPS_DATA: LocksmithGuide[] = [
     ],
     es: {
       title: 'Qué ayuda pedir si se queda sin acceso',
-      summary: '¿Se quedó fuera de su auto, vivienda o negocio? Llame a Pro Locksmith Tech. Ofrecemos atención móvil las 24 horas y vamos a su ubicación.',
-      service: ['Aperturas de emergencia las 24 horas', '/services/emergency-lockout-service'],
+      summary: '¿Se quedó fuera de su auto, vivienda o negocio? Llame a Pro Locksmith Tech. Ofrecemos atención móvil todos los días durante el horario de atención y vamos a su ubicación.',
+      service: ['Aperturas de emergencia todos los días', '/services/emergency-lockout-service'],
       related: [['Factores que afectan el precio', '/tips/locksmith-pricing-factors'], ['Contacto de servicio móvil', '/contact']],
       sections: [
         ['Ayuda móvil para autos, viviendas y negocios', 'Si se quedó fuera de su vehículo, vivienda o negocio, llame a Pro Locksmith Tech. Si perdió la llave o se rompió, podemos orientarle para recuperar el acceso habitual además de abrir la puerta.'],
@@ -133,7 +133,7 @@ export const LOCKSMITH_TIPS_DATA: LocksmithGuide[] = [
       ['Locksmith service at your rental', 'We come to rental homes, apartments and condos to help with rekeying, faulty locks and replacements. Call Pro Locksmith Tech to discuss the work. Our team can guide the necessary coordination during service.'],
       ['Rekey a working lock or replace worn hardware', 'Rekeying changes which key opens a compatible working lock. If the lock binds or the door does not latch, our technician can assess whether repair, alignment or replacement will solve the issue.'],
       ['Keys ready for the next handover', 'We can discuss compatible locks, the doors that need attention and the keys that will be needed after the work. A rekey can simplify a rental handover by keeping working hardware in place.'],
-      ['Same-day and emergency service available', 'If a door will not secure or a key is lost, call our mobile team. We can discuss an on-site repair or replacement and coordinate the visit. Emergency locksmith help is available around the clock.'],
+      ['Same-day and emergency service available', 'If a door will not secure or a key is lost, call our mobile team. We can discuss an on-site repair or replacement and coordinate the visit. Emergency locksmith help is available daily from 6:45 a.m. to 11:30 p.m. local time.'],
     ],
   },
   {

@@ -160,7 +160,7 @@ export function BlogListPage({ onNavigate }: BlogListPageProps) {
               <span>Need Immediate Locksmith Service?</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-heading font-black text-white">
-              Locked Out Right Now? We Come to You 24/7.
+              Locked Out Right Now? We Come to You.
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
               Don't wait for business hours. Pro Locksmith Tech provides fast on-site dispatch across Broward, Miami-Dade, and Palm Beach counties.

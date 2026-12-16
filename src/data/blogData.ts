@@ -206,7 +206,7 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt: "Locked out of your car in South Florida? Pro Locksmith Tech comes to the vehicle for an opening or compatible replacement when the key is lost.",
     dateModified: "2026-11-27",
     metaDescription: "Locked out of your car in South Florida? Pro Locksmith Tech comes to the vehicle for an opening or compatible replacement when the key is lost.",
-    quickAnswer: "Locked your keys in the car or lost them altogether? Call Pro Locksmith Tech for 24-hour mobile help. We can meet you where the car is parked.",
+    quickAnswer: "Locked your keys in the car or lost them altogether? Call Pro Locksmith Tech for mobile help during dispatch hours. We can meet you where the car is parked.",
     content: [
       {
         heading: "Get help for a routine car lockout",
@@ -246,7 +246,7 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt: "Locked out of your house or apartment? Get mobile help opening the door, repairing a jammed lock or replacing a missing key.",
     dateModified: "2026-11-27",
     metaDescription: "Locked out of your house or apartment? Get mobile help opening the door, repairing a jammed lock or replacing a missing key.",
-    quickAnswer: "Call Pro Locksmith Tech if you are locked out of your house or apartment. We come directly to your location, with emergency service available 24 hours.",
+    quickAnswer: "Call Pro Locksmith Tech if you are locked out of your house or apartment. We come directly to your location, with emergency service available from 6:45 a.m. to 11:30 p.m. daily, local time.",
     content: [
       {
         heading: "A mobile technician comes to your door",

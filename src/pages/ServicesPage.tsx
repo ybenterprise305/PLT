@@ -222,7 +222,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
         <div className="bg-slate-950 border border-amber-500/30 rounded-2xl p-6 sm:p-8 text-center space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-500/10 rounded-full text-amber-400 text-xs font-bold">
             <Clock className="w-3.5 h-3.5" />
-            <span>{isSpanish ? 'Despacho Móvil 24/7 Activo Ahora' : '24/7 Mobile Dispatch Active Now'}</span>
+            <span>{isSpanish ? 'Despacho móvil todos los días' : 'Mobile Dispatch Every Day'}</span>
           </div>
           <h3 className="font-heading font-black text-2xl text-white">
             {isSpanish ? '¿Necesita Servicio de Cerrajería Ahora Mismo?' : 'Need Locksmith Service Right Now?'}

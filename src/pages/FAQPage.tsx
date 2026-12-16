@@ -32,11 +32,11 @@ export function FAQPage({ onNavigate }: FAQPageProps) {
     <div className="min-h-screen bg-slate-900 text-slate-100 py-12">
       <SEOHead
         title={isSpanish 
-          ? "Preguntas Frecuentes | Pro Locksmith Tech | Cerrajería Móvil 24/7 Sur de la Florida"
-          : "Frequently Asked Questions | Pro Locksmith Tech | 24/7 Mobile Locksmith South Florida"}
+          ? "Preguntas Frecuentes | Pro Locksmith Tech | Cerrajería móvil en el sur de Florida"
+          : "Frequently Asked Questions | Pro Locksmith Tech | Mobile Locksmith South Florida"}
         description={isSpanish
-          ? "Preguntas frecuentes sobre nuestro servicio de cerrajería móvil 24/7 en Broward, Miami-Dade y Palm Beach. Conozca cómo funciona nuestro despacho móvil."
-          : "Common questions about our 24/7 mobile locksmith service across Broward, Miami-Dade, and Palm Beach counties. Learn how our on-site mobile dispatch works."}
+          ? "Preguntas frecuentes sobre nuestro servicio de cerrajería móvil diario en Broward, Miami-Dade y Palm Beach. Conozca cómo funciona nuestro despacho móvil."
+          : "Common questions about our mobile locksmith service across Broward, Miami-Dade, and Palm Beach counties. Learn how our on-site mobile dispatch works."}
         canonicalPath="/faq"
         keywords="locksmith FAQ, preguntas cerrajero, mobile locksmith questions, emergency locksmith South Florida, do locksmiths come to you, locksmith service areas"
       />
@@ -58,7 +58,7 @@ export function FAQPage({ onNavigate }: FAQPageProps) {
 
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
               {isSpanish 
-                ? 'Resolvemos problemas de llaves y cerraduras en su auto, casa o negocio. Llámenos a cualquier hora para pedir un cerrajero móvil en el sur de Florida.'
+                ? 'Resolvemos problemas de llaves y cerraduras en su auto, casa o negocio. Llámenos durante el horario de atención para pedir un cerrajero móvil en el sur de Florida.'
                 : 'Get answers about on-site key and lock service at your car, home or business. Call our South Florida dispatch team any time for emergency or same-day help.'}
             </p>
 
@@ -165,8 +165,8 @@ export function FAQPage({ onNavigate }: FAQPageProps) {
               </h3>
               <p className="text-xs sm:text-sm text-slate-400 max-w-md mx-auto">
                 {isSpanish 
-                  ? '¿Tiene una pregunta específica sobre su cerradura o ubicación? Llame directamente a nuestra línea 24/7.' 
-                  : 'Have a specific question about your lock, car key, or location? Give our direct dispatch line a call anytime 24/7.'}
+                  ? '¿Tiene una pregunta específica sobre su cerradura o ubicación? Llame directamente a nuestra línea de despacho.'
+                  : 'Have a specific question about your lock, car key, or location? Give our direct dispatch line a call during dispatch hours.'}
               </p>
               <LocalizedA
                 href="tel:+17542616528"
@@ -186,8 +186,8 @@ export function FAQPage({ onNavigate }: FAQPageProps) {
           </h2>
           <p className="text-xs sm:text-sm text-slate-400 max-w-xl mx-auto">
             {isSpanish 
-              ? 'Nuestros técnicos móviles están en ruta 24/7 en los condados de Broward, Miami-Dade y Palm Beach. Vamos directamente a donde esté.' 
-              : 'Our mobile technicians are on the road 24/7 throughout Broward, Miami-Dade, and Palm Beach counties. We come directly to you.'}
+              ? 'Nuestros técnicos móviles están disponibles durante el horario de atención en los condados de Broward, Miami-Dade y Palm Beach. Vamos directamente a donde esté.'
+              : 'Our mobile technicians are available daily throughout Broward, Miami-Dade, and Palm Beach counties. We come directly to you.'}
           </p>
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
             <LocalizedA

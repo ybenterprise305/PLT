@@ -11,8 +11,8 @@ export interface SpanishServiceTranslation {
 
 export const SPANISH_SERVICES: Record<string, SpanishServiceTranslation> = {
   'emergency-lockout-service': {
-    name: 'Aperturas de Emergencia 24/7',
-    badge: 'Prioridad 24/7',
+    name: 'Aperturas de Emergencia',
+    badge: 'Atención de emergencia',
     categoryName: 'Emergencia',
     shortDescription: 'Asistencia inmediata para aperturas de autos, viviendas y comercios en todo el Sur de la Florida.',
     fullDescription: '¿Se quedó afuera de su casa, vehículo u oficina? Pro Locksmith Tech despacha cerrajeros móviles equipados con herramientas de apertura no destructivas para recuperar el acceso a su propiedad de manera segura. Atendemos llaves encerradas en autos, cerrojos trabados, cerraduras digitales desconfiguradas y llaves partidas con la máxima precisión, protegiendo marcos, burletes y cilindros.',
@@ -77,7 +77,7 @@ export const SPANISH_SERVICES: Record<string, SpanishServiceTranslation> = {
       'Se priorizan técnicas no destructivas cuando sea posible; no se garantiza la ausencia de daños',
       'Apertura de maleteros bloqueados',
       'Compatible con marcas americanas, asiáticas y europeas',
-      'Servicio disponible 24 horas al día'
+      'Servicio disponible todos los días durante el horario de atención'
     ]
   },
   'house-lockout-service': {
@@ -161,7 +161,7 @@ export const SPANISH_SERVICES: Record<string, SpanishServiceTranslation> = {
       'Especialistas en cerraduras de puertas e igniciones de autos',
       'Corte de llave de reemplazo en la misma visita',
       'Lubricación profesional con PTFE seco',
-      'Atención de emergencia las 24 horas'
+      'Atención de emergencia todos los días durante el horario de atención'
     ]
   },
   'smart-lock-installation': {
@@ -179,10 +179,10 @@ export const SPANISH_SERVICES: Record<string, SpanishServiceTranslation> = {
     ]
   },
   'emergency-locksmith-service': {
-    name: 'Cerrajero de Emergencia 24 Horas', badge: 'Disponible 24/7', categoryName: 'Emergencia',
+    name: 'Cerrajero de Emergencia', badge: 'Disponible todos los días', categoryName: 'Emergencia',
     shortDescription: 'Asistencia móvil de cerrajería para emergencias en autos, viviendas y negocios.',
-    fullDescription: '¿Necesita ayuda urgente con una cerradura o una llave? Pro Locksmith Tech ofrece servicio móvil de cerrajería las 24 horas en el sur de Florida. Llámenos para solicitar asistencia en su ubicación.',
-    features: ['Aperturas de emergencia', 'Asistencia con llaves', 'Servicio a domicilio', 'Atención las 24 horas']
+    fullDescription: '¿Necesita ayuda urgente con una cerradura o una llave? Pro Locksmith Tech ofrece servicio móvil de cerrajería todos los días durante el horario de atención en el sur de Florida. Llámenos para solicitar asistencia en su ubicación.',
+    features: ['Aperturas de emergencia', 'Asistencia con llaves', 'Servicio a domicilio', 'Atención todos los días durante el horario de atención']
   },
   'lock-repair': {
     name: 'Reparación de Cerraduras', badge: 'Reparación de Puertas', categoryName: 'Residencial',
@@ -231,15 +231,15 @@ export const SPANISH_SERVICES: Record<string, SpanishServiceTranslation> = {
 export const SPANISH_COUNTIES: Record<string, { name: string; overview: string }> = {
   'broward-county': {
     name: 'Condado de Broward',
-    overview: 'Pro Locksmith Tech ofrece servicio de cerrajería móvil 24/7 en todo el Condado de Broward. Nuestras camionetas taller se desplazan por las autopistas I-95, I-595, Sawgrass Expressway y Florida Turnpike para llegar rápidamente a Coral Springs, Fort Lauderdale, Hollywood, Pembroke Pines, Pompano Beach y ciudades vecinas.'
+    overview: 'Pro Locksmith Tech ofrece servicio de cerrajería móvil diario en todo el Condado de Broward. Nuestras camionetas taller se desplazan por las autopistas I-95, I-595, Sawgrass Expressway y Florida Turnpike para llegar rápidamente a Coral Springs, Fort Lauderdale, Hollywood, Pembroke Pines, Pompano Beach y ciudades vecinas.'
   },
   'miami-dade-county': {
     name: 'Condado de Miami-Dade',
-    overview: 'Servicio de cerrajería móvil a domicilio las 24 horas en el Condado de Miami-Dade. Brindamos auxilio vial para apertura de autos, programación de llaves con chip y cambio de cerraduras en Miami, Miami Beach, Hialeah, Doral, Coral Gables, Kendall, Aventura y todo el área metropolitana.'
+    overview: 'Servicio de cerrajería móvil a domicilio todos los días durante el horario de atención en el Condado de Miami-Dade. Brindamos auxilio vial para apertura de autos, programación de llaves con chip y cambio de cerraduras en Miami, Miami Beach, Hialeah, Doral, Coral Gables, Kendall, Aventura y todo el área metropolitana.'
   },
   'palm-beach-county': {
     name: 'Condado de Palm Beach',
-    overview: 'Cerrajería móvil profesional en el Condado de Palm Beach. Atención rápida las 24 horas para emergencias residenciales, comerciales y automotrices en Boca Raton, West Palm Beach, Delray Beach, Boynton Beach, Jupiter y Wellington.'
+    overview: 'Cerrajería móvil profesional en el Condado de Palm Beach. Atención rápida todos los días durante el horario de atención para emergencias residenciales, comerciales y automotrices en Boca Raton, West Palm Beach, Delray Beach, Boynton Beach, Jupiter y Wellington.'
   }
 };
 
@@ -247,7 +247,7 @@ export const SPANISH_FAQS = [
   {
     id: 'es-faq-1',
     question: '¿Ofrecen servicio de cerrajería móvil en el Sur de la Florida?',
-    answer: 'Sí. Desde el año 2000, Pro Locksmith Tech ofrece cerrajería automotriz, residencial y comercial las 24 horas en Miami-Dade, Broward y Palm Beach.'
+    answer: 'Sí. Desde el año 2000, Pro Locksmith Tech ofrece cerrajería automotriz, residencial y comercial todos los días durante el horario de atención en Miami-Dade, Broward y Palm Beach.'
   },
   {
     id: 'es-faq-2',
@@ -281,13 +281,13 @@ export const SPANISH_FAQS = [
   },
   {
     id: 'es-faq-8',
-    question: '¿El servicio de emergencia está disponible 24/7?',
-    answer: 'Sí. Pro Locksmith Tech opera las 24 horas del día, los 7 días de la semana, los 365 días del año—incluyendo madrugadas, fines de semana y días festivos. Si enfrenta un auto cerrado, llaves extraviadas o una cerradura dañada, nuestros cerrajeros móviles están de guardia para auxilio inmediato.'
+    question: '¿Cuál es el horario del servicio de emergencia?',
+    answer: 'Atendemos todos los días de 6:45 a. m. a 11:30 p. m., hora local. Llame para confirmar disponibilidad en su ubicación.'
   },
   {
     id: 'es-faq-9',
     question: '¿Cómo solicito un cerrajero móvil de emergencia?',
-    answer: 'Para solicitar auxilio móvil inmediato, llame directamente a nuestra línea 24/7 al +1 (754) 261-6528 o envíe un mensaje de texto con su dirección o ubicación GPS. Hablará directamente con un técnico en servicio sin grabaciones automáticas ni demoras.'
+    answer: 'Para solicitar auxilio móvil inmediato, llame directamente a nuestra línea de despacho al +1 (754) 261-6528 o envíe un mensaje de texto con su dirección o ubicación GPS. Hablará directamente con un técnico en servicio sin grabaciones automáticas ni demoras.'
   },
   ...ADDITIONAL_SPANISH_FAQS,
 ];

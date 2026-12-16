@@ -89,7 +89,7 @@ for (const locale of ['', '/es']) {
   const workPath = locale + WORK_PATH;
   const main = checkPublished(workPath, locale || '/');
   assert.equal(main.filter(node => node.tagName === 'img').length, workExamples.length);
-  assert(main.some(node => node.tagName === 'p' && /images illustrate|imágenes ilustran/i.test(text(node))), workPath);
+  assert(main.some(node => node.tagName === 'p' && /photos of our work|fotos de nuestro trabajo/i.test(text(node))), workPath);
   for (const job of workExamples) {
     const image = workExampleImage(job);
     const node = main.find(node => node.tagName === 'img' && attr(node, 'src') === image.src);

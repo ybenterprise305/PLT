@@ -1,4 +1,4 @@
-import { getServiceImage } from '../assets/images/serviceImages';
+import { getServiceIllustration } from '../assets/images/serviceImages';
 import { PhoneText } from '../components/WebsitePhone';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { CityLocalInformation } from '../components/CityLocalInformation';
@@ -27,17 +27,17 @@ export function LocationDetailPage({ slug, onNavigate }: RouteProps) {
   const city = cityMatch?.city;
   const place = city?.name ?? county.name;
   const coralSprings = city?.slug === 'coral-springs';
-  const keyIllustration = coralSprings ? getServiceImage('key-replacement') : undefined;
+  const keyIllustration = coralSprings ? getServiceIllustration('key-replacement') : undefined;
   const path = '/service-areas/' + slug;
   const title = es ? 'Cerrajero móvil en ' + place : 'Mobile locksmith in ' + place;
   const intro = city
     ? es
-      ? `Pro Locksmith Tech ofrece cerrajería móvil para autos, viviendas y negocios en ${place}. Vamos a su ubicación, con asistencia de emergencia las 24 horas.`
-      : `Pro Locksmith Tech comes to your vehicle, home or business in ${place}. Get help with keys, locks or an emergency lockout 24 hours a day.`
+      ? `Pro Locksmith Tech ofrece cerrajería móvil para autos, viviendas y negocios en ${place}. Vamos a su ubicación, con asistencia de emergencia todos los días.`
+      : `Pro Locksmith Tech comes to your vehicle, home or business in ${place}. Get help with keys, locks or an emergency lockout daily from 6:45 a.m. to 11:30 p.m. local time.`
     : countyServiceContent[slug][language];
   const description = city ? (es
-    ? `Cerrajería móvil en ${place} para autos, viviendas y negocios. Consulte por llaves de auto, cerraduras o aperturas de emergencia las 24 horas.`
-    : `Mobile locksmith service in ${place}, Florida. Get help with car keys, home and business locks, or 24/7 emergency lockouts.`)
+    ? `Cerrajería móvil en ${place} para autos, viviendas y negocios. Consulte por llaves de auto, cerraduras o aperturas de emergencia todos los días.`
+    : `Mobile locksmith service in ${place}, Florida. Get help with car keys, home and business locks, or emergency lockouts.`)
     : (es
       ? `Encuentre localidades de ${place} con cerrajería móvil para autos, viviendas y negocios. Conozca los servicios móviles de Pro Locksmith Tech.`
       : `Browse the communities served in ${place} and find mobile locksmith help for cars, homes and businesses from Pro Locksmith Tech.`);

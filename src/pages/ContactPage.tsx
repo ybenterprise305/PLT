@@ -25,8 +25,8 @@ export function ContactPage() {
           ? "Contacto de Pro Locksmith Tech | Florida"
           : "Contact Pro Locksmith Tech | Florida"}
         description={isSpanish
-          ? "Llame al +1 754-261-6528 para despacho de cerrajería móvil 24/7 en Broward, Miami-Dade y Palm Beach. Vamos directamente a donde esté."
-          : "Call +1 754-261-6528 for 24/7 mobile locksmith dispatch across Broward, Miami-Dade, and Palm Beach counties. We come directly to you."}
+          ? "Llame al +1 754-261-6528 para despacho de cerrajería móvil diario en Broward, Miami-Dade y Palm Beach. Vamos directamente a donde esté."
+          : "Call +1 754-261-6528 for daily mobile locksmith dispatch across Broward, Miami-Dade, and Palm Beach counties. We come directly to you."}
         canonicalPath="/contact"
         keywords="contact locksmith South Florida, contacto cerrajero Sur de la Florida, emergency locksmith phone number, mobile locksmith dispatch, locksmith Fort Lauderdale phone, locksmith Miami contact"
       />
@@ -43,7 +43,7 @@ export function ContactPage() {
                 <div className="min-w-0 w-full">
                   <div className="inline-flex max-w-full items-center gap-2 rounded-md border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">
                     <Phone className="w-3.5 h-3.5" />
-                    <span>{isSpanish ? 'Despacho Móvil Directo 24/7' : 'Direct 24/7 Mobile Dispatch'}</span>
+                    <span>{isSpanish ? 'Despacho móvil directo' : 'Direct Mobile Dispatch'}</span>
                   </div>
                   <h1 className="font-heading font-black text-3xl sm:text-5xl text-white tracking-tight leading-tight break-words">
                     {isSpanish ? 'Contacte a ' : 'Contact '}
@@ -54,8 +54,8 @@ export function ContactPage() {
 
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
                 {isSpanish 
-                  ? 'Llame a Pro Locksmith Tech para solicitar cerrajería automotriz, residencial o comercial en Miami-Dade, Broward y Palm Beach. Ofrecemos servicio el mismo día y atención de emergencias las 24 horas.' 
-                  : 'Need a locksmith in South Florida? Call Pro Locksmith Tech for professional automotive, residential or commercial service. Our technicians come to you throughout Miami-Dade, Broward and Palm Beach counties, with same-day and 24/7 emergency service available.'}
+                  ? 'Llame a Pro Locksmith Tech para solicitar cerrajería automotriz, residencial o comercial en Miami-Dade, Broward y Palm Beach. Ofrecemos servicio el mismo día y atención de emergencias todos los días.'
+                  : 'Need a locksmith in South Florida? Call Pro Locksmith Tech for professional automotive, residential or commercial service. Our technicians come to you throughout Miami-Dade, Broward and Palm Beach counties, with same-day and daily emergency service available.'}
               </p>
 
               {/* Direct Quick Action CTAs */}
@@ -73,7 +73,7 @@ export function ContactPage() {
 
               <div className="pt-2 flex flex-wrap items-center gap-4 text-xs text-slate-400">
                 <span className="flex items-center gap-1.5 text-amber-400 font-semibold">
-                  <Zap className="w-4 h-4 fill-current" /> {isSpanish ? 'Servicio Móvil 24/7' : '24/7 Mobile Service'}
+                  <Zap className="w-4 h-4 fill-current" /> {isSpanish ? 'Servicio móvil diario' : 'Daily Mobile Service'}
                 </span>
 
                 <span>•</span>
@@ -94,7 +94,7 @@ export function ContactPage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none" />
                 <div className="absolute bottom-3 left-3 right-3 text-center bg-slate-950/90 py-2 px-3 rounded-lg border border-slate-800">
                   <span className="text-xs font-bold text-amber-400 block">
-                    {isSpanish ? 'Flota de Cerrajería Móvil 24/7' : '24/7 Mobile Locksmith Fleet'}
+                    {isSpanish ? 'Flota de cerrajería móvil' : 'Mobile Locksmith Fleet'}
                   </span>
                   <span className="text-[11px] text-slate-300">
                     {isSpanish ? 'Lista en Broward, Miami-Dade y Palm Beach' : 'Ready to roll across Broward, Miami-Dade & Palm Beach'}
@@ -160,15 +160,15 @@ export function ContactPage() {
                 {isSpanish ? 'Horario de Atención' : 'Operating Hours'}
               </div>
               <div className="font-heading font-black text-xl text-white mt-1">
-                {isSpanish ? '24/7 Sin Interrupción' : '24/7 Non-Stop'}
+                {isSpanish ? 'Horario diario de despacho' : 'Daily Dispatch Hours'}
               </div>
               <p className="text-xs text-slate-400 mt-1">
-                {isSpanish ? 'Activo las 24 horas del día, los 365 días del año.' : 'Active 24 hours a day, 7 days a week, 365 days a year.'}
+                {isSpanish ? 'Atendemos todos los días de 6:45 a. m. a 11:30 p. m., hora local.' : 'Open daily from 6:45 a.m. to 11:30 p.m. local time.'}
               </p>
             </div>
             <div className="pt-2 text-xs font-semibold text-amber-400 flex items-center gap-1">
               <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-              <span>{isSpanish ? 'Despacho disponible las 24 horas' : '24/7 dispatch team available'}</span>
+              <span>{isSpanish ? 'Despacho disponible todos los días durante el horario de atención' : 'Daily dispatch available'}</span>
             </div>
           </div>
         </div>
@@ -278,8 +278,8 @@ export function ContactPage() {
 
               <div className="pt-2 text-[11px] text-slate-400 border-t border-slate-800">
                 {isSpanish 
-                  ? 'Servicio móvil las 24 horas en el sur de Florida'
-                  : '24/7 mobile service in South Florida'}
+                  ? 'Servicio móvil todos los días durante el horario de atención en el sur de Florida'
+                  : 'daily mobile service in South Florida'}
               </div>
               <p className="mt-2 text-xs leading-5 text-slate-400">{isSpanish ? 'Los tiempos de llegada son estimaciones, no garantías. Pueden variar según el tráfico, la ubicación y la disponibilidad.' : 'Arrival times are estimates, not guarantees. Traffic, location and availability may affect arrival.'} <LocalizedA href="/terms" className="underline">{isSpanish ? 'Condiciones' : 'Terms'}</LocalizedA></p>
             </div>

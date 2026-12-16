@@ -15,7 +15,7 @@ const sections: Array<{heading:string; paragraphs:string[]; bullets?:string[]}> 
   {
     heading: '2. Service Availability, Arrival Estimates and Emergencies',
     paragraphs: [
-      'We accept service inquiries 24 hours a day, 7 days a week, but availability at any particular address and time depends on technicians, service type, travel conditions, equipment and other circumstances. We may decline or reschedule requests we cannot safely or lawfully perform.',
+      'We accept service inquiries daily from 6:45 a.m. to 11:30 p.m. local time, but availability at any particular address and time depends on technicians, service type, travel conditions, equipment and other circumstances. We may decline or reschedule requests we cannot safely or lawfully perform.',
       'Any advertised or communicated arrival time, including a 15–20-minute or 15–25-minute estimate, is an approximation only—not a promise, deadline or guarantee. Traffic, weather, location, dispatch volume, road closures, access conditions, verification requirements, prior jobs and unforeseen events may change the actual arrival time. Call for a current estimate; it can change after dispatch.',
       'We do not provide law enforcement, emergency medical or fire services. For an immediate threat to life or safety, contact 911 or the appropriate emergency authority.'
     ]

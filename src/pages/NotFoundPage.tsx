@@ -13,7 +13,7 @@ export function NotFoundPage({ onNavigate }: NotFoundPageProps) {
     <div className="min-h-[75vh] bg-slate-900 text-slate-100 flex items-center justify-center p-6">
       <SEOHead
         title="404 Page Not Found | Pro Locksmith Tech"
-        description="The page you requested could not be found. Contact Pro Locksmith Tech for 24/7 mobile locksmith service across South Florida at +1 754-261-6528."
+        description="The page you requested could not be found. Contact Pro Locksmith Tech for mobile locksmith service across South Florida at +1 754-261-6528."
         noIndex={true}
       />
 
@@ -30,7 +30,7 @@ export function NotFoundPage({ onNavigate }: NotFoundPageProps) {
             Page Not Found
           </h1>
           <p className="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
-            The page you are looking for may have been moved or does not exist. If you need locksmith assistance in South Florida, our mobile technicians are on call 24/7.
+            The page you are looking for may have been moved or does not exist. If you need locksmith assistance in South Florida, our mobile technicians are available during dispatch hours.
           </p>
         </div>
 
