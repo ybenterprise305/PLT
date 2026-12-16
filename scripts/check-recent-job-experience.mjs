@@ -80,6 +80,14 @@ for (const route of inventory.pages.filter(p => p.indexable && p.type !== 'legal
   const sections = doc.filter(n => n.tagName === 'section' && attrs(n).id === 'page-reviews');
   assert.equal(sections.length, 1, 'One dedicated customer review section expected: ' + route.path);
   assert(flat(sections[0]).some(n => attrs(n)['data-site-review']), 'No visible review cards: ' + route.path);
+  if (['/', '/es'].includes(route.path)) {
+    const carousel = sections[0];
+    const count = Number(attrs(carousel)['data-featured-review-count']);
+    assert(count >= 10 && count <= 15, 'Expected 10–15 featured carousel reviews: ' + route.path);
+    const controls = flat(carousel).filter(n => n.tagName === 'button' && attrs(n)['aria-controls'] === 'carousel-review-slide');
+    assert.equal(controls.length, 3, 'Expected accessible carousel rotation and paging controls: ' + route.path);
+    assert(doc.some(n => n.tagName === 'a' && attrs(n).href === '#page-reviews'), 'Missing visible review jump link: ' + route.path);
+  }
   publicPages++;
 }
 console.log('Verified the full videos and 24 job-story routes; found one review section on ' + publicPages + ' public pages.');

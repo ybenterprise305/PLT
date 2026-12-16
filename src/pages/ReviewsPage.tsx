@@ -24,6 +24,7 @@ export function ReviewsPage() {
         <h1 className="font-heading text-3xl font-extrabold sm:text-5xl">{isSpanish ? 'Opiniones de clientes' : 'What Our Customers Say'}</h1>
         <p className="text-base leading-7 text-slate-300 sm:text-lg">{isSpanish ? 'Estos comentarios se publicaron en nuestro perfil de Google. Puede consultar el perfil original para obtener información actualizada.' : 'These are real reviews left on our Google Business Profile. Visit our Maps listing for current reviews and ratings.'}</p>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <a href="#page-reviews" className="plt-review-jump">{isSpanish ? 'Ver las reseñas' : 'Browse the reviews'}</a>
           <LocalizedA href={TEL}
             onClick={() => trackPhoneClick({ ctaLocation: 'reviews_hero_call', pagePath: '/reviews' })}
             className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-amber-400 px-5 py-3 font-extrabold text-slate-950 hover:bg-amber-300">
@@ -36,11 +37,13 @@ export function ReviewsPage() {
         </div>
       </div>
     </section>
-    <section id="page-reviews" aria-labelledby="review-list-heading" className="mx-auto max-w-6xl px-5 pb-12 sm:pb-16">
+    <section id="page-reviews" aria-labelledby="review-list-heading" className="mx-auto max-w-6xl scroll-mt-28 px-5 pb-12 sm:pb-16">
+      <div className="plt-review-panel p-5 sm:p-8">
+      <p className="plt-review-label mb-2"><Star size={15} aria-hidden="true" />{isSpanish ? 'Reseñas de Google' : 'Google customer reviews'}</p>
       <h2 id="review-list-heading" className="mb-5 font-heading text-2xl font-bold">{isSpanish ? 'Reseñas sobre trabajos concretos' : 'Reviews that describe the job'}</h2>
       <div className="grid gap-5 md:grid-cols-2">
-        {REVIEWS.map(review=><figure key={review.author} data-site-review={review.author} className="flex flex-col rounded-2xl border border-slate-700 bg-slate-900 p-6">
-          <div className="mb-3 flex gap-1 text-amber-400" role="img" aria-label="5 out of 5 stars">{Array.from({length:5},(_,i)=><Star key={i} className="h-4 w-4 fill-current" />)}</div>
+        {REVIEWS.map(review=><figure key={review.author} data-site-review={review.author} className="plt-review-card flex flex-col p-6">
+          <div className="mb-3 flex gap-1 text-amber-400" role="img" aria-label={isSpanish ? '5 de 5 estrellas' : '5 out of 5 stars'}>{Array.from({length:5},(_,i)=><Star key={i} className="h-4 w-4 fill-current" />)}</div>
           <p className="mb-2 text-sm font-semibold text-amber-300">{reviewCategory(review, isSpanish)}</p>
           <blockquote lang="en" className="flex-1 text-base leading-7 text-slate-100">“{review.quote}”</blockquote>
           <figcaption className="mt-4 border-t border-slate-700 pt-4">
@@ -48,6 +51,7 @@ export function ReviewsPage() {
             <span className="text-sm text-slate-400">{review.date && `${review.date} · `}{isSpanish ? 'Opinión en Google' : 'Google review'}{review.excerpt && (isSpanish ? ' · Extracto' : ' · Excerpt')}</span>
           </figcaption>
         </figure>)}
+      </div>
       </div>
       <div className="mt-12 grid gap-7 rounded-2xl border border-slate-700 bg-slate-900 p-6 md:grid-cols-2 md:p-9">
         <div className="space-y-3">

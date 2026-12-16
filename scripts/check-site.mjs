@@ -159,6 +159,49 @@ for (const vp of viewports) {
   await context.close();
 }
 
+// Feature reviews are browsable without relying on auto-rotation or animation.
+{
+  const context = await localContext({ viewport: { width: 320, height: 720 }, reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  try {
+    await page.goto(BASE + '/', { waitUntil: 'networkidle' });
+    await page.getByRole('link', { name: 'Read reviews', exact: true }).click();
+    await page.waitForURL('**/#page-reviews');
+    const section = page.locator('#page-reviews');
+    const count = Number(await section.getAttribute('data-featured-review-count'));
+    if (count !== 12) throw new Error('Expected all 12 verified homepage reviews');
+    const current = section.locator('[data-site-review]');
+    const first = await current.getAttribute('data-site-review');
+    const seen = new Set([first]);
+    const next = section.getByRole('button', { name: 'Next review' });
+    for (let i = 1; i <= count; i++) {
+      const before = await current.getAttribute('data-site-review');
+      await next.click();
+      await page.waitForFunction(old => document.querySelector('#page-reviews [data-site-review]')?.getAttribute('data-site-review') !== old, before, { timeout: 3000 });
+      if (i < count) seen.add(await current.getAttribute('data-site-review'));
+    }
+    if (seen.size !== count || await current.getAttribute('data-site-review') !== first) throw new Error('Not all reviews are reachable or the carousel did not wrap');
+    await section.getByRole('button', { name: 'Previous review' }).press('Enter');
+    await page.waitForFunction(old => document.querySelector('#page-reviews [data-site-review]')?.getAttribute('data-site-review') !== old, first, { timeout: 3000 });
+    await section.getByRole('button', { name: 'Start rotating reviews' }).click();
+    await section.getByRole('button', { name: 'Pause reviews' }).click();
+    await section.getByRole('button', { name: 'Start rotating reviews' }).waitFor({ state: 'visible' });
+
+    for (const route of ['/es/', '/services/lock-repair/', '/reviews/', '/lp/car-lockout/']) {
+      await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+      const selector = route.startsWith('/lp/') ? 'section[aria-labelledby="paid-reviews"]' : '.plt-review-panel';
+      const highlighted = page.locator(selector).first();
+      if (!await highlighted.isVisible() || !await highlighted.evaluate(node => parseFloat(getComputedStyle(node).borderTopWidth) >= 3)) {
+        throw new Error('Missing gold review panel accent: ' + route);
+      }
+      if (route === '/es/' && !await highlighted.getByRole('button', { name: 'Siguiente opinión' }).isVisible()) throw new Error('Missing Spanish review controls');
+    }
+  } catch (error) {
+    failures.push('Homepage review carousel or section highlight: ' + String(error).slice(0, 260));
+  }
+  await context.close();
+}
+
 await browser.close();
 if (failures.length) {
   console.error('SITE CHECK FAILED:\n- ' + failures.join('\n- '));
