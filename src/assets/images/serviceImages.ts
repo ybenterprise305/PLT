@@ -93,7 +93,7 @@ const realPhotos: Partial<Record<string, ServiceImage>> = {
   'lock-repair': realServicePhoto('entry-door-lock-hardware', 'Close-up of an entry door handle and latch during service', 'Primer plano de la manija y el pestillo de una puerta durante el servicio'),
   'lock-replacement': realServicePhoto('satin-deadbolt-and-door-hardware', 'Satin-finish deadbolt on a dark door', 'Cerrojo de acabado satinado en una puerta oscura'),
   'lock-rekeying': realServicePhoto('lock-rekeying-at-workbench', 'Locksmith handling a lock cylinder at the mobile rekeying bench', 'Cerrajero trabajando con un cilindro en su banco móvil de cerrajería'),
-  'key-replacement': realServicePhoto('car-key-fob-closeup', 'Car key fob held in front of a vehicle dashboard', 'Control de llave de auto frente al tablero del vehículo'),
+  'key-replacement': realServicePhoto('kia-car-key-fobs', 'Two Kia flip-key fobs held inside the vehicle', 'Dos controles con llave plegable de Kia dentro del vehículo'),
   'lock-installation': realServicePhoto('keypad-deadbolt-on-door', 'Electronic keypad deadbolt fitted to a white door', 'Cerrojo electrónico con teclado colocado en una puerta blanca'),
   'security-hardware': realServicePhoto('electronic-door-lever', 'SALTO electronic door lever installed on a door', 'Manija electrónica SALTO colocada en una puerta'),
 };
