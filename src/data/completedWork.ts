@@ -4,10 +4,10 @@ export const workExamples = [
   {
     id: 'automotive',
     service: 'automotive-locksmith',
-    asset: 'two-car-key-fobs',
+    asset: 'kia-car-key-fobs',
     widths: [360, 480, 720],
-    en: ['Car keys and fobs', 'On-site key cutting and programming for compatible vehicles.', 'Two car key fobs held side by side inside a vehicle'],
-    es: ['Llaves y controles de autos', 'Corte de llaves y programación de controles para vehículos compatibles en su ubicación.', 'Dos controles de llave juntos dentro de un auto'],
+    en: ['Car keys and fobs', 'On-site key cutting and programming for compatible vehicles.', 'Two Kia flip-key fobs held inside the vehicle'],
+    es: ['Llaves y controles de autos', 'Corte de llaves y programación de controles para vehículos compatibles en su ubicación.', 'Dos controles con llave plegable de Kia dentro del vehículo'],
   },
   {
     id: 'residential',

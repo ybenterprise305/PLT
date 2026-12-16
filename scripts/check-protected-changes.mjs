@@ -178,6 +178,16 @@ const approvedDailyHoursCopy = base === '55a12ab0ec6e47268793d01842fea3a986299c2
   && touched.every(file => dailyHoursCopyFiles.has(file)
     && createHash('sha256').update(execFileSync('git', ['show', 'HEAD:' + file])).digest('hex') === dailyHoursCopyFiles.get(file));
 
+// Owner-requested public Recent Jobs page. Its organic route registration is
+// limited to this exact change set; existing paid routes remain protected.
+const approvedRecentJobsGallery = base === '6959be3cc2b2362f1b53a62fde90308773012ef3'
+  && changed.includes('scripts/check-protected-changes.mjs')
+  && touched.length === 1 && touched[0] === 'src/config/routeRegistry.ts'
+  && createHash('sha256').update(execFileSync('git', [
+    'diff', '--raw', '--no-abbrev', '--no-renames', base, 'HEAD', '--',
+    '.', ':(exclude)scripts/check-protected-changes.mjs',
+  ])).digest('hex') === '6c8a26054f29f5a569391633a3da472ee64f6136595a936492d086de524e4280';
+
 const summary = [
   '### Phase X paid-page source change gate',
   '',
@@ -185,7 +195,9 @@ const summary = [
   'Protected source files modified: ' + touched.length,
   ...touched.map(file => '- ' + file),
   '',
-  approvedDailyHoursCopy
+  approvedRecentJobsGallery
+    ? 'PASS: exact Recent Jobs release; no paid route changes.'
+    : approvedDailyHoursCopy
     ? 'PASS: exact website-wide daily hours copy; call links and tracking unchanged.'
     : approvedPaidTrustCopy
     ? 'PASS: exact bilingual paid trust copy and its regression checks.'
@@ -221,5 +233,5 @@ if (process.env.GITHUB_STEP_SUMMARY) {
   fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
 }
 console.log(summary);
-assert(touched.length === 0 || approvedDailyHoursCopy || approvedPaidPageRelease || approvedVehicleLockoutRelease || approvedCallTrackingRelease || approvedPremiumPaidRelease || approvedPaidImageRefresh || approvedCarKeyCopy || approvedPaidCallCoverage || approvedCoralSpringsFoundation || approvedReactCallTrackingRelease || approvedLocalExpansionRelease || reviewedLostKeysCandidate || approvedPaidTrustCopy,
+assert(touched.length === 0 || approvedRecentJobsGallery || approvedDailyHoursCopy || approvedPaidPageRelease || approvedVehicleLockoutRelease || approvedCallTrackingRelease || approvedPremiumPaidRelease || approvedPaidImageRefresh || approvedCarKeyCopy || approvedPaidCallCoverage || approvedCoralSpringsFoundation || approvedReactCallTrackingRelease || approvedLocalExpansionRelease || reviewedLostKeysCandidate || approvedPaidTrustCopy,
   'Revenue-critical paid landing/tracking sources must not change in an ordinary release');

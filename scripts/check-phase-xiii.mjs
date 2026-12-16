@@ -13,7 +13,7 @@ const pages=records.pages;
 const indexed=pages.filter(p=>p.indexable);
 const paid=pages.filter(p=>p.type==='paid');
 const geographical=indexed.filter(p=>/^\/(?:es\/)?service-areas(?:\/|$)/.test(p.path));
-assert.equal(indexed.length,257,'Organic URL inventory differs from approved baseline');
+assert.equal(indexed.length,259,'Organic URL inventory differs from approved baseline');
 assert.equal(paid.length,77,'Paid landing-page inventory differs from approved 47 regional + 30 local variants');
 assert.equal(geographical.length,184,'Local URL inventory differs from approved baseline');
 assert.equal(seo.summary.errors,0,'Technical SEO checks reported errors');
