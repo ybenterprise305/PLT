@@ -113,14 +113,17 @@ try {
       }), note + ' sticky obscures footer');
 
       if (slug === 'car-key-replacement') {
-        assert.equal(await page.locator('.paid-hero-proof [data-paid-review]').getAttribute('data-paid-review'), 'Tyrique Lombar', note);
-        assert.deepEqual(reviews, ['Tyrique Lombar', 'ROBERTO YOUNG', 'Shai Mengelgrein'], note);
+        assert.equal(await page.locator('.paid-hero-proof [data-paid-review]').getAttribute('data-paid-review'), 'Ben A', note);
+        assert.deepEqual(reviews, ['Ben A', 'ROBERTO YOUNG', 'Roger Celler'], note);
         assert.match(await page.locator('#paid-tow').textContent(), /Skip the tow and dealership wait/, note);
         assert(await page.locator('#paid-key-types').isVisible(), note);
         assert.equal(await page.getByText('If the vehicle needs to be present', { exact: false }).count(), 0, note);
       }
-      if (slug === 'lost-car-keys') assert.deepEqual(reviews, ['Shai Mengelgrein', 'Tyrique Lombar', 'ROBERTO YOUNG'], note);
+      if (slug === 'lost-car-keys') assert.deepEqual(reviews, ['Shai Mengelgrein', 'Denis Gundogan', 'Tyrique Lombar'], note);
       if (slug === 'car-lockout') assert.equal(reviews[0], 'michelet silien', note);
+      if (slug === 'car-key-fob-programming') assert.equal(reviews[0], 'Jennifer Julien', note);
+      if (slug === 'house-lockout') assert.equal(reviews[0], 'max katz', note);
+      if (slug === 'truck-lockout') assert.equal(reviews[0], 'Jacob Maman', note);
       if (slug === 'lock-repair') assert.equal(reviews[0], 'M L', note);
       if (axe && url.startsWith('/lp/')) {
         await page.addScriptTag({ path: axe });

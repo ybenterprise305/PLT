@@ -6,60 +6,88 @@ export interface CustomerReview {
   stars: 5;
   excerpt?: boolean;
 }
-// Public Google Maps profile displayed a 5.0 rating on November 28, 2026.
+
 export const GOOGLE_MAPS_REVIEWS_URL = 'https://maps.google.com/maps?cid=16992150185739281311';
+
+// Verbatim public Google reviews. Labels describe only what the customer said;
+// they do not assign an unverified location or imply a typical arrival time.
 export const FEATURED_REVIEWS: CustomerReview[] = [
-  { author: "Jacob Maman", stars: 5, category: "Vehicle lockout", quote: "Shawn answered quickly and came to help without making the situation stressful. Very professional.", excerpt: true },
-  { author: "Netanel Medina", stars: 5, category: "Home lockout", quote: "thank you very much for unlocking my house" },
-  { author: "Liad Mizrachi", stars: 5, category: "Customer service", quote: "Shawn was friendly, knowledgeable, and made sure everything was taken care of.", excerpt: true },
-  { author: "orgest gjyli", stars: 5, category: "Response time", quote: "Nice service very responsive" },
-  { author: "Mia Pesa", stars: 5, category: "Locksmith service", quote: "Fantastic service by Shawn 🤩" },
   {
-    author: 'Roger Celler', date: 'November 13, 2026', stars: 5, category: 'Replacement car key',
-    quote: 'Really happy with the service. Shawn made a new key for my 2022 Honda Accord and was very knowledgeable. The whole process was smooth and communication was excellent.'
+    author: 'Ben A', stars: 5, category: 'Car key replacement',
+    quote: 'Called because my 2017 Jeep Grand Cherokee needed a new key. Shawn showed up on time, was friendly, and got everything working. Would recommend!',
+  },
+  {
+    author: 'max katz', stars: 5, category: 'Home lockout',
+    quote: 'Shawn helped when I accidentally locked myself out of my house. He was respectful, communicated clearly, and made the experience easy.',
+  },
+  {
+    author: 'Jennifer Julien', stars: 5, category: 'Car key programming',
+    quote: 'He came in less than 10 minutes and helped program my key.', excerpt: true,
+  },
+  {
+    author: 'Jacob Maman', stars: 5, category: 'Pickup truck lockout',
+    quote: 'Locked myself out of my 2020 Chevrolet Silverado. Shawn answered quickly and came to help without making the situation stressful. Very professional.',
+  },
+  {
+    author: 'M L', stars: 5, category: 'Lock repair',
+    quote: 'I had a problem with bolt and Shawn has come and helped me at got it done in a hurry.', excerpt: true,
   },
   {
     author: 'Shai Mengelgrein', date: 'November 13, 2026', stars: 5, category: 'All keys lost',
-    quote: 'Lost my only key to my 2019 Ford F-150 and thought I was going to have a huge problem. Shawn handled everything professionally and got me a working key. Definitely impressed.'
+    quote: 'Lost my only key to my 2019 Ford F-150 and thought I was going to have a huge problem. Shawn handled everything professionally and got me a working key. Definitely impressed.',
   },
   {
-    author: 'isaac', date: 'November 12, 2026', stars: 5, category: 'Home lockout',
-    quote: 'Shawn came quick and opened my house within minutes so grateful.'
+    author: 'michelet silien', stars: 5, category: 'Vehicle lockout',
+    quote: 'Lost my car keys and they arrived in 20 minutes. Fast, friendly, and no damage to the door—would definitely call again.',
   },
   {
-    author: 'Jairo Cortez', date: 'November 5, 2026', stars: 5, category: 'Car key replacement',
-    quote: 'They came out quick and made a key for my 2020 dodge ram thanks'
+    author: 'Denis Gundogan', date: 'December 14, 2026', stars: 5, category: 'Lost car keys',
+    quote: 'Shawn helped me big time after work. Lost my car keys and was super quick to my location and professional about it all too. 5/5',
   },
   {
-    author: 'Leilani Winterdaal', date: 'November 4, 2026', stars: 5, category: 'Mobile locksmith service',
-    quote: 'Technician came out in a timely matter, completed the job and was easy to work with.'
-  },
-  {
-    author: 'ButterCup', date: 'November 10, 2026', stars: 5, category: 'Locksmith service',
-    quote: 'Sean was prompt efficient and pleasant. They answer quickly and get the job done'
-  },
-  {
-    author: 'richard wolf', date: 'November 8, 2026', stars: 5, category: 'Locksmith service',
-    quote: "In one word OUTSTANDING!!!   Everything including price was perfect. That's more than 1 word."
-  }
-];
-
-/** Public Google reviews selected specifically for PPC service matching. */
-export const PAID_PAGE_REVIEWS: CustomerReview[] = [
-  {
-    author: 'Tyrique Lombar', date: 'December 7, 2026', stars: 5, category: 'Replacement car key',
-    quote: 'Needed a new key made ASAP and they definitely delivered!', excerpt: true,
+    author: 'Roger Celler', date: 'November 13, 2026', stars: 5, category: 'Replacement car key',
+    quote: 'Really happy with the service. Shawn made a new key for my 2022 Honda Accord and was very knowledgeable. The whole process was smooth and communication was excellent.',
   },
   {
     author: 'ROBERTO YOUNG', date: 'December 8, 2026', stars: 5, category: 'Car key replacement',
     quote: 'They helped me out quick and efficient key for my 2019 ford escape',
   },
   {
-    author: 'michelet silien', stars: 5, category: 'Vehicle lockout',
-    quote: 'Fast, friendly, and no damage to the door', excerpt: true,
+    author: 'Michael Fariello', stars: 5, category: 'Home lockout',
+    quote: 'He opened my house in less then 2 mins and gave a good price wow',
   },
   {
-    author: 'M L', stars: 5, category: 'Lock repair',
-    quote: 'I will definitely recommend his services.', excerpt: true,
+    author: 'Patricia Edwards', stars: 5, category: 'Car key replacement',
+    quote: 'They made a key for mt 2019 Honda crv quick and good price',
   },
 ];
+
+export const PAID_PAGE_REVIEWS: CustomerReview[] = [
+  {
+    author: 'Tyrique Lombar', date: 'December 7, 2026', stars: 5, category: 'Replacement car key',
+    quote: 'Needed a new key made ASAP and they definitely delivered!', excerpt: true,
+  },
+  {
+    author: 'Leilani Winterdaal', date: 'November 4, 2026', stars: 5, category: 'Mobile locksmith service',
+    quote: 'Technician came out in a timely matter, completed the job and was easy to work with.',
+  },
+  {
+    author: 'Liad Mizrachi', stars: 5, category: 'Customer service',
+    quote: 'Shawn was friendly, knowledgeable, and made sure everything was taken care of.', excerpt: true,
+  },
+];
+
+export const reviewByAuthor = new Map([...FEATURED_REVIEWS, ...PAID_PAGE_REVIEWS].map(review => [review.author, review]));
+
+const serviceReviewAuthors: Record<string, readonly string[]> = {
+  'automotive-locksmith': ['Jennifer Julien', 'Jacob Maman'],
+  'key-replacement': ['Ben A', 'Shai Mengelgrein'],
+  'emergency-lockout-service': ['max katz', 'michelet silien'],
+  'residential-locksmith': ['max katz', 'M L'],
+  'lock-repair': ['M L'],
+  'emergency-locksmith-service': ['Jacob Maman', 'max katz'],
+};
+
+export function reviewsForService(slug: string) {
+  return (serviceReviewAuthors[slug] ?? []).map(author => reviewByAuthor.get(author)).filter(review => review !== undefined);
+}

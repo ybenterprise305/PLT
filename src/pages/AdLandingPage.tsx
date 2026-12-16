@@ -8,7 +8,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { getAdCampaignBySlug } from '../data/adLandingPagesData';
 import { paidPages } from '../data/paidPageContent';
 import { getLocalPaidPage } from '../data/localPaidPages';
-import { FEATURED_REVIEWS, GOOGLE_MAPS_REVIEWS_URL, PAID_PAGE_REVIEWS } from '../data/customerReviews';
+import { GOOGLE_MAPS_REVIEWS_URL, reviewByAuthor } from '../data/customerReviews';
 import type { CustomerReview } from '../data/customerReviews';
 import { trackPhoneClick } from '../utils/analytics';
 import './paidLanding.css';
@@ -18,9 +18,11 @@ interface AdLandingPageProps {
   onNavigate: (path: string) => void;
 }
 
-const reviewByAuthor = new Map([...FEATURED_REVIEWS, ...PAID_PAGE_REVIEWS].map(review => [review.author, review]));
 const reviewLabelsEs: Record<string, string> = {
   'Vehicle lockout': 'Apertura de auto',
+  'Pickup truck lockout': 'Apertura de camioneta',
+  'Car key programming': 'Programación de llave de auto',
+  'Lost car keys': 'Pérdida de llaves de auto',
   'Home lockout': 'Apertura de vivienda',
   'Customer service': 'Atención al cliente',
   'Response time': 'Tiempo de respuesta',
@@ -184,7 +186,7 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
         )}
 
         <section className="paid-wrap paid-section" aria-labelledby="paid-reviews">
-          <h2 id="paid-reviews">{isSpanish ? 'Reseñas de clientes del sur de Florida' : 'Reviews from South Florida customers'}</h2>
+          <h2 id="paid-reviews">{isSpanish ? 'Reseñas de clientes en Google' : 'Google customer reviews'}</h2>
           <div className="paid-review-grid">
             {lowerReviews.map(review => <ReviewCard key={review.author} review={review} isSpanish={isSpanish} />)}
           </div>
