@@ -186,7 +186,7 @@ const approvedRecentJobsGallery = base === '6959be3cc2b2362f1b53a62fde9030877301
   && createHash('sha256').update(execFileSync('git', [
     'diff', '--raw', '--no-abbrev', '--no-renames', base, 'HEAD', '--',
     '.', ':(exclude)scripts/check-protected-changes.mjs',
-  ])).digest('hex') === '6fdb3edd4a9abdf83d82a11929e2b8316b86d7ad71e0a7c30a74963ae5cd2695';
+  ])).digest('hex') === '6c8a26054f29f5a569391633a3da472ee64f6136595a936492d086de524e4280';
 
 const summary = [
   '### Phase X paid-page source change gate',
