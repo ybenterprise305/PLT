@@ -24,7 +24,7 @@ export const FAQ_DATA: FAQItem[] = [
     id: 'car-lockout-help',
     category: 'automotive',
     question: 'What should I do if I am locked out of my car in South Florida?',
-    answer: 'Call (754) 261-6528 to request a car locksmith at your location. We offer 24/7 emergency lockout assistance and same-day car key replacement.'
+    answer: 'Call (754) 261-6528 to request a car locksmith at your location. We offer emergency lockout assistance and same-day car key replacement.'
   },
   {
     id: 'car-key-programming',
@@ -53,14 +53,14 @@ export const FAQ_DATA: FAQItem[] = [
   {
     id: 'service-24-7',
     category: 'emergency',
-    question: 'Is emergency mobile locksmith service available 24/7?',
-    answer: 'Yes. Pro Locksmith Tech accepts calls 24 hours a day. Call to confirm a technician is available for your location and the type of help you need.'
+    question: 'What are your emergency mobile locksmith hours?',
+    answer: 'Pro Locksmith Tech accepts calls daily from 6:45 a.m. to 11:30 p.m. local time. Call to confirm a technician is available for your location and the type of help you need.'
   },
   {
     id: 'how-to-request',
     category: 'general',
     question: 'How do I request an immediate mobile locksmith?',
-    answer: 'To request immediate mobile service, call our direct 24/7 dispatch phone line at +1 (754) 261-6528 to request help. Our team can discuss availability and service options and connect you with a mobile technician.'
+    answer: 'To request immediate mobile service, call our direct dispatch phone line at +1 (754) 261-6528 to request help. Our team can discuss availability and service options and connect you with a mobile technician.'
   },
   ...ADDITIONAL_FAQS,
 ];

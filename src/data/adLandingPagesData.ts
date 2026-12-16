@@ -14,7 +14,7 @@ export const AD_CAMPAIGNS: AdCampaignConfig[] = [
   { slug: "house-lockout", serviceId: "emergency-lockout-service", name: "Emergency House Lockouts" },
   { slug: "lock-rekeying", serviceId: "lock-rekeying", name: "Mobile Lock Rekeying" },
   { slug: "commercial-locksmith", serviceId: "commercial-locksmith", name: "Commercial Locksmith & Access" },
-  { slug: "emergency-locksmith", serviceId: "emergency-locksmith-service", name: "24/7 Emergency Mobile Locksmith" },
+  { slug: "emergency-locksmith", serviceId: "emergency-locksmith-service", name: "Emergency Mobile Locksmith" },
   { slug: "smart-lock-installation", serviceId: "residential-locksmith", name: "Smart Lock Installation" },
   { slug: "ignition-repair", serviceId: "automotive-locksmith", name: "Ignition Switch & Cylinder Repair" },
   { slug: "broken-key-extraction", serviceId: "emergency-lockout-service", name: "Broken Key Extraction" },

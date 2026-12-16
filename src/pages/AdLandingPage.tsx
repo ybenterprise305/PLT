@@ -230,7 +230,7 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
 
       <footer className="paid-footer">
         <div className="paid-wrap paid-footer-row">
-          <p>Pro Locksmith Tech · {isSpanish ? 'Cerrajería móvil en el sur de Florida' : 'South Florida mobile locksmith'}</p>
+          <p>Pro Locksmith Tech · {isSpanish ? 'Todos los días, de 6:45 a. m. a 11:30 p. m. (hora local)' : 'Daily, 6:45 a.m.–11:30 p.m. (local time)'}</p>
           <nav aria-label={isSpanish ? 'Información de la empresa' : 'Business information'}>
             <LocalizedA href="/privacy">{isSpanish ? 'Privacidad' : 'Privacy'}</LocalizedA>
             <LocalizedA href="/terms">{isSpanish ? 'Condiciones' : 'Terms'}</LocalizedA>

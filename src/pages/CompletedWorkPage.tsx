@@ -20,7 +20,7 @@ export function CompletedWorkPage() {
       <header className="space-y-4">
         <h1 className="font-heading text-4xl font-bold text-white sm:text-5xl">{title}</h1>
         <p className="max-w-3xl text-lg leading-8 text-slate-200">{description}</p>
-        <p className="text-sm text-slate-300">{es ? 'Las imágenes ilustran nuestros servicios.' : 'The images illustrate the services we offer.'}</p>
+        <p className="text-sm text-slate-300">{es ? 'Fotos de nuestro trabajo y de la unidad móvil.' : 'Photos of our work and mobile workshop.'}</p>
       </header>
       <ul className="grid gap-5 sm:grid-cols-2">
         {workExamples.map(example => {

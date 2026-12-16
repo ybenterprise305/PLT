@@ -166,6 +166,18 @@ const approvedPaidTrustCopy = base === 'fe7a39e2d63d59b3deeed5501fd280fef6ef7b45
     '.', ':(exclude)scripts/check-protected-changes.mjs',
   ])).digest('hex') === 'c1060f8561d7cfc82b01664becadaf329d89ca629133ade0f6ed0ec18d9af6e8';
 
+// Owner-requested website-wide hours refresh, including paid-page visible hours.
+// Only these exact copy edits are permitted on the reviewed production base.
+const dailyHoursCopyFiles = new Map([
+  ['src/data/adLandingPagesData.ts', 'bba434e1fcff2d3bbb93d2a631164edc2275dad5922d3f472f52e725bf774faa'],
+  ['src/components/MobileCallBar.tsx', '8a55242e363e297e101a32e1108e547519efb3d2917ad8190ab5171306c01396'],
+  ['src/pages/AdLandingPage.tsx', '30be46b677ccb0ae77264a6711d75c94c86d55edbbeb0eef00c020ccac704382'],
+]);
+const approvedDailyHoursCopy = base === '55a12ab0ec6e47268793d01842fea3a986299c2c'
+  && touched.length === dailyHoursCopyFiles.size
+  && touched.every(file => dailyHoursCopyFiles.has(file)
+    && createHash('sha256').update(execFileSync('git', ['show', 'HEAD:' + file])).digest('hex') === dailyHoursCopyFiles.get(file));
+
 const summary = [
   '### Phase X paid-page source change gate',
   '',
@@ -173,7 +185,9 @@ const summary = [
   'Protected source files modified: ' + touched.length,
   ...touched.map(file => '- ' + file),
   '',
-  approvedPaidTrustCopy
+  approvedDailyHoursCopy
+    ? 'PASS: exact website-wide daily hours copy; call links and tracking unchanged.'
+    : approvedPaidTrustCopy
     ? 'PASS: exact bilingual paid trust copy and its regression checks.'
     : reviewedLostKeysCandidate
     ? 'PASS: exact lost-key landing page and PPC reviews candidate.'
@@ -207,5 +221,5 @@ if (process.env.GITHUB_STEP_SUMMARY) {
   fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
 }
 console.log(summary);
-assert(touched.length === 0 || approvedPaidPageRelease || approvedVehicleLockoutRelease || approvedCallTrackingRelease || approvedPremiumPaidRelease || approvedPaidImageRefresh || approvedCarKeyCopy || approvedPaidCallCoverage || approvedCoralSpringsFoundation || approvedReactCallTrackingRelease || approvedLocalExpansionRelease || reviewedLostKeysCandidate || approvedPaidTrustCopy,
+assert(touched.length === 0 || approvedDailyHoursCopy || approvedPaidPageRelease || approvedVehicleLockoutRelease || approvedCallTrackingRelease || approvedPremiumPaidRelease || approvedPaidImageRefresh || approvedCarKeyCopy || approvedPaidCallCoverage || approvedCoralSpringsFoundation || approvedReactCallTrackingRelease || approvedLocalExpansionRelease || reviewedLostKeysCandidate || approvedPaidTrustCopy,
   'Revenue-critical paid landing/tracking sources must not change in an ordinary release');

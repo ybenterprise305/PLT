@@ -84,8 +84,6 @@ export function Logo({
               textSize.sub
             } ${textColor === 'light' ? 'text-slate-400' : 'text-slate-600'}`}
           >
-            <span className="text-amber-500 font-bold">24/7</span>
-            <span className="mx-1">·</span>
             <span>South Florida Mobile</span>
           </div>
         </div>

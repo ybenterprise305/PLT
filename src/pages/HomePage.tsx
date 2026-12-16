@@ -10,17 +10,20 @@ import { Phone, Car, Home, Building2, KeyRound, ArrowRight, Clock, MapPin, Shiel
 import { SEOHead } from '../components/SEOHead';
 import { LocalizedA } from '../components/LocalizedA';
 import { useLanguage } from '../context/LanguageContext';
-import { getServiceImage } from '../assets/images/serviceImages';
+import { getServiceImage, realServicePhoto } from '../assets/images/serviceImages';
 import { trackPhoneClick } from '../utils/analytics';
 import { ReviewCarousel } from '../components/ReviewCarousel';
 
 interface HomePageProps { onNavigate: (path: string) => void; }
 
 const services = [
-  { slug: 'automotive-locksmith', en: 'Car Lockouts & Keys', es: 'Apertura y llaves de autos', enDesc: 'Locked out or lost your keys? We come to your vehicle.', esDesc: '¿Quedó fuera de su auto o perdió sus llaves? Vamos hasta usted.', img: getServiceImage('automotive-locksmith').src, srcSet: getServiceImage('automotive-locksmith').srcSet, icon: Car },
-  { slug: 'residential-locksmith', en: 'Home Locksmith', es: 'Cerrajería residencial', enDesc: 'House lockouts, rekeying and new door locks.', esDesc: 'Aperturas de viviendas, cambios de combinación e instalación de cerraduras.', img: getServiceImage('residential-locksmith').src, srcSet: getServiceImage('residential-locksmith').srcSet, icon: Home },
-  { slug: 'commercial-locksmith', en: 'Business Locksmith', es: 'Cerrajería comercial', enDesc: 'Lock service for offices, shops and businesses.', esDesc: 'Servicios de cerraduras para oficinas, tiendas y negocios.', img: getServiceImage('commercial-locksmith').src, srcSet: getServiceImage('commercial-locksmith').srcSet, icon: Building2 },
+  { slug: 'automotive-locksmith', en: 'Car Lockouts & Keys', es: 'Apertura y llaves de autos', enDesc: 'Locked out or lost your keys? We come to your vehicle.', esDesc: '¿Quedó fuera de su auto o perdió sus llaves? Vamos hasta usted.', img: getServiceImage('automotive-locksmith').src, srcSet: getServiceImage('automotive-locksmith').srcSet, imageAlt: getServiceImage('automotive-locksmith').enAlt, imageAltEs: getServiceImage('automotive-locksmith').esAlt, icon: Car },
+  { slug: 'residential-locksmith', en: 'Home Locksmith', es: 'Cerrajería residencial', enDesc: 'House lockouts, rekeying and new door locks.', esDesc: 'Aperturas de viviendas, cambios de combinación e instalación de cerraduras.', img: getServiceImage('residential-locksmith').src, srcSet: getServiceImage('residential-locksmith').srcSet, imageAlt: getServiceImage('residential-locksmith').enAlt, imageAltEs: getServiceImage('residential-locksmith').esAlt, icon: Home },
+  { slug: 'commercial-locksmith', en: 'Business Locksmith', es: 'Cerrajería comercial', enDesc: 'Lock service for offices, shops and businesses.', esDesc: 'Servicios de cerraduras para oficinas, tiendas y negocios.', img: getServiceImage('commercial-locksmith').src, srcSet: getServiceImage('commercial-locksmith').srcSet, imageAlt: getServiceImage('commercial-locksmith').enAlt, imageAltEs: getServiceImage('commercial-locksmith').esAlt, icon: Building2 },
 ];
+
+const rekeyBenchPhoto = realServicePhoto('lock-rekeying-pin-kit', 'Lock rekeying pin kit open on a locksmith workbench', 'Juego de pernos para cambiar la combinación de cerraduras sobre el banco de trabajo');
+const mobileWorkbenchPhoto = realServicePhoto('mobile-locksmith-van-workbench', 'Key-cutting machine and tools inside the Pro Locksmith Tech service van', 'Máquina de corte de llaves y herramientas dentro de la camioneta de Pro Locksmith Tech');
 
 export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
   const { isSpanish } = useLanguage();
@@ -115,7 +118,7 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
             {services.map((service) => (
               <LocalizedA href={'/services/' + service.slug} key={service.slug}
                 className="group plt-paper-card overflow-hidden rounded-xl border transition-colors hover:border-amber-400">
-                <img src={service.img} srcSet={service.srcSet} sizes="(max-width: 767px) calc(100vw - 42px), (max-width: 1279px) 31vw, 410px" width={960} height={540} alt={isSpanish ? service.es : service.en} loading="lazy" decoding="async" className="aspect-[16/9] w-full object-cover" />
+                <img src={service.img} srcSet={service.srcSet} sizes="(max-width: 767px) calc(100vw - 42px), (max-width: 1279px) 31vw, 410px" width={960} height={540} alt={isSpanish ? service.imageAltEs : service.imageAlt} loading="lazy" decoding="async" className="aspect-[16/9] w-full object-cover" />
                 <div className="space-y-2 p-5">
                   <h3 className="text-xl font-bold">{isSpanish ? service.es : service.en}</h3>
                   <p className="min-h-[56px] text-base leading-6 text-slate-300">{isSpanish ? service.esDesc : service.enDesc}</p>
@@ -167,8 +170,8 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {[
             {
-              question: isSpanish ? '¿Atienden las 24 horas?' : 'Are you available 24/7?',
-              answer: isSpanish ? 'Llame para confirmar si hay un técnico disponible según su ubicación, servicio y horario.' : 'Contact us to confirm whether a technician is available for your location, service and time.'
+              question: isSpanish ? '¿Cuál es su horario?' : 'What are your hours?',
+              answer: isSpanish ? 'Atendemos todos los días de 6:45 a. m. a 11:30 p. m., hora local. Llame para confirmar disponibilidad en su ubicación.' : 'We’re open daily from 6:45 a.m. to 11:30 p.m. local time. Call to confirm technician availability.'
             },
             {
               question: isSpanish ? '¿Pueden acudir a mi ubicación?' : 'Can a locksmith come to my location?',
@@ -287,7 +290,7 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
 
       <section className="below-fold-section mx-auto max-w-7xl px-5 py-12 sm:py-16">
         <div className="grid items-center gap-8 md:grid-cols-2">
-          <img src={getServiceImage('lock-rekeying').src} srcSet={getServiceImage('lock-rekeying').srcSet} sizes="(max-width: 767px) 100vw, 50vw" width={960} height={720} alt={isSpanish ? 'Instalación de cerradura residencial' : 'Residential lock service'} loading="lazy" className="aspect-[4/3] w-full rounded-2xl object-cover" />
+          <img src={rekeyBenchPhoto.src} srcSet={rekeyBenchPhoto.srcSet} sizes="(min-width: 1280px) 604px, (max-width: 767px) calc(100vw - 40px), 47vw" width={960} height={640} alt={isSpanish ? rekeyBenchPhoto.esAlt : rekeyBenchPhoto.enAlt} loading="lazy" decoding="async" className="aspect-[3/2] w-full rounded-2xl object-cover" />
           <div className="space-y-4">
             <h2 className="font-heading text-2xl font-bold sm:text-4xl">{isSpanish ? 'Llámenos. Nosotros vamos.' : 'Call Us. We Come to You.'}</h2>
             <p className="text-base leading-7 text-slate-300">
@@ -318,7 +321,7 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
                 {isSpanish ? 'Ver ciudades atendidas' : 'View service areas'} <ArrowRight className="h-4 w-4" />
               </LocalizedA>
             </div>
-            <img src={getServiceImage('commercial-locksmith').src} srcSet={getServiceImage('commercial-locksmith').srcSet} sizes="(max-width: 767px) 100vw, 50vw" width={960} height={720} alt={isSpanish ? 'Equipo de servicio móvil de cerrajería' : 'Mobile locksmith team'} loading="lazy" className="aspect-[4/3] w-full rounded-2xl object-cover" />
+            <img src={mobileWorkbenchPhoto.src} srcSet={mobileWorkbenchPhoto.srcSet} sizes="(min-width: 1280px) 604px, (max-width: 767px) calc(100vw - 40px), 47vw" width={960} height={640} alt={isSpanish ? mobileWorkbenchPhoto.esAlt : mobileWorkbenchPhoto.enAlt} loading="lazy" decoding="async" className="aspect-[3/2] w-full rounded-2xl object-cover" />
           </div>
         </div>
       </section>

@@ -23,8 +23,8 @@ export const TRANSLATIONS: Translations = {
   'nav.callNow': { en: 'Call Now', es: 'Llamar Ahora' },
   'nav.call': { en: 'Call', es: 'Llamar' },
   'header.topBanner': { 
-    en: '24/7 Mobile Dispatch South Florida', 
-    es: 'Despacho Móvil 24/7 en el Sur de la Florida' 
+    en: 'Daily Mobile Dispatch South Florida',
+    es: 'Despacho móvil diario en el Sur de la Florida'
   },
   'header.serving': { 
     en: 'Broward · Miami-Dade · Palm Beach', 
@@ -54,17 +54,17 @@ export const TRANSLATIONS: Translations = {
   // Mobile Bottom Bar
   'bar.callNow': { en: 'CALL NOW', es: 'LLAMAR AHORA' },
   'bar.text': { en: 'TEXT', es: 'TEXTO' },
-  'bar.available': { en: '24/7 Mobile Dispatch', es: 'Cerrajería Móvil 24/7' },
+  'bar.available': { en: 'Daily Mobile Dispatch', es: 'Cerrajería móvil diaria' },
   'bar.weComeToYou': { en: 'We Come to You', es: 'Vamos a Donde Estés' },
 
   // Hero Section
   'hero.tag': { 
-    en: '24/7 Mobile Locksmith Service — We Come to You', 
-    es: 'Cerrajería Móvil 24/7 — Vamos Directamente a Donde Estés' 
+    en: 'Mobile Locksmith Service — We Come to You',
+    es: 'Cerrajería móvil diaria — Vamos Directamente a Donde Estés'
   },
   'hero.title': { 
-    en: '24/7 Mobile Locksmith Services in South Florida', 
-    es: 'Servicios de Cerrajería Móvil 24/7 en el Sur de la Florida' 
+    en: 'Mobile Locksmith Services in South Florida',
+    es: 'Servicios de Cerrajería móvil diaria en el Sur de la Florida'
   },
   'hero.subtitle': { 
     en: 'Locked out of your car, home, or business? Pro Locksmith Tech provides professional mobile locksmith services at your location across Broward, Miami-Dade, and Palm Beach counties.', 
@@ -78,7 +78,7 @@ export const TRANSLATIONS: Translations = {
     en: 'Text Service Location', 
     es: 'Enviar Ubicación por Texto' 
   },
-  'hero.badge1': { en: '24/7 Emergency Service', es: 'Servicio de Emergencia 24/7' },
+  'hero.badge1': { en: 'Emergency Service Daily', es: 'Servicio de emergencia diario' },
   'hero.badge2': { en: 'Mobile Service — We Come to You', es: 'Servicio Móvil — Vamos a su Ubicación' },
   'hero.badge3': { en: 'Same Day Services', es: 'Servicio el Mismo Día' },
   'hero.badge4': { en: 'Residential Locksmith', es: 'Cerrajería Residencial' },
@@ -136,8 +136,8 @@ export const TRANSLATIONS: Translations = {
   },
   'services.emTitle': { en: 'EMERGENCY LOCKSMITH', es: 'CERRAJERÍA DE EMERGENCIA' },
   'services.emDesc': { 
-    en: '24/7 fast mobile dispatch for urgent lockouts, broken key extractions, and lock changes.', 
-    es: 'Despacho móvil rápido las 24 horas para aperturas de urgencia, llaves rotas y cambios de cerradura.' 
+    en: 'Daily mobile dispatch for urgent lockouts, broken key extractions, and lock changes.',
+    es: 'Despacho móvil rápido todos los días durante el horario de atención para aperturas de urgencia, llaves rotas y cambios de cerradura.'
   },
 
   // Why Choose Us
@@ -190,27 +190,27 @@ export const TRANSLATIONS: Translations = {
   // Final CTA
   'final.title': { en: 'Need a Locksmith Right Now?', es: '¿Necesita un Cerrajero Ahora Mismo?' },
   'final.subtitle': { 
-    en: 'Call Pro Locksmith Tech for fast, professional mobile locksmith service in South Florida. We come directly to you 24/7.', 
-    es: 'Llame a Pro Locksmith Tech para servicio de cerrajería móvil rápido y profesional en el Sur de la Florida. Vamos directamente a donde esté las 24 horas.' 
+    en: 'Call Pro Locksmith Tech for fast, professional mobile locksmith service in South Florida. We come directly to you during service hours.',
+    es: 'Llame a Pro Locksmith Tech para servicio de cerrajería móvil rápido y profesional en el Sur de la Florida. Vamos directamente a donde esté todos los días durante el horario de atención.'
   },
   'final.callBtn': { en: 'CALL NOW: (754) 261-6528', es: 'LLAMAR AHORA: (754) 261-6528' },
 
   // Footer
   'footer.about': { 
-    en: 'Pro Locksmith Tech is a 24/7 mobile locksmith service. We do not operate a customer-facing physical storefront — we bring fully equipped mobile workshop vans directly to your vehicle, home, or business across Broward, Miami-Dade, and Palm Beach counties.', 
-    es: 'Pro Locksmith Tech es un servicio de cerrajería móvil 24/7. No operamos una tienda física abierta al público: llevamos camionetas taller completamente equipadas directamente a su vehículo, hogar o negocio en los condados de Broward, Miami-Dade y Palm Beach.' 
+    en: 'Pro Locksmith Tech is a mobile locksmith service. We do not operate a customer-facing physical storefront — we bring fully equipped mobile workshop vans directly to your vehicle, home, or business across Broward, Miami-Dade, and Palm Beach counties.',
+    es: 'Pro Locksmith Tech es un servicio de cerrajería móvil diario. No operamos una tienda física abierta al público: llevamos camionetas taller completamente equipadas directamente a su vehículo, hogar o negocio en los condados de Broward, Miami-Dade y Palm Beach.'
   },
   'footer.availableHours': { 
-    en: 'Available 24 Hours / 7 Days a Week', 
-    es: 'Disponible las 24 Horas / 7 Días a la Semana' 
+    en: 'Daily, 6:45 a.m.–11:30 p.m. local time',
+    es: 'Todos los días, de 6:45 a. m. a 11:30 p. m., hora local'
   },
   'footer.servingNotice': { 
     en: 'Serving South Florida (Broward · Miami-Dade · Palm Beach)', 
     es: 'Atendiendo el Sur de la Florida (Broward · Miami-Dade · Palm Beach)' 
   },
   'footer.rights': { 
-    en: 'All rights reserved. 24/7 Mobile Locksmith in South Florida.', 
-    es: 'Todos los derechos reservados. Cerrajería Móvil 24/7 en el Sur de la Florida.' 
+    en: 'All rights reserved. Mobile Locksmith in South Florida.',
+    es: 'Todos los derechos reservados. Cerrajería móvil diaria en el Sur de la Florida.'
   }
 };
 

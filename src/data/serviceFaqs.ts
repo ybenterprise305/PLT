@@ -16,7 +16,7 @@ const serviceFaqs: Record<string, ServiceFaq[]> = {
   'commercial-locksmith': [
     {question:'Can you service locks at a storefront or office?',answer:'Pro Locksmith Tech offers mobile commercial locksmith services, including supported door locks, hardware and lock changes. Call to discuss the type of door and service required.'},
     {question:'What is a master key system?',answer:'A master key system allows different authorized keys to open selected locks while a master key operates a defined group. The design depends on compatible hardware and your access needs.'},
-    {question:'Can a business arrange locksmith service outside normal hours?',answer:'Pro Locksmith Tech accepts calls 24 hours a day. Contact the team for availability and the locksmith service your business needs.'}
+    {question:'Can a business arrange locksmith service outside normal hours?',answer:'Pro Locksmith Tech accepts calls daily from 6:45 a.m. to 11:30 p.m. local time. Contact the team for availability and the locksmith service your business needs.'}
   ],
   'automotive-locksmith': [
     {question:'Can a locksmith make a car key without the original?',answer:'For many vehicles, a locksmith can produce a compatible replacement key without an existing working key. The options depend on the vehicle year, make, model and key system.'},
@@ -60,7 +60,7 @@ const serviceFaqs: Record<string, ServiceFaq[]> = {
   ],
   'emergency-locksmith-service': [
     {question:'What locksmith emergencies can you help with?',answer:'Common locksmith emergencies include car and home lockouts, lost keys, broken keys and malfunctioning locks. Pro Locksmith Tech offers mobile locksmith services across its South Florida coverage area.'},
-    {question:'Is your locksmith service available at night?',answer:'Yes. Pro Locksmith Tech accepts locksmith service calls 24 hours a day, seven days a week. Call to confirm current availability at your location.'},
+    {question:'Is your locksmith service available in the evening?',answer:'Yes. Pro Locksmith Tech accepts locksmith service calls daily from 6:45 a.m. to 11:30 p.m. local time. Call to confirm current availability at your location.'},
     {question:'Can a locksmith come to my location?',answer:'Yes. Our equipped locksmiths come directly to your location throughout South Florida, with same-day and emergency service available.'}
   ]
 };

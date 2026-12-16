@@ -132,7 +132,7 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
               <span>Need Immediate Locksmith Service?</span>
             </div>
             <h2 className="font-heading font-black text-xl text-white">
-              Locked Out Right Now? We Come to You 24/7.
+              Locked Out Right Now? We Come to You.
             </h2>
             <p className="text-xs text-slate-300 max-w-md">
               Call our mobile dispatch hotline for prompt arrival in Broward, Miami-Dade, or Palm Beach County.
@@ -237,7 +237,7 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
               Ready for a Mobile Locksmith Technician?
             </h4>
             <p className="text-xs sm:text-sm text-slate-400 mt-1 max-w-md">
-              We come directly to your vehicle, home, or business location in South Florida. 24/7 availability.
+              We come directly to your vehicle, home, or business location in South Florida. Daily service, 6:45 a.m.–11:30 p.m. local time.
             </p>
           </div>
 
