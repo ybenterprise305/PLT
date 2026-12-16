@@ -12,7 +12,7 @@ import { LocalizedA } from '../components/LocalizedA';
 import { useLanguage } from '../context/LanguageContext';
 import { getServiceImage, realServicePhoto } from '../assets/images/serviceImages';
 import { trackPhoneClick } from '../utils/analytics';
-import { ServiceTestimonials } from '../components/ServiceTestimonials';
+import { ReviewCarousel } from '../components/ReviewCarousel';
 
 interface HomePageProps { onNavigate: (path: string) => void; }
 
@@ -131,9 +131,9 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
           </div>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-3 text-sm text-slate-300">
             <span className="font-semibold">{isSpanish ? 'Opiniones reales publicadas en Google' : 'Real Google customer reviews'}</span>
-            <LocalizedA href="/reviews" className="font-semibold text-amber-300 underline underline-offset-4 hover:text-amber-200">
-              {isSpanish ? 'Ver opiniones' : 'Read reviews'}
-            </LocalizedA>
+            <a href="#page-reviews" className="plt-review-jump">
+              {isSpanish ? 'Ver opiniones' : 'Read reviews'} <ArrowRight size={16} aria-hidden="true" />
+            </a>
           </div>
           <div className="mt-7 text-center">
             <LocalizedA href="/services" className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-slate-600 px-5 py-3 text-base font-semibold text-white hover:border-amber-400">
@@ -164,7 +164,7 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
       </section>
 
       <div className="mx-auto w-full max-w-7xl px-5 py-10">
-        <ServiceTestimonials />
+        <ReviewCarousel />
       </div>
 
       {/* Answers to common questions before calling. */}

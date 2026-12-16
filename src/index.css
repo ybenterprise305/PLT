@@ -287,3 +287,52 @@ button, a {
 @media (prefers-reduced-motion: reduce) {
   :is(.plt-header, .plt-drawer, .plt-footer, .organic-content) * { transition-duration: 0s !important; }
 }
+
+/* Customer review highlights; the paid selectors only style existing review blocks. */
+.plt-review-panel {
+  border: 1px solid #9f7728;
+  border-top: 3px solid var(--plt-gold);
+  border-radius: 1rem;
+  background: linear-gradient(145deg, #14243a, #0a182a 67%);
+}
+.plt-review-card {
+  border: 1px solid #6f592f;
+  border-radius: .75rem;
+  background: #102039;
+}
+.plt-review-label, .plt-review-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  width: fit-content;
+  border: 1px solid #94712d;
+  border-radius: .5rem;
+  background: #2a251e;
+  color: #f9e086;
+  font-size: .875rem;
+  font-weight: 700;
+  padding: .3rem .65rem;
+}
+.plt-review-jump { min-height: 44px; text-decoration: underline; text-underline-offset: 3px; }
+.plt-review-jump:hover { background: #3d3020; }
+.plt-review-control {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #f9e086;
+  border: 1px solid #927035;
+  border-radius: .5rem;
+  background: #132239;
+}
+.plt-review-control:hover { background: #25334a; }
+.paid-page section[aria-labelledby="paid-reviews"] {
+  border: 1px solid #ad812b;
+  border-top: 3px solid #ad812b;
+  border-radius: 12px;
+  background: #fff8e8;
+  padding-inline: clamp(14px, 3vw, 34px);
+}
+.paid-page .paid-review {
+  box-shadow: inset 0 2px 0 #d7a746;
+}
