@@ -25,8 +25,8 @@ export function ContactPage() {
           ? "Contacto de Pro Locksmith Tech | Florida"
           : "Contact Pro Locksmith Tech | Florida"}
         description={isSpanish
-          ? "Llame al +1 754-261-6528 para despacho de cerrajería móvil diario en Broward, Miami-Dade y Palm Beach. Vamos directamente a donde esté."
-          : "Call +1 754-261-6528 for daily mobile locksmith dispatch across Broward, Miami-Dade, and Palm Beach counties. We come directly to you."}
+          ? "Llame al +1 754-261-6528 para despacho de cerrajería móvil de domingo a viernes en Broward, Miami-Dade y Palm Beach. Vamos directamente a donde esté."
+          : "Call +1 754-261-6528 for Sunday–Friday mobile locksmith dispatch across Broward, Miami-Dade, and Palm Beach counties. We come directly to you."}
         canonicalPath="/contact"
         keywords="contact locksmith South Florida, contacto cerrajero Sur de la Florida, emergency locksmith phone number, mobile locksmith dispatch, locksmith Fort Lauderdale phone, locksmith Miami contact"
       />
@@ -54,8 +54,8 @@ export function ContactPage() {
 
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
                 {isSpanish 
-                  ? 'Llame a Pro Locksmith Tech para solicitar cerrajería automotriz, residencial o comercial en Miami-Dade, Broward y Palm Beach. Ofrecemos servicio el mismo día y atención de emergencias todos los días.'
-                  : 'Need a locksmith in South Florida? Call Pro Locksmith Tech for professional automotive, residential or commercial service. Our technicians come to you throughout Miami-Dade, Broward and Palm Beach counties, with same-day and daily emergency service available.'}
+                  ? 'Llame a Pro Locksmith Tech para solicitar cerrajería automotriz, residencial o comercial en Miami-Dade, Broward y Palm Beach. Ofrecemos servicio el mismo día y atención de emergencias de domingo a viernes.'
+                  : 'Need a locksmith in South Florida? Call Pro Locksmith Tech for professional automotive, residential or commercial service. Our technicians come to you throughout Miami-Dade, Broward and Palm Beach counties, with same-day and Sunday–Friday emergency service available.'}
               </p>
 
               {/* Direct Quick Action CTAs */}
@@ -73,7 +73,7 @@ export function ContactPage() {
 
               <div className="pt-2 flex flex-wrap items-center gap-4 text-xs text-slate-400">
                 <span className="flex items-center gap-1.5 text-amber-400 font-semibold">
-                  <Zap className="w-4 h-4 fill-current" /> {isSpanish ? 'Servicio móvil diario' : 'Daily Mobile Service'}
+                  <Zap className="w-4 h-4 fill-current" /> {isSpanish ? 'Servicio móvil de domingo a viernes' : 'Mobile Service Sun–Fri'}
                 </span>
 
                 <span>•</span>
@@ -160,15 +160,15 @@ export function ContactPage() {
                 {isSpanish ? 'Horario de Atención' : 'Operating Hours'}
               </div>
               <div className="font-heading font-black text-xl text-white mt-1">
-                {isSpanish ? 'Horario diario de despacho' : 'Daily Dispatch Hours'}
+                {isSpanish ? 'Horario de despacho' : 'Dispatch Hours'}
               </div>
               <p className="text-xs text-slate-400 mt-1">
-                {isSpanish ? 'Atendemos todos los días de 6:45 a. m. a 11:30 p. m., hora local.' : 'Open daily from 6:45 a.m. to 11:30 p.m. local time.'}
+                {isSpanish ? 'Atendemos de domingo a jueves, de 6:45 a. m. a 11:30 p. m.; viernes, de 6:45 a. m. a 4 p. m.; sábado cerrado (hora local; mismo horario en días festivos).' : 'Open Sunday–Thursday, 6:45 a.m.–11:30 p.m.; Friday, 6:45 a.m.–4 p.m.; Saturday closed (local time; same schedule on holidays).'}
               </p>
             </div>
             <div className="pt-2 text-xs font-semibold text-amber-400 flex items-center gap-1">
               <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-              <span>{isSpanish ? 'Despacho disponible todos los días durante el horario de atención' : 'Daily dispatch available'}</span>
+              <span>{isSpanish ? 'Despacho disponible de domingo a viernes durante el horario de atención' : 'Dispatch available Sun–Fri'}</span>
             </div>
           </div>
         </div>
@@ -278,8 +278,8 @@ export function ContactPage() {
 
               <div className="pt-2 text-[11px] text-slate-400 border-t border-slate-800">
                 {isSpanish 
-                  ? 'Servicio móvil todos los días durante el horario de atención en el sur de Florida'
-                  : 'daily mobile service in South Florida'}
+                  ? 'Servicio móvil de domingo a viernes durante el horario de atención en el sur de Florida'
+                  : 'Sunday–Friday mobile service in South Florida'}
               </div>
               <p className="mt-2 text-xs leading-5 text-slate-400">{isSpanish ? 'Los tiempos de llegada son estimaciones, no garantías. Pueden variar según el tráfico, la ubicación y la disponibilidad.' : 'Arrival times are estimates, not guarantees. Traffic, location and availability may affect arrival.'} <LocalizedA href="/terms" className="underline">{isSpanish ? 'Condiciones' : 'Terms'}</LocalizedA></p>
             </div>

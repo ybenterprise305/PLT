@@ -54,7 +54,7 @@ export const FAQ_DATA: FAQItem[] = [
     id: 'service-24-7',
     category: 'emergency',
     question: 'What are your emergency mobile locksmith hours?',
-    answer: 'Pro Locksmith Tech accepts calls daily from 6:45 a.m. to 11:30 p.m. local time. Call to confirm a technician is available for your location and the type of help you need.'
+    answer: 'Pro Locksmith Tech accepts calls Sunday–Thursday, 6:45 a.m.–11:30 p.m.; Friday, 6:45 a.m.–4 p.m.; Saturday closed (local time; same schedule on holidays). Call to confirm a technician is available for your location and the type of help you need.'
   },
   {
     id: 'how-to-request',

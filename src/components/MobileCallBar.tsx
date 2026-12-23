@@ -28,7 +28,7 @@ export function MobileCallBar() {
           <div className="flex flex-col text-left justify-center min-w-0">
             <span className="text-[10px] uppercase tracking-wider font-extrabold text-slate-950/80 leading-none truncate flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-slate-950 motion-safe:animate-ping inline-block" />
-              <span>{isSpanish ? 'Cerrajería móvil diaria' : 'Daily Mobile Dispatch'}</span>
+              <span>{isSpanish ? 'Servicio dom.–vie.' : 'Mobile Dispatch Sun–Fri'}</span>
             </span>
             <span className="text-sm xs:text-base font-black tracking-tight text-slate-950 leading-tight truncate">
               <PhoneText>{isSpanish ? 'LLAMAR: (754) 261-6528' : 'CALL: (754) 261-6528'}</PhoneText>

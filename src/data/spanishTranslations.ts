@@ -77,7 +77,7 @@ export const SPANISH_SERVICES: Record<string, SpanishServiceTranslation> = {
       'Se priorizan técnicas no destructivas cuando sea posible; no se garantiza la ausencia de daños',
       'Apertura de maleteros bloqueados',
       'Compatible con marcas americanas, asiáticas y europeas',
-      'Servicio disponible todos los días durante el horario de atención'
+      'Servicio disponible de domingo a viernes durante el horario de atención'
     ]
   },
   'house-lockout-service': {
@@ -161,7 +161,7 @@ export const SPANISH_SERVICES: Record<string, SpanishServiceTranslation> = {
       'Especialistas en cerraduras de puertas e igniciones de autos',
       'Corte de llave de reemplazo en la misma visita',
       'Lubricación profesional con PTFE seco',
-      'Atención de emergencia todos los días durante el horario de atención'
+      'Atención de emergencia de domingo a viernes durante el horario de atención'
     ]
   },
   'smart-lock-installation': {
@@ -179,10 +179,10 @@ export const SPANISH_SERVICES: Record<string, SpanishServiceTranslation> = {
     ]
   },
   'emergency-locksmith-service': {
-    name: 'Cerrajero de Emergencia', badge: 'Disponible todos los días', categoryName: 'Emergencia',
+    name: 'Cerrajero de Emergencia', badge: 'Disponible de domingo a viernes', categoryName: 'Emergencia',
     shortDescription: 'Asistencia móvil de cerrajería para emergencias en autos, viviendas y negocios.',
-    fullDescription: '¿Necesita ayuda urgente con una cerradura o una llave? Pro Locksmith Tech ofrece servicio móvil de cerrajería todos los días durante el horario de atención en el sur de Florida. Llámenos para solicitar asistencia en su ubicación.',
-    features: ['Aperturas de emergencia', 'Asistencia con llaves', 'Servicio a domicilio', 'Atención todos los días durante el horario de atención']
+    fullDescription: '¿Necesita ayuda urgente con una cerradura o una llave? Pro Locksmith Tech ofrece servicio móvil de cerrajería de domingo a viernes durante el horario de atención en el sur de Florida. Llámenos para solicitar asistencia en su ubicación.',
+    features: ['Aperturas de emergencia', 'Asistencia con llaves', 'Servicio a domicilio', 'Atención de domingo a viernes durante el horario de atención']
   },
   'lock-repair': {
     name: 'Reparación de Cerraduras', badge: 'Reparación de Puertas', categoryName: 'Residencial',
@@ -231,15 +231,15 @@ export const SPANISH_SERVICES: Record<string, SpanishServiceTranslation> = {
 export const SPANISH_COUNTIES: Record<string, { name: string; overview: string }> = {
   'broward-county': {
     name: 'Condado de Broward',
-    overview: 'Pro Locksmith Tech ofrece servicio de cerrajería móvil diario en todo el Condado de Broward. Nuestras camionetas taller se desplazan por las autopistas I-95, I-595, Sawgrass Expressway y Florida Turnpike para llegar rápidamente a Coral Springs, Fort Lauderdale, Hollywood, Pembroke Pines, Pompano Beach y ciudades vecinas.'
+    overview: 'Pro Locksmith Tech ofrece servicio de cerrajería móvil de domingo a viernes en todo el Condado de Broward. Nuestras camionetas taller se desplazan por las autopistas I-95, I-595, Sawgrass Expressway y Florida Turnpike para llegar rápidamente a Coral Springs, Fort Lauderdale, Hollywood, Pembroke Pines, Pompano Beach y ciudades vecinas.'
   },
   'miami-dade-county': {
     name: 'Condado de Miami-Dade',
-    overview: 'Servicio de cerrajería móvil a domicilio todos los días durante el horario de atención en el Condado de Miami-Dade. Brindamos auxilio vial para apertura de autos, programación de llaves con chip y cambio de cerraduras en Miami, Miami Beach, Hialeah, Doral, Coral Gables, Kendall, Aventura y todo el área metropolitana.'
+    overview: 'Servicio de cerrajería móvil a domicilio de domingo a viernes durante el horario de atención en el Condado de Miami-Dade. Brindamos auxilio vial para apertura de autos, programación de llaves con chip y cambio de cerraduras en Miami, Miami Beach, Hialeah, Doral, Coral Gables, Kendall, Aventura y todo el área metropolitana.'
   },
   'palm-beach-county': {
     name: 'Condado de Palm Beach',
-    overview: 'Cerrajería móvil profesional en el Condado de Palm Beach. Atención rápida todos los días durante el horario de atención para emergencias residenciales, comerciales y automotrices en Boca Raton, West Palm Beach, Delray Beach, Boynton Beach, Jupiter y Wellington.'
+    overview: 'Cerrajería móvil profesional en el Condado de Palm Beach. Atención rápida de domingo a viernes durante el horario de atención para emergencias residenciales, comerciales y automotrices en Boca Raton, West Palm Beach, Delray Beach, Boynton Beach, Jupiter y Wellington.'
   }
 };
 
@@ -247,7 +247,7 @@ export const SPANISH_FAQS = [
   {
     id: 'es-faq-1',
     question: '¿Ofrecen servicio de cerrajería móvil en el Sur de la Florida?',
-    answer: 'Sí. Desde el año 2000, Pro Locksmith Tech ofrece cerrajería automotriz, residencial y comercial todos los días durante el horario de atención en Miami-Dade, Broward y Palm Beach.'
+    answer: 'Sí. Desde el año 2000, Pro Locksmith Tech ofrece cerrajería automotriz, residencial y comercial de domingo a viernes durante el horario de atención en Miami-Dade, Broward y Palm Beach.'
   },
   {
     id: 'es-faq-2',
@@ -282,7 +282,7 @@ export const SPANISH_FAQS = [
   {
     id: 'es-faq-8',
     question: '¿Cuál es el horario del servicio de emergencia?',
-    answer: 'Atendemos todos los días de 6:45 a. m. a 11:30 p. m., hora local. Llame para confirmar disponibilidad en su ubicación.'
+    answer: 'Atendemos de domingo a jueves, de 6:45 a. m. a 11:30 p. m.; viernes, de 6:45 a. m. a 4 p. m.; sábado cerrado (hora local; mismo horario en días festivos). Llame para confirmar disponibilidad en su ubicación.'
   },
   {
     id: 'es-faq-9',

@@ -15,7 +15,7 @@ export function ReviewsPage() {
   return <div className="min-h-screen bg-slate-950 text-white">
     <SEOHead
       title={isSpanish ? 'Opiniones de clientes | Pro Locksmith Tech' : 'Customer Reviews | Pro Locksmith Tech'}
-      description={isSpanish ? 'Lea opiniones reales de clientes de Pro Locksmith Tech. Cerrajería móvil todos los días durante el horario de atención en el sur de Florida.' : 'Read real customer reviews about Pro Locksmith Tech mobile locksmith services across South Florida. See our verified Google Maps listing.'}
+      description={isSpanish ? 'Lea opiniones reales de clientes de Pro Locksmith Tech. Cerrajería móvil de domingo a viernes durante el horario de atención en el sur de Florida.' : 'Read real customer reviews about Pro Locksmith Tech mobile locksmith services across South Florida. See our verified Google Maps listing.'}
       canonicalPath="/reviews"
     />
     <section className="mx-auto max-w-6xl px-5 py-12 sm:py-16">
@@ -56,9 +56,9 @@ export function ReviewsPage() {
       <div className="mt-12 grid gap-7 rounded-2xl border border-slate-700 bg-slate-900 p-6 md:grid-cols-2 md:p-9">
         <div className="space-y-3">
           <h2 className="font-heading text-2xl font-bold">{isSpanish ? 'Cerrajería móvil en el sur de Florida' : 'Mobile Locksmith Service Across South Florida'}</h2>
-          <p className="text-base leading-7 text-slate-300">{isSpanish ? 'Estamos disponibles todos los días durante el horario de atención y vamos directamente a su vehículo, casa o negocio.' : 'We provide mobile locksmith service at your vehicle, home or business.'}</p>
+          <p className="text-base leading-7 text-slate-300">{isSpanish ? 'Estamos disponibles de domingo a viernes durante el horario de atención y vamos directamente a su vehículo, casa o negocio.' : 'We provide mobile locksmith service at your vehicle, home or business.'}</p>
           <div className="flex flex-wrap gap-3 text-sm text-amber-300">
-            <span className="inline-flex gap-1"><Clock className="h-4 w-4"/>Daily</span>
+            <span className="inline-flex gap-1"><Clock className="h-4 w-4"/>Sun–Fri</span>
             <span className="inline-flex gap-1"><Truck className="h-4 w-4"/>{isSpanish ? 'Servicio móvil' : 'Mobile service'}</span>
             <span className="inline-flex gap-1"><ShieldCheck className="h-4 w-4"/>{isSpanish ? 'Perfil verificable' : 'Public Google profile'}</span>
           </div>

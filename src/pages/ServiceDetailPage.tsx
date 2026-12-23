@@ -38,7 +38,7 @@ interface ServiceDetailPageProps {
 
 const SERVICE_SEARCH_METADATA: Record<string, { title?: string; description: string }> = {
   'automotive-locksmith': {
-    description: 'Daily mobile automotive locksmith in South Florida. Car lockouts, replacement keys, key fob programming and ignition service at your vehicle.',
+    description: 'Sunday–Friday mobile automotive locksmith in South Florida. Car lockouts, replacement keys, key fob programming and ignition service at your vehicle.',
   },
   'key-replacement': {
     title: 'Car Key Replacement in South Florida | Pro Locksmith Tech',
@@ -90,12 +90,12 @@ export function ServiceDetailPage({ slug, onNavigate }: ServiceDetailPageProps) 
     <div className="min-h-screen bg-slate-900 text-slate-100 py-10">
       <SEOHead
         title={isSpanish 
-          ? `${serviceName} en el Sur de la Florida | Cerrajería móvil diaria`
+          ? `${serviceName} en el Sur de la Florida | Cerrajería móvil de domingo a viernes`
           : searchMetadata?.title || `${service.name} South Florida | Pro Locksmith Tech`
         }
         description={isSpanish
-          ? `${serviceName} en el Sur de la Florida. Despacho de cerrajería móvil diario en Broward, Miami-Dade y Palm Beach. Llame al +1 754-261-6528.`
-          : searchMetadata?.description || `${service.name} in South Florida. Daily mobile locksmith dispatch across Broward, Miami-Dade & Palm Beach counties. Call +1 754-261-6528.`
+          ? `${serviceName} en el Sur de la Florida. Despacho de cerrajería móvil de domingo a viernes en Broward, Miami-Dade y Palm Beach. Llame al +1 754-261-6528.`
+          : searchMetadata?.description || `${service.name} in South Florida. Sunday–Friday mobile locksmith dispatch across Broward, Miami-Dade & Palm Beach counties. Call +1 754-261-6528.`
         }
         keywords={`${service.name}, ${serviceName}, cerrajero sur de la florida, mobile locksmith South Florida, emergency locksmith`}
         canonicalPath={`/services/${service.slug}`}
@@ -161,7 +161,7 @@ export function ServiceDetailPage({ slug, onNavigate }: ServiceDetailPageProps) 
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent pointer-events-none" />
                 <div className="absolute bottom-3 left-3 right-3 text-center bg-slate-950/90 py-1.5 px-3 rounded-lg border border-slate-800 text-[11px] text-amber-400 font-semibold">
-                  {isSpanish ? 'Cerrajería móvil diaria · Broward, Miami-Dade y Palm Beach' : 'Daily Mobile Service · Broward, Miami-Dade & Palm Beach'}
+                  {isSpanish ? 'Cerrajería móvil de domingo a viernes · Broward, Miami-Dade y Palm Beach' : 'Mobile Service Sun–Fri · Broward, Miami-Dade & Palm Beach'}
                 </div>
               </div>
             </div>
@@ -175,7 +175,7 @@ export function ServiceDetailPage({ slug, onNavigate }: ServiceDetailPageProps) 
           <h2 className="font-heading text-xl sm:text-2xl font-bold text-white mb-3">{isSpanish ? 'Acerca de este servicio de cerrajería' : 'About This Locksmith Service'}</h2>
           <p className="text-base leading-8 text-slate-300">{serviceFullDesc}</p>
           <div className="mt-5 flex flex-wrap items-center gap-3 text-sm font-semibold text-amber-300">
-            <span className="inline-flex items-center gap-1.5"><Clock className="h-4 w-4" />{isSpanish ? 'Servicio diario' : 'Daily service'}</span>
+            <span className="inline-flex items-center gap-1.5"><Clock className="h-4 w-4" />{isSpanish ? 'Servicio de domingo a viernes' : 'Service Sun–Fri'}</span>
             <span className="inline-flex items-center gap-1.5"><MapPin className="h-4 w-4" />{isSpanish ? 'Servicio en el sur de Florida' : 'South Florida service area'}</span>
             <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-4 w-4" />{isSpanish ? 'Vamos a su ubicación' : 'We come to your location'}</span>
             <LocalizedA href="/reviews" className="underline underline-offset-4">{isSpanish ? 'Opiniones reales en Google' : 'Real Google customer reviews'}</LocalizedA>
@@ -260,8 +260,8 @@ export function ServiceDetailPage({ slug, onNavigate }: ServiceDetailPageProps) 
             )}
             <p className="mt-3 text-sm leading-6 text-slate-300">
               {isSpanish
-                ? 'Pro Locksmith Tech ofrece servicio móvil todos los días durante el horario de atención. Llámenos para solicitar un técnico en su ubicación.'
-                : 'Our mobile locksmith team takes service requests daily from 6:45 a.m. to 11:30 p.m. local time. Call to arrange service at your location.'}
+                ? 'Pro Locksmith Tech ofrece servicio móvil de domingo a viernes durante el horario de atención. Llámenos para solicitar un técnico en su ubicación.'
+                : 'Our mobile locksmith team takes service requests Sunday–Thursday, 6:45 a.m.–11:30 p.m.; Friday, 6:45 a.m.–4 p.m.; Saturday closed (local time; same schedule on holidays). Call to arrange service at your location.'}
             </p>
             <p className="mt-3 text-sm leading-6 text-slate-300">
               {isSpanish ? `Aceptamos ${PAYMENT_METHODS.es}.` : `We accept ${PAYMENT_METHODS.en}.`}

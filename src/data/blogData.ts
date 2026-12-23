@@ -246,7 +246,7 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt: "Locked out of your house or apartment? Get mobile help opening the door, repairing a jammed lock or replacing a missing key.",
     dateModified: "2026-11-27",
     metaDescription: "Locked out of your house or apartment? Get mobile help opening the door, repairing a jammed lock or replacing a missing key.",
-    quickAnswer: "Call Pro Locksmith Tech if you are locked out of your house or apartment. We come directly to your location, with emergency service available from 6:45 a.m. to 11:30 p.m. daily, local time.",
+    quickAnswer: "Call Pro Locksmith Tech if you are locked out of your house or apartment. We come directly to your location, with emergency service available Sunday–Thursday, 6:45 a.m.–11:30 p.m.; Friday, 6:45 a.m.–4 p.m.; Saturday closed (local time; same schedule on holidays).",
     content: [
       {
         heading: "A mobile technician comes to your door",

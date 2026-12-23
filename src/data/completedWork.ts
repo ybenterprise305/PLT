@@ -30,8 +30,8 @@ export const workExamples = [
     service: 'emergency-locksmith-service',
     asset: 'mobile-locksmith-van-workbench',
     widths: [360, 480, 720],
-    en: ['Mobile locksmith service', 'We come to your vehicle, home or business. Emergency assistance is available from 6:45 a.m. to 11:30 p.m. daily, local time.', 'Key-cutting machine and tools inside a mobile locksmith van'],
-    es: ['Cerrajería móvil', 'Acudimos a su auto, vivienda o negocio. Hay asistencia de emergencia todos los días.', 'Máquina de corte y herramientas dentro de una camioneta de cerrajería'],
+    en: ['Mobile locksmith service', 'We come to your vehicle, home or business. Emergency assistance is available Sunday–Thursday, 6:45 a.m.–11:30 p.m.; Friday, 6:45 a.m.–4 p.m.; Saturday closed (local time; same schedule on holidays).', 'Key-cutting machine and tools inside a mobile locksmith van'],
+    es: ['Cerrajería móvil', 'Acudimos a su auto, vivienda o negocio. Hay asistencia de emergencia de domingo a viernes.', 'Máquina de corte y herramientas dentro de una camioneta de cerrajería'],
   },
 ] as const;
 

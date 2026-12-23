@@ -19,11 +19,11 @@ const SERVICE_CONVERSION_PROMISES: Record<string, { en: string; es: string }> = 
   },
   'emergency-lockout-service': {
     en: 'Locked out of your car, home or business? Call our dispatch team for mobile locksmith assistance.',
-    es: '¿Se quedó fuera de su auto, casa o negocio? Llame a nuestro equipo de despacho diario para solicitar servicio móvil.',
+    es: '¿Se quedó fuera de su auto, casa o negocio? Llame a nuestro equipo de despacho de domingo a viernes para solicitar servicio móvil.',
   },
   'emergency-locksmith-service': {
-    en: 'A broken key, failed lock or unexpected lockout does not have to disrupt your day. Our mobile locksmith team is available from 6:45 a.m. to 11:30 p.m. daily, local time.',
-    es: 'Una llave rota, una cerradura averiada o una apertura urgente no tiene por qué interrumpir su día. Nuestro equipo móvil atiende llamadas todos los días.',
+    en: 'A broken key, failed lock or unexpected lockout does not have to disrupt your day. Our mobile locksmith team is available Sunday–Thursday, 6:45 a.m.–11:30 p.m.; Friday, 6:45 a.m.–4 p.m.; Saturday closed (local time; same schedule on holidays).',
+    es: 'Una llave rota, una cerradura averiada o una apertura urgente no tiene por qué interrumpir su día. Nuestro equipo móvil atiende llamadas de domingo a viernes.',
   },
   'residential-locksmith': {
     en: 'From house lockouts to rekeying and new deadbolts, our locksmiths bring the right tools to your door.',
@@ -72,8 +72,8 @@ export function ServiceCallPanel({ slug }: { slug: string }) {
           </p>
           <p className="mt-3 text-sm leading-6 text-slate-300">
             {isSpanish
-              ? 'Servicio móvil el mismo día y atención de emergencia todos los días en Miami-Dade, Broward y Palm Beach.'
-              : 'Same-day mobile service and daily emergency assistance across Miami-Dade, Broward and Palm Beach.'}
+              ? 'Servicio móvil el mismo día y atención de emergencia de domingo a viernes en Miami-Dade, Broward y Palm Beach.'
+              : 'Same-day mobile service and Sunday–Friday emergency assistance across Miami-Dade, Broward and Palm Beach.'}
           </p>
         </div>
         <div className="flex flex-col gap-3">

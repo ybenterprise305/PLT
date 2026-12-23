@@ -26,7 +26,7 @@ async function visibleText(page, regex) {
 const cases = [
   ['Official business name', '/', page => visibleText(page, /Pro Locksmith Tech/i)],
   ['Official telephone', '/contact/', async page => assert(await page.locator('main a[href="tel:+17542616528"]:visible').count())],
-  ['Daily dispatch hours', '/', page => visibleText(page, /6:45 a\.m\. to 11:30 p\.m\. local time/i)],
+  ['Revised dispatch hours', '/', page => visibleText(page, /Sunday–Thursday, 6:45 a\.m\.–11:30 p\.m\.; Friday, 6:45 a\.m\.–4 p\.m\.; Saturday closed/i)],
   ['Mobile service model', '/', page => visibleText(page, /come to (your|you)|mobile locksmith/i)],
   ['Automotive service', '/services/', page => follow(page, '/services/automotive-locksmith/', 'main a')],
   ['Residential service', '/services/', page => follow(page, '/services/residential-locksmith/', 'main a')],

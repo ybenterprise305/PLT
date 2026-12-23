@@ -32,11 +32,11 @@ export function LocationDetailPage({ slug, onNavigate }: RouteProps) {
   const title = es ? 'Cerrajero móvil en ' + place : 'Mobile locksmith in ' + place;
   const intro = city
     ? es
-      ? `Pro Locksmith Tech ofrece cerrajería móvil para autos, viviendas y negocios en ${place}. Vamos a su ubicación, con asistencia de emergencia todos los días.`
-      : `Pro Locksmith Tech comes to your vehicle, home or business in ${place}. Get help with keys, locks or an emergency lockout daily from 6:45 a.m. to 11:30 p.m. local time.`
+      ? `Pro Locksmith Tech ofrece cerrajería móvil para autos, viviendas y negocios en ${place}. Vamos a su ubicación, con asistencia de emergencia de domingo a viernes.`
+      : `Pro Locksmith Tech comes to your vehicle, home or business in ${place}. Get help with keys, locks or an emergency lockout Sunday–Thursday, 6:45 a.m.–11:30 p.m.; Friday, 6:45 a.m.–4 p.m.; Saturday closed (local time; same schedule on holidays).`
     : countyServiceContent[slug][language];
   const description = city ? (es
-    ? `Cerrajería móvil en ${place} para autos, viviendas y negocios. Consulte por llaves de auto, cerraduras o aperturas de emergencia todos los días.`
+    ? `Cerrajería móvil en ${place} para autos, viviendas y negocios. Consulte por llaves de auto, cerraduras o aperturas de emergencia de domingo a viernes.`
     : `Mobile locksmith service in ${place}, Florida. Get help with car keys, home and business locks, or emergency lockouts.`)
     : (es
       ? `Encuentre localidades de ${place} con cerrajería móvil para autos, viviendas y negocios. Conozca los servicios móviles de Pro Locksmith Tech.`
