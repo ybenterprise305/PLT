@@ -98,7 +98,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                   width={homeVan.width}
                   height={homeVan.height}
                   fetchPriority="high"
-                  alt="Pro Locksmith Tech mobile locksmith van"
+                  alt={isSpanish ? 'Banco de trabajo y herramientas dentro de la camioneta de Pro Locksmith Tech' : 'Workbench and tool drawers inside the Pro Locksmith Tech service van'}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   loading="eager"
                   decoding="async"

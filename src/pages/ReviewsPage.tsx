@@ -64,7 +64,7 @@ export function ReviewsPage() {
           </div>
           <LocalizedA href="tel:+17542616528" onClick={()=>trackPhoneClick({ctaLocation:'reviews_page_call',pagePath:'/reviews'})} className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-amber-400 px-5 py-3 font-extrabold text-slate-950 sm:w-auto"><Phone className="h-5 w-5"/>{isSpanish ? 'LLAMAR' : 'CALL NOW'} · <PhoneText /></LocalizedA>
         </div>
-        <div className="grid grid-cols-2 gap-3"><img src={carKeyProgImg} alt={isSpanish ? 'Herramientas para llaves de autos' : 'Automotive key service equipment'} loading="lazy" className="aspect-[3/4] w-full rounded-xl object-cover"/><img src={techRekeyingImg} alt={isSpanish ? 'Trabajo con cerraduras residenciales' : 'Residential lock service tools'} loading="lazy" className="aspect-[3/4] w-full rounded-xl object-cover"/></div>
+        <div className="grid grid-cols-2 gap-3"><img src={carKeyProgImg} alt={isSpanish ? 'Dos controles con llave plegable de Kia' : 'Two Kia flip-key fobs'} loading="lazy" className="aspect-[3/4] w-full rounded-xl object-cover"/><img src={techRekeyingImg} alt={isSpanish ? 'Cerrajero trabajando con un cilindro' : 'Locksmith handling a lock cylinder at the workbench'} loading="lazy" className="aspect-[3/4] w-full rounded-xl object-cover"/></div>
       </div>
     </section>
   </div>;

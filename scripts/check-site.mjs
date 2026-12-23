@@ -129,7 +129,7 @@ for (const vp of viewports) {
     const img=page.locator('main img[src*="/ppc-images/"]').first();
     if (!await img.count()) {failures.push(slug+': missing dedicated hero image');continue;}
     const src=await img.getAttribute('src');
-    if (src !== '/ppc-images/'+slug+'-v2-960.webp') failures.push(slug+': expected the new service-specific hero');
+    if (src !== '/ppc-images/'+slug+'-v3-960.webp') failures.push(slug+': expected the new service-specific hero');
     if (seenImages.has(src)) failures.push(slug+': identical PPC image path shared with another campaign');
     seenImages.add(src);
     const imageStatus=await page.request.get(BASE+src);

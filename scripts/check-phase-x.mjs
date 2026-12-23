@@ -1,3 +1,4 @@
+import './check-real-media.mjs';
 import './check-recent-job-experience.mjs';
 // Phase X release summary: report the result of the existing authoritative quality checks.
 import assert from 'node:assert/strict';

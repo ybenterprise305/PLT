@@ -24,7 +24,7 @@ for(const slug of enhanced){
   assert(source.format === 'webp' && source.width >= 1440 && source.height >= 990, slug + ': invalid format or insufficient native master resolution');
   masterDigests.add(createHash('sha256').update(master).digest('hex'));
   for(const width of [480,960]){
-    const file = path.join(output,slug+'-v2-'+width+'.webp');
+    const file = path.join(output,slug+'-v3-'+width+'.webp');
     const meta = await sharp(file).metadata();
     assert.equal(meta.format,'webp',file);
     assert.equal(meta.width,width,file);

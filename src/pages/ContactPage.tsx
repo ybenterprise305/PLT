@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
 import { Logo } from '../components/Logo';
-import { locksmithCrewImg } from '../assets/images';
+import { mobileWorkshopImg } from '../assets/images';
 import { useLanguage } from '../context/LanguageContext';
 
 import { LocalizedA } from '../components/LocalizedA';
@@ -85,8 +85,8 @@ export function ContactPage() {
             <div className="lg:col-span-5">
               <div className="rounded-2xl overflow-hidden border border-slate-800 shadow-xl relative group">
                 <img
-                  src={locksmithCrewImg}
-                  alt="Pro Locksmith Tech mobile service technician crew"
+                  src={mobileWorkshopImg}
+                  alt={isSpanish ? 'Banco y herramientas dentro de la camioneta de Pro Locksmith Tech' : 'Workbench and tool drawers inside the Pro Locksmith Tech van'}
                   className="w-full h-64 sm:h-80 object-cover group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                   decoding="async"
@@ -94,7 +94,7 @@ export function ContactPage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none" />
                 <div className="absolute bottom-3 left-3 right-3 text-center bg-slate-950/90 py-2 px-3 rounded-lg border border-slate-800">
                   <span className="text-xs font-bold text-amber-400 block">
-                    {isSpanish ? 'Flota de cerrajería móvil' : 'Mobile Locksmith Fleet'}
+                    {isSpanish ? 'Taller de cerrajería móvil' : 'Mobile Locksmith Workshop'}
                   </span>
                   <span className="text-[11px] text-slate-300">
                     {isSpanish ? 'Lista en Broward, Miami-Dade y Palm Beach' : 'Ready to roll across Broward, Miami-Dade & Palm Beach'}

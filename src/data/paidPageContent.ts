@@ -4,7 +4,7 @@ type PaidPage = { intent: "automotive" | "urgent" | "planned"; en: PaidCopy; es:
 export const paidPages: Record<string, PaidPage> = {
   "truck-lockout": {
     intent: "urgent",
-    alt: ["Locksmith at the driver door of a semi truck", "Cerrajero en la puerta del conductor de un tractocamión"],
+    alt: ["Workbench, tool drawers and stool inside the mobile locksmith service van", "Banco de trabajo, cajones de herramientas y taburete dentro de la camioneta de cerrajería"],
     reviews: ["Jacob Maman", "michelet silien"],
     en: {
       headline: "Locked out of your truck cab?",
@@ -31,7 +31,7 @@ export const paidPages: Record<string, PaidPage> = {
   },
   "lock-repair": {
     intent: "planned",
-    alt: ["Locksmith testing the lever on a closed interior door", "Cerrajero probando la manija de una puerta interior cerrada"],
+    alt: ["Entry-door handle and latch hardware during service", "Manija y herrajes del pestillo de una puerta de entrada durante el servicio"],
     reviews: ["M L", "max katz"],
     en: {
       headline: "Get your door locking properly again",
@@ -58,7 +58,7 @@ export const paidPages: Record<string, PaidPage> = {
   },
   "car-lockout": {
     intent: "urgent",
-    alt: ["Locksmith using a slim tool at a car door lock", "Cerrajero usando una herramienta delgada en la cerradura de un auto"],
+    alt: ["Technician standing beside an open car door", "Cerrajero junto a la puerta abierta de un auto"],
     reviews: ["michelet silien", "Jacob Maman"],
     en: {
       headline: "Locked out of your car? We’ll come to you.",
@@ -85,7 +85,7 @@ export const paidPages: Record<string, PaidPage> = {
   },
   "car-key-replacement": {
     intent: "automotive",
-    alt: ["Hand holding a car key and remote fob with Pro Locksmith Tech tags", "Mano sosteniendo una llave de auto y un control remoto con llaveros de Pro Locksmith Tech"],
+    alt: ["Two Kia flip-key fobs held inside a vehicle", "Dos controles con llave plegable de Kia dentro de un auto"],
     reviews: ["Ben A", "ROBERTO YOUNG", "Roger Celler"],
     en: {
       headline: "Get a new car key made right at your location",
@@ -114,7 +114,7 @@ export const paidPages: Record<string, PaidPage> = {
   },
   "house-lockout": {
     intent: "urgent",
-    alt: ["Locksmith attending a front-door lock with a homeowner nearby", "Cerrajero revisando la cerradura de una entrada con una persona junto a la puerta"],
+    alt: ["Brass lever handle on a residential entry door", "Manija de latón en una puerta exterior de vivienda"],
     reviews: ["max katz", "Michael Fariello"],
     en: {
       headline: "Locked out of your home? We’ll come to you.",
@@ -141,7 +141,7 @@ export const paidPages: Record<string, PaidPage> = {
   },
   "lock-rekeying": {
     intent: "planned",
-    alt: ["Locksmith inspecting a lock cylinder and new key on a work mat", "Cerrajero revisando un cilindro y una llave nueva sobre un tapete de trabajo"],
+    alt: ["Lock rekeying pin kit open on a locksmith workbench", "Juego de pernos para cambiar la combinación de cerraduras en un banco de trabajo"],
     reviews: ["M L", "max katz"],
     generalReviews: true,
     en: {
@@ -169,7 +169,7 @@ export const paidPages: Record<string, PaidPage> = {
   },
   "commercial-locksmith": {
     intent: "planned",
-    alt: ["Locksmith servicing the lock on an aluminum-framed glass business door", "Cerrajero revisando la cerradura de una puerta comercial de vidrio con marco de aluminio"],
+    alt: ["Lock hardware along the edge of a framed glass door", "Herrajes de cerradura en el borde de una puerta de vidrio con marco"],
     reviews: ["M L", "max katz"],
     generalReviews: true,
     en: {
@@ -197,7 +197,7 @@ export const paidPages: Record<string, PaidPage> = {
   },
   "emergency-locksmith": {
     intent: "urgent",
-    alt: ["Mobile locksmith carrying a tool case to a front door", "Cerrajero móvil llegando a una puerta principal con un maletín de herramientas"],
+    alt: ["Workbench and drawers inside the Pro Locksmith Tech service van", "Banco de trabajo y cajones dentro de la camioneta de Pro Locksmith Tech"],
     reviews: ["Jacob Maman", "max katz", "michelet silien"],
     en: {
       headline: "Need a mobile locksmith now?",
@@ -224,7 +224,7 @@ export const paidPages: Record<string, PaidPage> = {
   },
   "smart-lock-installation": {
     intent: "planned",
-    alt: ["Locksmith fitting a keypad smart lock on a wood door", "Cerrajero instalando una cerradura inteligente con teclado en una puerta de madera"],
+    alt: ["Yale electronic keypad deadbolt on an entry door", "Cerrojo electrónico Yale con teclado en una puerta de entrada"],
     reviews: ["M L", "max katz"],
     generalReviews: true,
     en: {
@@ -252,7 +252,7 @@ export const paidPages: Record<string, PaidPage> = {
   },
   "ignition-repair": {
     intent: "automotive",
-    alt: ["Locksmith inspecting the ignition area beside a steering wheel", "Cerrajero revisando el encendido junto al volante de un auto"],
+    alt: ["Technician working in the steering column area of a vehicle", "Cerrajero trabajando en la zona de la columna de dirección de un auto"],
     reviews: ["Jennifer Julien", "Ben A"],
     generalReviews: true,
     en: {
@@ -280,7 +280,7 @@ export const paidPages: Record<string, PaidPage> = {
   },
   "broken-key-extraction": {
     intent: "urgent",
-    alt: ["Locksmith showing a customer two pieces of a broken key at a home entrance", "Cerrajero mostrando a una clienta las dos piezas de una llave rota en la entrada de una casa"],
+    alt: ["Key cutting machine used by a mobile locksmith", "Máquina de corte de llaves utilizada por un cerrajero móvil"],
     reviews: ["M L", "Jacob Maman"],
     generalReviews: true,
     en: {
@@ -308,7 +308,7 @@ export const paidPages: Record<string, PaidPage> = {
   },
   "deadbolt-installation": {
     intent: "planned",
-    alt: ["Locksmith fitting an interior deadbolt plate on a wood front door", "Cerrajero instalando la placa interior de un cerrojo en una puerta de madera"],
+    alt: ["Satin-finish deadbolt on a dark door", "Cerrojo de acabado satinado en una puerta oscura"],
     reviews: ["M L", "max katz"],
     generalReviews: true,
     en: {
@@ -336,7 +336,7 @@ export const paidPages: Record<string, PaidPage> = {
   },
   "lock-change": {
     intent: "planned",
-    alt: ["Locksmith showing an old doorknob beside the newly installed lever", "Cerrajero mostrando un pomo antiguo junto a la manija recién instalada"],
+    alt: ["Deadbolt and lever on an entry door", "Cerrojo y manija en una puerta de entrada"],
     reviews: ["M L", "max katz"],
     generalReviews: true,
     en: {
@@ -364,7 +364,7 @@ export const paidPages: Record<string, PaidPage> = {
   },
   "safe-lockout": {
     intent: "urgent",
-    alt: ["Locksmith kneeling beside a closed safe", "Cerrajero arrodillado junto a una caja fuerte cerrada"],
+    alt: ["Closed black safe on a floor", "Caja fuerte negra cerrada sobre el piso"],
     reviews: ["max katz", "Ben A"],
     generalReviews: true,
     en: {
@@ -392,7 +392,7 @@ export const paidPages: Record<string, PaidPage> = {
   },
   "storage-unit-lockout": {
     intent: "urgent",
-    alt: ["Locksmith checking the padlock on a self-storage roll-up door", "Cerrajero revisando el candado de la puerta enrollable de una unidad de almacenamiento"],
+    alt: ["Mobile locksmith tool case and equipment inside a vehicle", "Maletín y equipo de cerrajería móvil dentro de un vehículo"],
     reviews: ["max katz", "Jacob Maman"],
     generalReviews: true,
     en: {
@@ -420,7 +420,7 @@ export const paidPages: Record<string, PaidPage> = {
   },
   "car-key-fob-programming": {
     intent: "automotive",
-    alt: ["Locksmith holding a key fob and a programming tablet in a car doorway", "Cerrajero con un control y una tableta de programación en la puerta de un auto"],
+    alt: ["Automotive key transponder testing equipment inside a vehicle", "Equipo de prueba de transpondedores de llaves dentro de un auto"],
     reviews: ["Jennifer Julien", "Roger Celler", "Ben A"],
     en: {
       headline: "Get a working key fob programmed at your vehicle",
@@ -447,7 +447,7 @@ export const paidPages: Record<string, PaidPage> = {
   },
   "lost-car-keys": {
     intent: "automotive",
-    alt: ["Mobile locksmith handing a replacement key fob to a driver beside a parked car", "Cerrajero móvil entregando un control de repuesto a un conductor junto a un auto estacionado"],
+    alt: ["Two automotive key fobs held side by side", "Dos controles de llaves de autos sostenidos uno junto al otro"],
     reviews: ["Shai Mengelgrein", "Denis Gundogan", "Tyrique Lombar"],
     en: {
       headline: "All Keys Lost? Get a Replacement Today!",

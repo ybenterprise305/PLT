@@ -77,7 +77,7 @@ export function SpanishContentPage({ path }: Props) {
           <div className="contents">
             <img src={serviceImage?.src ?? homeVan.src} srcSet={serviceImage?.srcSet ?? homeVan.srcSet('webp')}
               sizes={service ? '(min-width: 1152px) 532px, (min-width: 1024px) 46vw, calc(100vw - 2.5rem)' : '(max-width: 1024px) 100vw, 50vw'}
-              width={960} height={640} alt={serviceImage?.esAlt ?? 'Camioneta de cerrajería móvil'}
+              width={960} height={640} alt={serviceImage?.esAlt ?? 'Banco de trabajo y herramientas dentro de la camioneta de Pro Locksmith Tech'}
               className="aspect-[4/3] w-full rounded-2xl object-cover" loading="eager" fetchPriority="high" />
           </div>
         </div>

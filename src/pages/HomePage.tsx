@@ -72,7 +72,7 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
           <div className="overflow-hidden rounded-3xl border border-slate-700 bg-slate-900 plt-hero-frame">
             <picture>
               <source type="image/avif" srcSet={homeVan.srcSet('avif')} sizes={homeVan.sizes} />
-              <img src={homeVan.src} srcSet={homeVan.srcSet('webp')} sizes={homeVan.sizes} width={960} height={720} alt={isSpanish ? 'Camioneta de servicio móvil con equipos de cerrajería' : 'Illustrative mobile locksmith service van with equipment'} className="aspect-[4/3] w-full object-cover" fetchPriority="high" loading="eager" decoding="sync" />
+              <img src={homeVan.src} srcSet={homeVan.srcSet('webp')} sizes={homeVan.sizes} width={960} height={720} alt={isSpanish ? 'Banco de trabajo y herramientas dentro de la camioneta de Pro Locksmith Tech' : 'Workbench and tool drawers inside the Pro Locksmith Tech service van'} className="aspect-[4/3] w-full object-cover" fetchPriority="high" loading="eager" decoding="sync" />
             </picture>
           </div>
         </div>

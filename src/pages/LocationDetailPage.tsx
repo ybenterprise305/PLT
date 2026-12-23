@@ -1,4 +1,4 @@
-import { getServiceIllustration } from '../assets/images/serviceImages';
+import { getServiceImage } from '../assets/images/serviceImages';
 import { PhoneText } from '../components/WebsitePhone';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { CityLocalInformation } from '../components/CityLocalInformation';
@@ -27,7 +27,7 @@ export function LocationDetailPage({ slug, onNavigate }: RouteProps) {
   const city = cityMatch?.city;
   const place = city?.name ?? county.name;
   const coralSprings = city?.slug === 'coral-springs';
-  const keyIllustration = coralSprings ? getServiceIllustration('key-replacement') : undefined;
+  const keyPhoto = coralSprings ? getServiceImage('key-replacement') : undefined;
   const path = '/service-areas/' + slug;
   const title = es ? 'Cerrajero móvil en ' + place : 'Mobile locksmith in ' + place;
   const intro = city
@@ -88,15 +88,15 @@ export function LocationDetailPage({ slug, onNavigate }: RouteProps) {
         </p>
       )}
 
-      {help && <section className={panel + ' plt-paper' + (keyIllustration ? ' grid items-start gap-5 lg:grid-cols-[2fr_1fr]' : '')}>
-        {keyIllustration ? <div>{helpContent}</div> : helpContent}
-        {keyIllustration && <figure className="max-w-sm">
-          <img src={keyIllustration.src} srcSet={keyIllustration.srcSet}
+      {help && <section className={panel + ' plt-paper' + (keyPhoto ? ' grid items-start gap-5 lg:grid-cols-[2fr_1fr]' : '')}>
+        {keyPhoto ? <div>{helpContent}</div> : helpContent}
+        {keyPhoto && <figure className="max-w-sm">
+          <img src={keyPhoto.src} srcSet={keyPhoto.srcSet}
             sizes="(min-width: 1024px) 325px, (min-width: 460px) 384px, calc(100vw - 5.5rem)"
             width={960} height={640} loading="lazy" decoding="async"
-            alt={es ? keyIllustration.esAlt : keyIllustration.enAlt}
+            alt={es ? keyPhoto.esAlt : keyPhoto.enAlt}
             className="aspect-[3/2] w-full rounded-xl object-cover" />
-          <figcaption className="mt-1 text-xs text-slate-300">{es ? 'Imagen ilustrativa del servicio' : 'Service illustration'}</figcaption>
+          <figcaption className="mt-1 text-xs text-slate-300">{es ? 'Ejemplo de controles para llaves de autos' : 'Example of automotive key fobs'}</figcaption>
         </figure>}
       </section>}
 
