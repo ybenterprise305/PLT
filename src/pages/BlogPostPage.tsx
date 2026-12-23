@@ -237,7 +237,7 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
               Ready for a Mobile Locksmith Technician?
             </h4>
             <p className="text-xs sm:text-sm text-slate-400 mt-1 max-w-md">
-              We come directly to your vehicle, home, or business location in South Florida. Daily service, 6:45 a.m.–11:30 p.m. local time.
+              We come directly to your vehicle, home, or business location in South Florida. Sunday–Thursday, 6:45 a.m.–11:30 p.m.; Friday, 6:45 a.m.–4 p.m.; Saturday closed (local time; same schedule on holidays).
             </p>
           </div>
 

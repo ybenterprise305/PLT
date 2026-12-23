@@ -48,7 +48,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 <div>
                   <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold rounded-md uppercase tracking-wider mb-2">
                     <Truck className="w-3.5 h-3.5" />
-                    <span>{isSpanish ? 'Cerrajería móvil diaria — Vamos a Donde Estés' : 'Mobile Locksmith Service — We Come to You'}</span>
+                    <span>{isSpanish ? 'Cerrajería móvil de domingo a viernes — Vamos a Donde Estés' : 'Mobile Locksmith Service — We Come to You'}</span>
                   </div>
                   <h1 className="font-heading font-black text-3xl sm:text-5xl text-white tracking-tight leading-tight">
                     {isSpanish ? 'Sobre ' : 'About '}
@@ -59,8 +59,8 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
 
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
                 {isSpanish 
-                  ? 'Desde el año 2000, Pro Locksmith Tech ofrece servicios profesionales de cerrajería automotriz, residencial y comercial en Miami-Dade, Broward y Palm Beach. Nuestros técnicos acuden a su ubicación con servicio el mismo día y atención de emergencias todos los días.'
-                  : 'Since 2000, Pro Locksmith Tech has provided professional automotive, residential and commercial locksmith services throughout South Florida, including Miami-Dade, Broward and Palm Beach counties. Our fully equipped technicians come to your location for same-day service and daily emergency locksmith help.'}
+                  ? 'Desde el año 2000, Pro Locksmith Tech ofrece servicios profesionales de cerrajería automotriz, residencial y comercial en Miami-Dade, Broward y Palm Beach. Nuestros técnicos acuden a su ubicación con servicio el mismo día y atención de emergencias de domingo a viernes.'
+                  : 'Since 2000, Pro Locksmith Tech has provided professional automotive, residential and commercial locksmith services throughout South Florida, including Miami-Dade, Broward and Palm Beach counties. Our fully equipped technicians come to your location for same-day service and Sunday–Friday emergency locksmith help.'}
               </p>
 
               <div className="pt-2 flex flex-col sm:flex-row gap-3">
@@ -130,12 +130,12 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               <Clock className="w-6 h-6" />
             </div>
             <h3 className="font-heading font-bold text-xl text-white">
-              {isSpanish ? 'Horario diario de atención' : 'Daily Service Hours'}
+              {isSpanish ? 'Horario de atención' : 'Service Hours'}
             </h3>
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
               {isSpanish 
-                ? 'Sabemos que las emergencias no tienen horario comercial. Nuestro despacho móvil funciona todos los días de 6:45 a. m. a 11:30 p. m., hora local. Llame para confirmar disponibilidad en su ubicación.'
-                : 'We know that lock problems do not conform to standard 9-to-5 business hours. Our mobile dispatch operates daily from 6:45 a.m. to 11:30 p.m. local time, Call to confirm emergency service at your location.'}
+                ? 'Sabemos que las emergencias no tienen horario comercial. Nuestro despacho móvil funciona de domingo a jueves, de 6:45 a. m. a 11:30 p. m.; viernes, de 6:45 a. m. a 4 p. m.; sábado cerrado (hora local; mismo horario en días festivos). Llame para confirmar disponibilidad en su ubicación.'
+                : 'We know that lock problems do not conform to standard 9-to-5 business hours. Our mobile dispatch operates Sunday–Thursday, 6:45 a.m.–11:30 p.m.; Friday, 6:45 a.m.–4 p.m.; Saturday closed (local time; same schedule on holidays). Call to confirm emergency service at your location.'}
             </p>
           </div>
 

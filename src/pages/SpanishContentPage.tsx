@@ -33,7 +33,7 @@ const serviceFallbacks: Record<string, {name:string; desc:string; features:strin
   'key-replacement': {name:'Reemplazo de llaves',desc:'Ayuda cuando pierde o rompe una llave y necesita un reemplazo.',features:['Llaves de reemplazo','Llaves para autos y cerraduras compatibles']},
   'lock-installation': {name:'Instalación de cerraduras',desc:'Instalación de cerraduras y cerrojos en puertas residenciales y comerciales.',features:['Cerraduras nuevas','Cerrojos y herrajes']},
   'security-hardware': {name:'Herrajes de seguridad',desc:'Instalación y mantenimiento de herrajes de seguridad para puertas.',features:['Herrajes para puertas','Soluciones de control de acceso']},
-  'emergency-locksmith-service': {name:'Cerrajero de emergencia',desc:'Servicio móvil de cerrajería disponible durante el horario de atención.',features:['Asistencia móvil todos los días durante el horario de atención','Aperturas y problemas de cerraduras']}
+  'emergency-locksmith-service': {name:'Cerrajero de emergencia',desc:'Servicio móvil de cerrajería disponible durante el horario de atención.',features:['Asistencia móvil de domingo a viernes durante el horario de atención','Aperturas y problemas de cerraduras']}
 };
 
 export function SpanishContentPage({ path }: Props) {
@@ -49,12 +49,12 @@ export function SpanishContentPage({ path }: Props) {
   const sections: Record<string, {title:string; desc:string}> = {
     '/services': {title:'Servicios de cerrajería móvil',desc:'Asistencia móvil para autos, viviendas y negocios. Con base en Coral Springs y en expansión en Florida.'},
     '/about': {title:'Acerca de Pro Locksmith Tech',desc:'Somos una cerrajería móvil con base en Coral Springs. Atendemos el sur de Florida y estamos ampliando la cobertura a otras ciudades del estado.'},
-    '/contact': {title:'Contacte a Pro Locksmith Tech',desc:'¿Necesita un cerrajero móvil? Llámenos todos los días durante el horario de atención. Vamos hasta su ubicación.'},
+    '/contact': {title:'Contacte a Pro Locksmith Tech',desc:'¿Necesita un cerrajero móvil? Llámenos de domingo a viernes durante el horario de atención. Vamos hasta su ubicación.'},
     '/faq': {title:'Preguntas frecuentes sobre cerrajería',desc:'Respuestas claras a las preguntas más comunes sobre nuestros servicios móviles.'}
   };
   const info = sections[path];
   const title = service ? (details?.name || fallback?.name || 'Servicio de cerrajería') : info?.title || 'Cerrajería móvil';
-  const desc = service ? (details?.shortDescription || fallback?.desc || 'Servicio de cerrajería móvil todos los días durante el horario de atención en el sur de Florida.') : info?.desc || '';
+  const desc = service ? (details?.shortDescription || fallback?.desc || 'Servicio de cerrajería móvil de domingo a viernes durante el horario de atención en el sur de Florida.') : info?.desc || '';
   const serviceTrail: [string, string][] = service
     ? [['Servicios', '/services'], [title, path]]
     : [[title, '/services']];
@@ -69,7 +69,7 @@ export function SpanishContentPage({ path }: Props) {
         {showServiceTrail && <div className="mb-5"><Breadcrumbs trail={serviceTrail} /></div>}
         <div className="grid items-center gap-7 lg:grid-cols-2 lg:gap-12">
           <div className="space-y-5">
-            <p className="inline-flex items-center gap-2 text-sm font-semibold text-amber-300"><Clock className="h-4 w-4"/>Cerrajería móvil · Todos los días</p>
+            <p className="inline-flex items-center gap-2 text-sm font-semibold text-amber-300"><Clock className="h-4 w-4"/>Cerrajería móvil · De domingo a viernes</p>
             <h1 className="font-heading text-3xl font-extrabold leading-tight sm:text-5xl">{title}</h1>
             <p className="text-lg leading-8 text-slate-200">{desc}</p>
             {cta('spanish_page_hero_call')}
@@ -159,7 +159,7 @@ export function SpanishContentPage({ path }: Props) {
       {(path === '/about' || path === '/contact') && (
         <section className="mx-auto max-w-4xl space-y-5 px-5 py-6">
           <h2 className="font-heading text-2xl font-bold">Cerrajería móvil para su tranquilidad</h2>
-          <p className="text-base leading-8 text-slate-300">Ofrecemos servicios de cerrajería para vehículos, viviendas y comercios. Nuestro equipo se desplaza directamente a la ubicación del cliente. Estamos disponibles todos los días de 6:45 a. m. a 11:30 p. m., hora local.</p>
+          <p className="text-base leading-8 text-slate-300">Ofrecemos servicios de cerrajería para vehículos, viviendas y comercios. Nuestro equipo se desplaza directamente a la ubicación del cliente. Estamos disponibles de domingo a jueves, de 6:45 a. m. a 11:30 p. m.; viernes, de 6:45 a. m. a 4 p. m.; sábado cerrado (hora local; mismo horario en días festivos).</p>
           <p className="text-base leading-8 text-slate-300">Vamos hasta su vehículo, casa o negocio. Llámenos para pedir servicio el mismo día o atención de emergencia.</p>
           {cta('spanish_company_call')}
         </section>

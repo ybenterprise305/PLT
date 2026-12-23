@@ -35,7 +35,7 @@ export function FAQPage({ onNavigate }: FAQPageProps) {
           ? "Preguntas Frecuentes | Pro Locksmith Tech | Cerrajería móvil en el sur de Florida"
           : "Frequently Asked Questions | Pro Locksmith Tech | Mobile Locksmith South Florida"}
         description={isSpanish
-          ? "Preguntas frecuentes sobre nuestro servicio de cerrajería móvil diario en Broward, Miami-Dade y Palm Beach. Conozca cómo funciona nuestro despacho móvil."
+          ? "Preguntas frecuentes sobre nuestro servicio de cerrajería móvil de domingo a viernes en Broward, Miami-Dade y Palm Beach. Conozca cómo funciona nuestro despacho móvil."
           : "Common questions about our mobile locksmith service across Broward, Miami-Dade, and Palm Beach counties. Learn how our on-site mobile dispatch works."}
         canonicalPath="/faq"
         keywords="locksmith FAQ, preguntas cerrajero, mobile locksmith questions, emergency locksmith South Florida, do locksmiths come to you, locksmith service areas"
@@ -187,7 +187,7 @@ export function FAQPage({ onNavigate }: FAQPageProps) {
           <p className="text-xs sm:text-sm text-slate-400 max-w-xl mx-auto">
             {isSpanish 
               ? 'Nuestros técnicos móviles están disponibles durante el horario de atención en los condados de Broward, Miami-Dade y Palm Beach. Vamos directamente a donde esté.'
-              : 'Our mobile technicians are available daily throughout Broward, Miami-Dade, and Palm Beach counties. We come directly to you.'}
+              : 'Our mobile technicians are available Sunday–Friday throughout Broward, Miami-Dade, and Palm Beach counties. We come directly to you.'}
           </p>
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
             <LocalizedA

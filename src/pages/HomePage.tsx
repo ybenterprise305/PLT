@@ -175,7 +175,7 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
           {[
             {
               question: isSpanish ? '¿Cuál es su horario?' : 'What are your hours?',
-              answer: isSpanish ? 'Atendemos todos los días de 6:45 a. m. a 11:30 p. m., hora local. Llame para confirmar disponibilidad en su ubicación.' : 'We’re open daily from 6:45 a.m. to 11:30 p.m. local time. Call to confirm technician availability.'
+              answer: isSpanish ? 'Atendemos de domingo a jueves, de 6:45 a. m. a 11:30 p. m.; viernes, de 6:45 a. m. a 4 p. m.; sábado cerrado (hora local; mismo horario en días festivos). Llame para confirmar disponibilidad en su ubicación.' : 'We’re open Sunday–Thursday, 6:45 a.m.–11:30 p.m.; Friday, 6:45 a.m.–4 p.m.; Saturday closed (local time; same schedule on holidays). Call to confirm technician availability.'
             },
             {
               question: isSpanish ? '¿Pueden acudir a mi ubicación?' : 'Can a locksmith come to my location?',

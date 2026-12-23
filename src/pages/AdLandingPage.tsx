@@ -219,7 +219,7 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
 
       <footer className="paid-footer">
         <div className="paid-wrap paid-footer-row">
-          <p>Pro Locksmith Tech · {isSpanish ? 'Todos los días, de 6:45 a. m. a 11:30 p. m. (hora local)' : 'Daily, 6:45 a.m.–11:30 p.m. (local time)'}</p>
+          <p>Pro Locksmith Tech · {isSpanish ? 'Domingo a jueves, de 6:45 a. m. a 11:30 p. m.; viernes, de 6:45 a. m. a 4 p. m.; sábado cerrado (hora local; mismo horario en días festivos)' : 'Sunday–Thursday, 6:45 a.m.–11:30 p.m.; Friday, 6:45 a.m.–4 p.m.; Saturday closed (local time; same schedule on holidays)'}</p>
           <nav aria-label={isSpanish ? 'Información de la empresa' : 'Business information'}>
             <LocalizedA href="/privacy">{isSpanish ? 'Privacidad' : 'Privacy'}</LocalizedA>
             <LocalizedA href="/terms">{isSpanish ? 'Condiciones' : 'Terms'}</LocalizedA>
