@@ -63,7 +63,7 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
   const reviews = item.reviews.map(author => reviewByAuthor.get(author)).filter(review => review !== undefined);
   const heroReview = reviews[0];
   const lowerReviews = heroReview ? reviews.slice(1) : reviews;
-  const heroImage = "/ppc-images/" + serviceSlug + "-v2";
+  const heroImage = "/ppc-images/" + serviceSlug + "-v3";
   const cityLine = local
     ? (isSpanish ? 'Con sede en Coral Springs · Experiencia en cerrajería móvil desde 2000.' : 'Based in Coral Springs · Mobile locksmith experience since 2000.')
     : (isSpanish ? 'Servicio móvil en Miami-Dade, Broward y Palm Beach desde 2000.' : 'Mobile service in Miami-Dade, Broward and Palm Beach since 2000.');

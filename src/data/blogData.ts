@@ -1,5 +1,5 @@
 import { NEW_BLOG_POSTS } from './newBlogPosts';
-import { carKeyProgImg, techRekeyingImg, keyMachineImg, locksmithVanImg, locksmithCrewImg } from '../assets/images';
+import { carKeyProgImg, techRekeyingImg, keyMachineImg, locksmithVanImg, mobileWorkshopImg } from '../assets/images';
 
 export interface BlogPost {
   id: string;
@@ -12,6 +12,7 @@ export interface BlogPost {
   readTime: string;
   author: string;
   image: string;
+  imageAlt: string;
   sources?: readonly (readonly [string, string])[];
   metaDescription: string;
   quickAnswer: string; // 40-60 word direct answer for AEO & Google AI Overviews
@@ -36,6 +37,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: 'February 15, 2025',
     author: 'Pro Locksmith Tech Dispatch Team',
     image: keyMachineImg,
+    imageAlt: 'Automotive key cutting machine used by Pro Locksmith Tech',
     readTime: '2 min read',
     slug: "can-locksmith-make-car-key-without-original",
     title: "Replacing a car key without the original",
@@ -77,6 +79,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: 'February 10, 2025',
     author: 'Pro Locksmith Tech Dispatch Team',
     image: carKeyProgImg,
+    imageAlt: 'Two Kia flip-key fobs held inside the vehicle',
     readTime: '2 min read',
     slug: "why-is-my-key-fob-not-working",
     title: "Why a car key fob stops working",
@@ -118,6 +121,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: 'February 04, 2025',
     author: 'Pro Locksmith Tech Dispatch Team',
     image: keyMachineImg,
+    imageAlt: 'Automotive key cutting machine used by Pro Locksmith Tech',
     readTime: '2 min read',
     slug: "how-much-does-car-key-programming-cost",
     title: "Car key programming cost factors",
@@ -159,6 +163,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: 'January 28, 2025',
     author: 'Pro Locksmith Tech Dispatch Team',
     image: techRekeyingImg,
+    imageAlt: 'Locksmith handling a lock cylinder at the workbench',
     readTime: '2 min read',
     slug: "rekeying-vs-changing-locks-difference",
     title: "Rekeying vs. replacing locks",
@@ -200,6 +205,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: 'January 22, 2025',
     author: 'Pro Locksmith Tech Dispatch Team',
     image: locksmithVanImg,
+    imageAlt: 'Key-cutting machine and tools inside the mobile locksmith van',
     readTime: '2 min read',
     slug: "what-to-do-when-locked-out-of-car",
     title: "What to do when locked out of your car",
@@ -240,6 +246,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: 'January 16, 2025',
     author: 'Pro Locksmith Tech Dispatch Team',
     image: techRekeyingImg,
+    imageAlt: 'Locksmith handling a lock cylinder at the workbench',
     readTime: '2 min read',
     slug: "what-to-do-when-locked-out-of-house",
     title: "What to do when locked out of your home",
@@ -281,6 +288,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: 'January 10, 2025',
     author: 'Pro Locksmith Tech Dispatch Team',
     image: keyMachineImg,
+    imageAlt: 'Automotive key cutting machine used by Pro Locksmith Tech',
     readTime: '2 min read',
     slug: "can-locksmith-program-push-to-start-key",
     title: "Can a locksmith replace a push-to-start key?",
@@ -322,6 +330,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: 'January 05, 2025',
     author: 'Pro Locksmith Tech Dispatch Team',
     image: techRekeyingImg,
+    imageAlt: 'Locksmith handling a lock cylinder at the workbench',
     readTime: '2 min read',
     slug: "should-you-rekey-locks-after-moving",
     title: "Rekeying locks after moving into a home",
@@ -363,6 +372,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: 'December 28, 2024',
     author: 'Pro Locksmith Tech Dispatch Team',
     image: locksmithVanImg,
+    imageAlt: 'Key-cutting machine and tools inside the mobile locksmith van',
     readTime: '2 min read',
     slug: "why-wont-car-key-turn-in-ignition",
     title: "Why a car key may not turn in the ignition",
@@ -403,7 +413,8 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Emergency',
     date: 'December 20, 2024',
     author: 'Pro Locksmith Tech Dispatch Team',
-    image: locksmithCrewImg,
+    image: mobileWorkshopImg,
+    imageAlt: 'Workbench and tool drawers inside the mobile locksmith van',
     readTime: '2 min read',
     slug: "what-information-needed-before-calling-mobile-locksmith",
     title: "How a mobile locksmith visit works",

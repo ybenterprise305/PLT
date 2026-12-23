@@ -73,7 +73,7 @@ try {
       });
       assert(picture.width > 0 && picture.box.height > 0, note + ' missing hero image');
       assert(Math.abs(picture.box.width / picture.box.height - picture.width / picture.height) < 0.015, note + ' hero crop or distortion');
-      const full = '/ppc-images/' + slug + '-v2-960.webp';
+      const full = '/ppc-images/' + slug + '-v3-960.webp';
       assert.equal(await photo.getAttribute('src'), full, note);
       assert((await photo.getAttribute('alt'))?.trim(), note + ' missing descriptive alt');
       assert.equal(picture.source, width === 320 ? full.replace('-960.webp', '-480.webp') : full, note + ' incorrect responsive source');

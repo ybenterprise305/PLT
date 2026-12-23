@@ -9,7 +9,7 @@ import {
 import { SEOHead } from '../components/SEOHead';
 import { Logo } from '../components/Logo';
 import { 
-  locksmithCrewImg, 
+  mobileWorkshopImg,
   locksmithVanImg, 
   techRekeyingImg 
 } from '../assets/images';
@@ -80,15 +80,15 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             <div className="lg:col-span-5">
               <div className="rounded-2xl overflow-hidden border border-slate-800 shadow-xl relative group">
                 <img
-                  src={locksmithCrewImg}
-                  alt="Pro Locksmith Tech technicians crew"
+                  src={mobileWorkshopImg}
+                  alt={isSpanish ? 'Banco de trabajo dentro de la camioneta de cerrajería' : 'Tool drawers and workbench inside the Pro Locksmith Tech service van'}
                   className="w-full h-72 object-cover group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                   decoding="async"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent pointer-events-none" />
                 <div className="absolute bottom-3 left-3 right-3 text-center bg-slate-950/90 py-1.5 px-3 rounded-lg border border-slate-800 text-xs text-amber-400 font-semibold">
-                  {isSpanish ? 'Técnicos Móviles Dedicados en el Sur de la Florida' : 'Dedicated Mobile Technicians Serving South Florida'}
+                  {isSpanish ? 'Taller móvil de Pro Locksmith Tech' : 'Pro Locksmith Tech mobile workshop'}
                 </div>
               </div>
             </div>
@@ -159,7 +159,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           <div className="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
             <img
               src={locksmithVanImg}
-              alt="Pro Locksmith Tech mobile van"
+              alt={isSpanish ? 'Máquina de corte y herramientas dentro de la camioneta' : 'Key-cutting machine and tools inside the Pro Locksmith Tech van'}
               className="w-full h-64 object-cover"
               loading="lazy"
               decoding="async"
@@ -179,7 +179,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           <div className="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
             <img
               src={techRekeyingImg}
-              alt="Technician at work rekeying cylinder"
+              alt={isSpanish ? 'Cerrajero trabajando con un cilindro en un banco de trabajo' : 'Locksmith handling a lock cylinder at the workbench'}
               className="w-full h-64 object-cover"
               loading="lazy"
               decoding="async"

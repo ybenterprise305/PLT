@@ -117,12 +117,12 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
         <div className="rounded-3xl overflow-hidden mb-10 border border-slate-800 aspect-[16/9] shadow-2xl bg-slate-950">
           <img
             src={post.image}
-            alt="Illustration accompanying this locksmith article"
+            alt={post.imageAlt}
             className="w-full h-full object-cover"
           />
         </div>
 
-        <p className="-mt-7 mb-8 text-xs text-slate-300">Illustrative image</p>
+        <p className="-mt-7 mb-8 text-xs text-slate-300">{post.imageAlt}</p>
 
         {/* Urgent In-Article Callout Box */}
         <div className="bg-gradient-to-r from-amber-500/20 to-slate-950 border-2 border-amber-500/40 rounded-2xl p-6 sm:p-7 mb-10 shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
