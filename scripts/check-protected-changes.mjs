@@ -235,6 +235,18 @@ const reviewedRealMediaCandidate = base === 'aef7514a547ff24219cbcbe3d10169a8bb3
     '.', ':(exclude)scripts/check-protected-changes.mjs',
   ])).digest('hex') === '2be64560cc776461c584ac5e4aa1f9e95f2228cec9d1e7375d8d5f4adfe67347';
 
+// PR 77 only. Match the reviewed base and all three approved source revisions.
+const paidBilingualFiles = new Map([
+  ['src/data/localPaidPages.ts', '2a9a516e5c0d162c13754fd9e4c5f06bee0126787c22a2d988e5304100f8a09b'],
+  ['src/data/paidPageContent.ts', '144bd3d43572d3ebeb5ec202615ca5dad761da1eb24d726159620c8684954bd0'],
+  ['src/pages/AdLandingPage.tsx', 'f2ba5f44c77ef2eac162636798093b7b78cf922cce3a006097d531da31de77bc'],
+]);
+const approvedBilingualCopy = process.env.GITHUB_REF === 'refs/pull/77/merge'
+  && base === '36f533a987b47812ae49c7dfdab66aca15646def'
+  && touched.length === paidBilingualFiles.size
+  && touched.every(file => paidBilingualFiles.has(file)
+    && createHash('sha256').update(execFileSync('git', ['show', 'HEAD:' + file])).digest('hex') === paidBilingualFiles.get(file));
+
 const summary = [
   '### Phase X paid-page source change gate',
   '',
@@ -242,7 +254,9 @@ const summary = [
   'Protected source files modified: ' + touched.length,
   ...touched.map(file => '- ' + file),
   '',
-  reviewedRealMediaCandidate
+  approvedBilingualCopy
+    ? 'PASS: approved bilingual paid landing copy for PR 77.'
+    : reviewedRealMediaCandidate
     ? 'PASS: exact reviewed real-media-only candidate; release approval remains separate.'
     : approvedRevisedHours
     ? 'PASS: exact revised operating hours; existing paid routes and tracking unchanged.'
@@ -288,5 +302,5 @@ if (process.env.GITHUB_STEP_SUMMARY) {
   fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
 }
 console.log(summary);
-assert(touched.length === 0 || reviewedRealMediaCandidate || approvedRevisedHours || approvedJobDetailsAndReviews || approvedTestimonialRefresh || approvedRecentJobsGallery || approvedDailyHoursCopy || approvedPaidPageRelease || approvedVehicleLockoutRelease || approvedCallTrackingRelease || approvedPremiumPaidRelease || approvedPaidImageRefresh || approvedCarKeyCopy || approvedPaidCallCoverage || approvedCoralSpringsFoundation || approvedReactCallTrackingRelease || approvedLocalExpansionRelease || reviewedLostKeysCandidate || approvedPaidTrustCopy,
+assert(touched.length === 0 || approvedBilingualCopy || reviewedRealMediaCandidate || approvedRevisedHours || approvedJobDetailsAndReviews || approvedTestimonialRefresh || approvedRecentJobsGallery || approvedDailyHoursCopy || approvedPaidPageRelease || approvedVehicleLockoutRelease || approvedCallTrackingRelease || approvedPremiumPaidRelease || approvedPaidImageRefresh || approvedCarKeyCopy || approvedPaidCallCoverage || approvedCoralSpringsFoundation || approvedReactCallTrackingRelease || approvedLocalExpansionRelease || reviewedLostKeysCandidate || approvedPaidTrustCopy,
   'Revenue-critical paid landing/tracking sources must not change in an ordinary release');
