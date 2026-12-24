@@ -77,11 +77,7 @@ export function LocationDetailPage({ slug, onNavigate }: RouteProps) {
             <p>{es ? 'Viernes' : 'Fri'} <span className="whitespace-nowrap">6:45 AM–4 PM</span> · <span className="whitespace-nowrap">{es ? 'Sábado cerrado' : 'Sat closed'}</span></p>
             <p>{es ? 'Mismo horario en días festivos.' : 'Regular hours apply on holidays.'}</p>
           </div>
-        ) : (
-          <p className="mt-3 max-w-3xl text-base leading-7 text-slate-300">
-            {es ? 'Llámenos y nuestro equipo le ayudará a coordinar el servicio en su ubicación.' : 'Call and our team will help you schedule mobile service at your location.'}
-          </p>
-        )}
+        ) : null}
         <LocalizedA href={TEL} onClick={() => trackPhoneClick({ ctaLocation: lead, pagePath: es ? '/es' + path : path })}
           className="mt-5 inline-flex min-h-12 items-center rounded-xl bg-amber-400 px-5 py-3 font-bold text-slate-950 hover:bg-amber-300">
           {es ? 'Llame al ' : 'Call '}<PhoneText />
@@ -170,9 +166,6 @@ export function LocationDetailPage({ slug, onNavigate }: RouteProps) {
               <li key={area.slug}><LocalizedA className={linkStyle + ' w-full'} href={'/service-areas/' + area.slug}>{area.name}</LocalizedA></li>
             ))}
           </ul>
-          <p className="mt-5 text-slate-200">{es
-            ? 'También atendemos estas comunidades del condado con cerrajería móvil para autos, hogares y negocios. Llámenos para solicitar servicio.'
-            : 'We also serve these communities across the county with mobile locksmith service for vehicles, homes and businesses. Call us for service.'}</p>
           <details className="mt-4">
             <summary className="cursor-pointer py-2 font-semibold text-amber-300">{es ? 'Más comunidades que atendemos' : 'More communities we serve'}</summary>
             <ul className="mt-2 columns-2 gap-5 text-slate-200 sm:columns-3">

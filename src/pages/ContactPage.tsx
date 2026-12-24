@@ -41,10 +41,6 @@ export function ContactPage() {
               <div className="flex min-w-0 flex-col items-start gap-4 sm:flex-row sm:items-center">
                 <div className="shrink-0" aria-hidden="true"><Logo size="lg" showText={false} /></div>
                 <div className="min-w-0 w-full">
-                  <div className="inline-flex max-w-full items-center gap-2 rounded-md border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">
-                    <Phone className="w-3.5 h-3.5" />
-                    <span>{isSpanish ? 'Despacho móvil directo' : 'Direct Mobile Dispatch'}</span>
-                  </div>
                   <h1 className="font-heading font-black text-3xl sm:text-5xl text-white tracking-tight leading-tight break-words">
                     {isSpanish ? 'Contacte a ' : 'Contact '}
                     <span className="text-amber-400">Pro Locksmith Tech</span>
@@ -54,8 +50,8 @@ export function ContactPage() {
 
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
                 {isSpanish 
-                  ? 'Llame a Pro Locksmith Tech para solicitar cerrajería automotriz, residencial o comercial en Miami-Dade, Broward y Palm Beach. Ofrecemos servicio el mismo día y atención de emergencias de domingo a viernes.'
-                  : 'Need a locksmith in South Florida? Call Pro Locksmith Tech for professional automotive, residential or commercial service. Our technicians come to you throughout Miami-Dade, Broward and Palm Beach counties, with same-day and Sunday–Friday emergency service available.'}
+                  ? 'Atendemos a domicilio en zonas de Broward, Miami-Dade y Palm Beach. Llame para confirmar la disponibilidad en su dirección.'
+                  : 'Our mobile team serves vehicles, homes and businesses in Broward, Miami-Dade and Palm Beach counties.'}
               </p>
 
               {/* Direct Quick Action CTAs */}
@@ -75,9 +71,6 @@ export function ContactPage() {
                 <span className="flex items-center gap-1.5 text-amber-400 font-semibold">
                   <Zap className="w-4 h-4 fill-current" /> {isSpanish ? 'Servicio móvil de domingo a viernes' : 'Mobile Service Sun–Fri'}
                 </span>
-
-                <span>•</span>
-                <span>{isSpanish ? 'Servicio el mismo día y de emergencia' : 'Same-Day & Emergency Locksmith Service'}</span>
               </div>
             </div>
 
@@ -127,7 +120,7 @@ export function ContactPage() {
                 <Phone className="w-6 h-6 fill-current" />
               </div>
               <div className="text-[11px] font-bold uppercase tracking-wider text-amber-400">
-                {isSpanish ? 'Línea Directa de Despacho' : 'Direct Dispatch Line'}
+                {isSpanish ? 'Teléfono' : 'Phone number'}
               </div>
               <LocalizedA
                 href={TEL}
@@ -135,9 +128,6 @@ export function ContactPage() {
               >
                 <PhoneText>+1 754-261-6528</PhoneText>
               </LocalizedA>
-              <p className="text-xs text-slate-400 mt-1">
-                {isSpanish ? 'La forma más rápida de comunicarse con despacho.' : 'The fastest way to reach dispatch.'}
-              </p>
             </div>
             <div className="pt-2">
               <LocalizedA
@@ -160,15 +150,11 @@ export function ContactPage() {
                 {isSpanish ? 'Horario de Atención' : 'Operating Hours'}
               </div>
               <div className="font-heading font-black text-xl text-white mt-1">
-                {isSpanish ? 'Horario de despacho' : 'Dispatch Hours'}
+                    {isSpanish ? 'Horario de atención' : 'Business hours'}
               </div>
               <p className="text-xs text-slate-400 mt-1">
                 {isSpanish ? 'Atendemos de domingo a jueves, de 6:45 a. m. a 11:30 p. m.; viernes, de 6:45 a. m. a 4 p. m.; sábado cerrado (hora local; mismo horario en días festivos).' : 'Open Sunday–Thursday, 6:45 a.m.–11:30 p.m.; Friday, 6:45 a.m.–4 p.m.; Saturday closed (local time; same schedule on holidays).'}
               </p>
-            </div>
-            <div className="pt-2 text-xs font-semibold text-amber-400 flex items-center gap-1">
-              <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-              <span>{isSpanish ? 'Despacho disponible de domingo a viernes durante el horario de atención' : 'Dispatch available Sun–Fri'}</span>
             </div>
           </div>
         </div>
@@ -177,20 +163,9 @@ export function ContactPage() {
         <div className="bg-slate-950 border border-amber-500/30 rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold rounded-md uppercase tracking-wider">
-                <Zap className="w-3.5 h-3.5 fill-current" />
-                <span>{isSpanish ? 'Llame directamente a nuestro equipo' : 'Call our dispatch team directly'}</span>
-              </div>
-
               <h2 className="font-heading font-black text-2xl sm:text-4xl text-white tracking-tight">
-                {isSpanish ? 'Llame a Nuestro Equipo de Cerrajería Móvil.' : 'Call Our Mobile Locksmith Team.'}
+                    {isSpanish ? 'Cómo pedir una visita' : 'How to arrange a visit'}
               </h2>
-
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                {isSpanish 
-                  ? 'Cuando se queda con las llaves encerradas en su carro, no puede entrar a su casa o tiene un cerrojo roto, nunca debería tener que esperar horas a que le respondan un formulario web. Por eso en Pro Locksmith Tech no hay formularios: usted se comunica directamente con nuestra línea de despacho en segundos.' 
-                  : 'Locked out of a car or home, or dealing with a broken deadbolt? Call Pro Locksmith Tech to speak with our dispatch team and request a mobile technician.'}
-              </p>
 
               {/* 3 Step Dispatch Guide */}
               <div className="space-y-3 pt-2">
@@ -200,12 +175,12 @@ export function ContactPage() {
                   </div>
                   <div>
                     <strong className="text-white text-sm block">
-                      {isSpanish ? 'Llame a Nuestra Línea' : 'Call Our Dispatch Line'}
+                    {isSpanish ? 'Indique dónde está' : 'Start with your location'}
                     </strong>
                     <span className="text-xs text-slate-400">
-                      {isSpanish ? 'Marque ' : 'Dial '}
+                    {isSpanish ? 'Llame al ' : 'Call '}
                       <LocalizedA href={TEL} className="text-amber-400 underline font-bold"><PhoneText>+1 754-261-6528</PhoneText></LocalizedA>.
-                      {isSpanish ? ' Llame para solicitar servicio.' : ' Call to request service.'}
+                    {isSpanish ? ' Indique la ciudad y la calle.' : ' Give us the city and street name.'}
                     </span>
                   </div>
                 </div>
@@ -216,12 +191,12 @@ export function ContactPage() {
                   </div>
                   <div>
                     <strong className="text-white text-sm block">
-                      {isSpanish ? 'Hable con nuestro equipo' : 'Talk with our dispatch team'}
+                    {isSpanish ? 'Explique qué pasó' : 'Tell us what happened'}
                     </strong>
                     <span className="text-xs text-slate-400">
                       {isSpanish 
-                        ? 'Nuestro equipo le ayudará a elegir el servicio para su auto, casa o negocio en Broward, Miami-Dade o Palm Beach.'
-                        : 'Our team can talk through the help you need at your car, home or business in Broward, Miami-Dade or Palm Beach.'}
+                        ? 'Si es un auto, indique el año, la marca y el modelo. Para una puerta, explique si la llave gira y si el pestillo se mueve.'
+                        : 'For a car, give the year, make and model. For a door, tell us whether the key turns and the latch moves.'}
                     </span>
                   </div>
                 </div>
@@ -232,12 +207,12 @@ export function ContactPage() {
                   </div>
                   <div>
                     <strong className="text-white text-sm block">
-                      {isSpanish ? 'La Camioneta de Cerrajería se Despacha Directo a Usted' : 'Mobile Locksmith Van Dispatches Directly to You'}
+                    {isSpanish ? 'Confirme los detalles' : 'Confirm the visit'}
                     </strong>
                     <span className="text-xs text-slate-400">
                       {isSpanish 
-                        ? 'Nuestro técnico va hacia su ubicación con todas las herramientas, llaves vírgenes y repuestos a bordo.' 
-                        : 'Our technician heads straight to your location with all tools, key cutting blanks, and hardware on board.'}
+                        ? 'Antes de reservar, pregunte qué incluye el precio y cuándo podría llegar el técnico.'
+                        : 'Before booking, ask what the estimate includes and when a technician could arrive.'}
                     </span>
                   </div>
                 </div>
@@ -251,17 +226,9 @@ export function ContactPage() {
               </div>
 
               <div className="space-y-1">
-                <span className="text-xs font-bold text-amber-400 uppercase tracking-widest block">
-                  {isSpanish ? 'Despacho de Emergencia Activo' : 'Active Emergency Dispatch'}
-                </span>
                 <h3 className="font-heading font-black text-2xl sm:text-3xl text-white">
-                  {isSpanish ? 'Llame Ahora' : 'Call Dispatch Now'}
+                    {isSpanish ? 'Servicio a domicilio' : 'Mobile locksmith service'}
                 </h3>
-                <p className="text-xs text-slate-400">
-                  {isSpanish 
-                    ? 'Llame para confirmar la disponibilidad de un técnico en su ubicación.'
-                    : 'Call to confirm technician availability for your location.'}
-                </p>
               </div>
 
               <div className="space-y-3 pt-2">
@@ -301,8 +268,8 @@ export function ContactPage() {
           </h3>
           <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
             {isSpanish 
-              ? 'Pro Locksmith Tech viaja directamente a la ubicación del cliente. Haga clic en cualquier municipio a continuación:' 
-              : 'Pro Locksmith Tech travels directly to customer locations. Click any municipality below to view its dedicated landing page:'}
+              ? 'Busque su ciudad para consultar los servicios disponibles.'
+              : 'Find locksmith services in your city.'}
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 text-xs text-slate-300">
             <div className="p-4 bg-slate-900 rounded-xl border border-slate-800 space-y-2">

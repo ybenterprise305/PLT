@@ -7,7 +7,6 @@ import { PAYMENT_METHODS, TEL } from '../config/business';
 import { useLanguage } from '../context/LanguageContext';
 import { availabilityLocalities, coverageMatches } from '../data/coverageLookup';
 import { expansionCities, expansionRegions } from '../data/floridaExpansion';
-import { countyServiceContent } from '../data/localServiceContent';
 import { COUNTIES_DATA } from '../data/locationsData';
 import { getNeighborhoods, neighborhoodPath } from '../data/neighborhoods';
 import { trackPhoneClick } from '../utils/analytics';
@@ -84,7 +83,6 @@ export function ServiceAreasPage() {
           <h2 className="font-heading text-2xl font-bold text-white">
             <LocalizedA href={'/service-areas/' + county.slug} className="text-amber-300 hover:underline">{county.name}</LocalizedA>
           </h2>
-          <p className="mt-3 max-w-3xl leading-7 text-slate-300">{countyServiceContent[county.slug][language]}</p>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {areas.map(area => (
               <li key={area.slug}><LocalizedA href={'/service-areas/' + area.slug}

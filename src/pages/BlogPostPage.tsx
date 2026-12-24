@@ -266,8 +266,6 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
           />
         </div>
 
-        <p className="-mt-7 mb-8 text-xs text-slate-300">{post.imageAlt}</p>
-
         {/* Article Body Content */}
         <div className="space-y-8 text-slate-200 leading-relaxed text-base sm:text-lg">
           {post.content.map((section, idx) => (

@@ -24,23 +24,18 @@ export function RecentJobDetailPage({ slug, onNavigate }: RouteProps) {
       <SEOHead title={title + ' | Pro Locksmith Tech'} description={description} canonicalPath={detailPath} />
       <Breadcrumbs trail={[[isSpanish ? 'Trabajos recientes' : 'Recent Jobs', recentJobsPath], [title, detailPath]]} />
       <header className="max-w-4xl space-y-3">
-        <p className="text-sm font-semibold uppercase tracking-wide text-amber-300">{isSpanish ? 'Una foto de nuestro trabajo' : 'A photo from our work'}</p>
         <h1 className="font-heading text-3xl font-bold text-white sm:text-5xl">{title}</h1>
       </header>
-      <section aria-labelledby="job-overview" className="grid items-start gap-6 lg:grid-cols-2">
+      <section aria-label={photo.label[lang]} className="grid items-start gap-6 lg:grid-cols-2">
         <figure className="plt-paper overflow-hidden rounded-xl border">
           <img src={photoSource(photo.stem)} srcSet={photoSources(photo.stem)}
             sizes="(min-width: 1152px) 540px, (min-width: 1024px) 47vw, calc(100vw - 42px)"
             width={720} height={480} alt={photo.alt[lang]} fetchPriority="high" decoding="async" className="aspect-[3/2] w-full object-cover" />
-          <figcaption className="px-4 py-3 text-sm text-slate-300">{photo.label[lang]}</figcaption>
         </figure>
         <div className="space-y-4">
-          <h2 id="job-overview" className="font-heading text-2xl font-bold">
-            {isSpanish ? 'Qué muestra la foto y cómo se realiza este trabajo' : 'What the photo shows and how this work is done'}
-          </h2>
           {details.paragraphs.map(paragraph => <p key={paragraph} className="text-base leading-7 text-slate-200">{paragraph}</p>)}
           <LocalizedA href={photo.servicePath} className="plt-text-link inline-flex min-h-11 items-center">
-            {isSpanish ? 'Ver el servicio relacionado' : 'Explore the related service'}
+            {isSpanish ? 'Ver servicio' : 'View service'}
           </LocalizedA>
         </div>
       </section>
@@ -56,8 +51,7 @@ export function RecentJobDetailPage({ slug, onNavigate }: RouteProps) {
         </dl>
       </section>
       <section aria-labelledby="job-related-photos" className="space-y-4">
-        <h2 id="job-related-photos" className="font-heading text-2xl font-bold">{isSpanish ? 'Más fotos de trabajos similares' : 'More photos of similar work'}</h2>
-        <p className="text-slate-300">{isSpanish ? 'Estas fotos muestran otros ejemplos del mismo tipo de servicio.' : 'These photos show other examples of similar work.'}</p>
+        <h2 id="job-related-photos" className="font-heading text-2xl font-bold">{isSpanish ? 'Otros trabajos' : 'Related jobs'}</h2>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {related.map(item => {
             const image = <img src={photoSource(item.stem)} srcSet={photoSources(item.stem)}

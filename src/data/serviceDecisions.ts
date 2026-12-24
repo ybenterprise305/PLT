@@ -56,7 +56,7 @@ export const decisions: Record<string, Record<'en' | 'es', Decision> | undefined
   },
   "residential-locksmith": {
     "en": {
-      "name": "Residential Locksmith for Home Entry Doors",
+      "name": "Residential Locksmith Services",
       "shortDescription": "Moving in or sorting out several house keys? Plan access for your front, side and garage entry doors with a mobile residential locksmith.",
       "heading": "Which doors should share a key?",
       "fullDescription": "A side entrance used by a caregiver may need its own key. For doors the family uses together, a locksmith can check whether the cylinders will accept one common key.",
@@ -64,7 +64,7 @@ export const decisions: Record<string, Record<'en' | 'es', Decision> | undefined
       "card": "Organize who can open each entrance at home."
     },
     "es": {
-      "name": "Cerrajero residencial para accesos a su vivienda",
+      "name": "Cerrajero para su hogar",
       "shortDescription": "Al mudarse, revise quién tiene acceso por la entrada principal, la puerta lateral y la que comunica el garaje con la casa.",
       "heading": "¿Le conviene usar una sola llave?",
       "fullDescription": "Tal vez prefiera darle a quien cuida la casa acceso solo por una puerta. Para las demás, podemos revisar si los cilindros son compatibles con una misma llave.",
@@ -110,15 +110,15 @@ export const decisions: Record<string, Record<'en' | 'es', Decision> | undefined
   },
   "lock-replacement": {
     "en": {
-      "name": "Door Lock Replacement for Existing Hardware",
+      "name": "Door Lock Replacement",
       "shortDescription": "Replace a worn or damaged lock using the openings already in your door. Check the fit of a new handle or deadbolt before buying hardware.",
-      "heading": "Will the new lock cover the old footprint?",
+      "heading": "Will the new lock fit my door?",
       "fullDescription": "A smaller trim plate can leave old screw holes exposed. The distance from the door edge to the center of the lock also determines whether the new latch will reach.",
       "tip": "Photograph both sides and the door edge with a ruler in view. Compare the measurements with the new lock’s template or call us for help choosing a fit.",
       "card": "Fit new hardware in an existing opening."
     },
     "es": {
-      "name": "Cambio de cerraduras existentes",
+      "name": "Cambio de cerraduras",
       "shortDescription": "Para sustituir una cerradura desgastada o dañada, revisamos si el modelo nuevo se adapta a las perforaciones de la puerta.",
       "heading": "¿La placa nueva cubre las marcas anteriores?",
       "fullDescription": "Una base más pequeña puede dejar visibles los agujeros de los tornillos. También importa la distancia entre el canto de la puerta y el centro de la cerradura.",
@@ -128,7 +128,7 @@ export const decisions: Record<string, Record<'en' | 'es', Decision> | undefined
   },
   "lock-rekeying": {
     "en": {
-      "name": "Lock Rekeying to Retire Old Keys",
+      "name": "Rekeying Your Door Locks",
       "shortDescription": "Keep working locks and change which keys open them. Ask about rekeying after a move, a lost house key or a tenant change.",
       "heading": "Which copies should stop working?",
       "fullDescription": "Rekeying changes the combination inside a compatible cylinder. Every copy of the previous key loses access to that cylinder, but any untouched door may still accept it.",
@@ -146,15 +146,15 @@ export const decisions: Record<string, Record<'en' | 'es', Decision> | undefined
   },
   "key-duplication": {
     "en": {
-      "name": "Key Duplication from a Working Original",
+      "name": "Key Duplication",
       "shortDescription": "Have a working key and need a spare? We check the original for wear and confirm whether a vehicle copy also needs a programmed chip.",
-      "heading": "Which key makes the best pattern?",
+      "heading": "Which key should I bring for a copy?",
       "fullDescription": "A copy can reproduce worn edges. If one key slides in smoothly and the other needs a wiggle, bring the smoother one. A car key cut to match may still need electronic pairing.",
       "tip": "Test the spare while the original is nearby but outside the car’s detection range. Check door access and starting separately. Call us if the copy only opens the door.",
       "card": "Make an extra key while you still have one that works."
     },
     "es": {
-      "name": "Duplicado de llaves con una copia funcional",
+      "name": "Duplicado de llaves",
       "shortDescription": "¿Tiene una llave que funciona y quiere otra? Revisamos el desgaste del original y si la copia para su auto también requiere programar un chip.",
       "heading": "¿Qué llave conviene copiar?",
       "fullDescription": "Una copia puede heredar las imperfecciones de una llave gastada. Entre dos ejemplares, elija el que gira sin tener que moverlo de lado a lado.",

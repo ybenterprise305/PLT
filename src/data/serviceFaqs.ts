@@ -11,7 +11,7 @@ const serviceFaqs: Record<string, ServiceFaq[]> = {
   'residential-locksmith': [
     {question:'What types of home locks can a mobile locksmith service?',answer:'Residential locksmith services include house lockouts, lock installation, repairs, replacement and rekeying. The right approach depends on the door, hardware and existing lock condition.'},
     {question:'Should I rekey my locks after moving into a home?',answer:'Rekeying can be a practical option when existing locks are in good condition and compatible. It changes which keys operate the locks without necessarily replacing all the hardware.'},
-    {question:'Can a locksmith come to my location?',answer:'Yes. Our equipped locksmiths come directly to your location throughout South Florida, with same-day and emergency service available.'}
+    {question:'Can I keep my front door hardware?',answer:'Often, yes. If the handle works and the cylinder accepts a new key combination, we can usually leave the trim in place.'},
   ],
   'commercial-locksmith': [
     {question:'Can you service locks at a storefront or office?',answer:'Pro Locksmith Tech offers mobile commercial locksmith services, including supported door locks, hardware and lock changes. Call to discuss the type of door and service required.'},
@@ -41,12 +41,12 @@ const serviceFaqs: Record<string, ServiceFaq[]> = {
   'key-duplication': [
     {question:'Can a locksmith copy a vehicle key?',answer:'Many conventional and compatible electronic vehicle keys can be duplicated, but some require special programming. Availability depends on the key and vehicle system.'},
     {question:'Can all types of keys be duplicated?',answer:'Not every key can be duplicated with the same equipment. Restricted or specialized designs and electronic systems may have additional requirements. Call with the type of key you need.'},
-    {question:'Can a locksmith come to my location?',answer:'Yes. Our equipped locksmiths come directly to your location throughout South Florida, with same-day and emergency service available.'}
+    {question:'Can you copy a key that sticks?',answer:'A copy can repeat the same wear. Bring the key that turns most smoothly. If every copy sticks in one door, have the lock checked first.'},
   ],
   'key-replacement': [
-    {question:'What if I lost my only car key?',answer:'A mobile automotive locksmith may be able to create and program a compatible replacement without the original. The options vary by vehicle model, year and security system.'},
+    {question:'What if I lost my only car key?',answer:'We can make a new key for many vehicles without the original. Before arranging a tow, call with the year, make and model so we can check whether we can cut and program yours where you parked.'},
     {question:'Is a replacement key always the same as a duplicate?',answer:'A duplicate copies an existing key. Replacement may involve identifying the correct key type, cutting it and, for some vehicles, programming an electronic chip or remote.'},
-    {question:'Can a new key be made at my location?',answer:'Many replacement key services can be performed on-site by mobile locksmiths. Call Pro Locksmith Tech to confirm your key type and service availability.'}
+    {question:'How do I check that the new key works?',answer:'Try the door lock and start the engine with the new key. If you have another fob, keep it out of range during the test so you know which one the car recognizes.'}
   ],
   'lock-installation': [
     {question:'Can you install a new deadbolt?',answer:'Pro Locksmith Tech provides mobile lock and deadbolt installation for supported door hardware. The best fit depends on the door material, existing openings and lock type.'},
@@ -61,7 +61,7 @@ const serviceFaqs: Record<string, ServiceFaq[]> = {
   'emergency-locksmith-service': [
     {question:'What locksmith emergencies can you help with?',answer:'Common locksmith emergencies include car and home lockouts, lost keys, broken keys and malfunctioning locks. Pro Locksmith Tech offers mobile locksmith services across its South Florida coverage area.'},
     {question:'Is your locksmith service available in the evening?',answer:'Yes. Pro Locksmith Tech accepts locksmith service calls Sunday–Thursday, 6:45 a.m.–11:30 p.m.; Friday, 6:45 a.m.–4 p.m.; Saturday closed (local time; same schedule on holidays). Call to confirm current availability at your location.'},
-    {question:'Can a locksmith come to my location?',answer:'Yes. Our equipped locksmiths come directly to your location throughout South Florida, with same-day and emergency service available.'}
+    {question:'What should I check before booking a door repair?',answer:'With the door open, try the bolt once without forcing it. Tell us if it moves freely when open but catches when closed. That can point to a problem with alignment.'},
   ]
 };
 export function getServiceFaqs(slug: string): ServiceFaq[] { return serviceFaqs[slug] || serviceFaqs['emergency-locksmith-service']; }

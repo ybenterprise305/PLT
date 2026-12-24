@@ -179,8 +179,8 @@ export const SERVICES_DATA: LocksmithService[] = [
     shortDescription: 'Change internal lock pins so old keys no longer work, saving you the cost of replacing full hardware.',
     fullDescription: 'Lock rekeying is the smart, cost-effective way to secure your premises without the expense of purchasing brand-new locksets. Our mobile locksmiths remove the existing cylinder, replace the internal bottom pins to match a new cut key code, and ensure all previous keys are instantly rendered useless. We can also "key alike" multiple locks on your property so one single key opens your front, back, garage, and side doors.',
     features: [
-      'Rendering all old, lost, or unaccounted-for keys obsolete',
-      'Keying multiple doors alike to operate with a single master key',
+      'Changing a lock so the old keys no longer work',
+      'Setting up compatible locks so one key opens several doors',
       'Preserves original decorative handlesets and lock exteriors',
       'Immediate delivery of new freshly cut brass keys',
       'Affordable alternative to full hardware replacement'
@@ -235,8 +235,8 @@ export const SERVICES_DATA: LocksmithService[] = [
     shortDescription: 'Cutting and generating brand-new keys from scratch when all original keys are completely lost.',
     fullDescription: 'Lost your last key? Call Pro Locksmith Tech for mobile key replacement. We carry a wide range of car keys and fobs and bring cutting and programming equipment to the vehicle. We also make compatible replacement keys for supported home and business locks. Call for same-day options.',
     features: [
-      'Key generation from scratch with zero working original keys present',
-      'Automotive key origination by code or lock cylinder decoding',
+      'Making a replacement key without the original',
+      'Cutting a key to match the vehicle’s locks',
       'Transponder chip programming to match vehicle immobilizer',
       'Smart fob replacement and proximity remote sync',
       'Residential and commercial key generation from lock cylinder inspection'
@@ -263,7 +263,7 @@ export const SERVICES_DATA: LocksmithService[] = [
     shortDescription: 'Fresh lock installations on wooden, metal, fiberglass, and composite doors across South Florida.',
     fullDescription: 'Need a deadbolt added to a door that only has a handle latch? Installing security locks on a door without pre-drilled holes requires exact precision. If holes are misaligned by even 1/16th of an inch, the lock will bind, wear out rapidly, and compromise door strength. Pro Locksmith Tech uses professional door boring jigs and mortise chiseling tools to ensure immaculate alignment and factory-tight security.',
     features: [
-      'Fresh hole boring and deadbolt installation on non-prepped doors',
+      'Fitting a deadbolt on a door that has never had one',
       'Mortise lock installation for classic & custom wood doors',
       'Smart lock hardware retrofitting and setup',
       'Double cylinder deadbolt installation for glass-pane doors',

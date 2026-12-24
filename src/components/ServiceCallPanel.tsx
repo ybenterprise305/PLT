@@ -10,8 +10,8 @@ const SERVICE_CONVERSION_PROMISES: Record<string, { en: string; es: string }> = 
     es: '¿No puede abrir su auto, perdió las llaves o tiene problemas con el control? Llevamos nuestro equipo de cerrajería hasta su vehículo.',
   },
   'key-replacement': {
-    en: 'Lost your only car key? We cut and program compatible replacements at your vehicle, often without a dealership visit.',
-    es: '¿Perdió la única llave de su auto? Cortamos y programamos reemplazos compatibles junto a su vehículo, sin necesidad de visitar el concesionario en muchos casos.',
+    en: 'We bring key-cutting and programming equipment to your car. Call to check whether we can make your key on site.',
+    es: 'Llevamos el equipo de corte y programación hasta su auto. Llame para confirmar si podemos hacer la llave en el lugar.',
   },
   'key-duplication': {
     en: 'Need a spare key? Our mobile technicians can cut compatible duplicates and program supported vehicle keys on site.',
@@ -69,11 +69,6 @@ export function ServiceCallPanel({ slug }: { slug: string }) {
           </h2>
           <p className="mt-3 max-w-3xl text-base leading-7 text-slate-200">
             {isSpanish ? message.es : message.en}
-          </p>
-          <p className="mt-3 text-sm leading-6 text-slate-300">
-            {isSpanish
-              ? 'Servicio móvil el mismo día y atención de emergencia de domingo a viernes en Miami-Dade, Broward y Palm Beach.'
-              : 'Same-day mobile service and Sunday–Friday emergency assistance across Miami-Dade, Broward and Palm Beach.'}
           </p>
         </div>
         <div className="flex flex-col gap-3">

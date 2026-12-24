@@ -1,7 +1,6 @@
 import { PhoneText } from '../components/WebsitePhone';
 import React, { useState } from 'react';
 import { 
-  HelpCircle, 
   Phone, 
   ChevronDown, 
   Truck, 
@@ -46,11 +45,6 @@ export function FAQPage({ onNavigate }: FAQPageProps) {
         {/* Header Hero */}
         <div className="bg-slate-950 border border-slate-800 rounded-3xl p-8 sm:p-12 relative overflow-hidden">
           <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold rounded-md uppercase tracking-wider">
-              <HelpCircle className="w-3.5 h-3.5" />
-              <span>{isSpanish ? 'Centro de Ayuda y Respuestas de Cerrajería Móvil' : 'Help Center & Mobile Service Answers'}</span>
-            </div>
-
             <h1 className="font-heading font-black text-3xl sm:text-5xl text-white tracking-tight leading-tight">
               {isSpanish ? 'Preguntas ' : 'Frequently Asked '}
               <span className="text-amber-400">{isSpanish ? 'Frecuentes' : 'Questions'}</span>
@@ -59,7 +53,7 @@ export function FAQPage({ onNavigate }: FAQPageProps) {
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
               {isSpanish 
                 ? 'Resolvemos problemas de llaves y cerraduras en su auto, casa o negocio. Llámenos durante el horario de atención para pedir un cerrajero móvil en el sur de Florida.'
-                : 'Get answers about on-site key and lock service at your car, home or business. Call our South Florida dispatch team any time for emergency or same-day help.'}
+                : 'Find out which vehicles we can help with, when to rekey a lock and how to arrange a mobile visit.'}
             </p>
 
             <div className="pt-2 flex flex-wrap gap-3">
@@ -165,8 +159,8 @@ export function FAQPage({ onNavigate }: FAQPageProps) {
               </h3>
               <p className="text-xs sm:text-sm text-slate-400 max-w-md mx-auto">
                 {isSpanish 
-                  ? '¿Tiene una pregunta específica sobre su cerradura o ubicación? Llame directamente a nuestra línea de despacho.'
-                  : 'Have a specific question about your lock, car key, or location? Give our direct dispatch line a call during dispatch hours.'}
+                  ? 'Si tiene dudas sobre una llave o cerradura, llámenos durante el horario de atención.'
+                  : 'For help with a specific key or lock, call during business hours.'}
               </p>
               <LocalizedA
                 href="tel:+17542616528"
