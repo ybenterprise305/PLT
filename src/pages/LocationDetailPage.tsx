@@ -1,3 +1,4 @@
+import { cityDecisions } from '../data/cityDecisions';
 import { getServiceImage } from '../assets/images/serviceImages';
 import { PhoneText } from '../components/WebsitePhone';
 import { Breadcrumbs } from '../components/Breadcrumbs';
@@ -30,14 +31,11 @@ export function LocationDetailPage({ slug, onNavigate }: RouteProps) {
   const keyPhoto = coralSprings ? getServiceImage('key-replacement') : undefined;
   const path = '/service-areas/' + slug;
   const title = es ? 'Cerrajero móvil en ' + place : 'Mobile locksmith in ' + place;
-  const intro = city
-    ? es
-      ? `Pro Locksmith Tech ofrece cerrajería móvil para autos, viviendas y negocios en ${place}. Vamos a su ubicación, con asistencia de emergencia de domingo a viernes.`
-      : `Pro Locksmith Tech comes to your vehicle, home or business in ${place}. Get help with keys, locks or an emergency lockout Sunday–Thursday, 6:45 a.m.–11:30 p.m.; Friday, 6:45 a.m.–4 p.m.; Saturday closed (local time; same schedule on holidays).`
-    : countyServiceContent[slug][language];
-  const description = city ? (es
-    ? `Cerrajería móvil en ${place} para autos, viviendas y negocios. Consulte por llaves de auto, cerraduras o aperturas de emergencia de domingo a viernes.`
-    : `Mobile locksmith service in ${place}, Florida. Get help with car keys, home and business locks, or emergency lockouts.`)
+  const decision = city ? cityDecisions[city.slug][language] : undefined;
+  const intro = decision?.intro ?? countyServiceContent[slug]?.[language];
+  const description = decision ? (es
+    ? `Cerrajero móvil en ${place}. Consulte sobre ${decision.topic}. Confirme disponibilidad por teléfono.`
+    : `Mobile locksmith in ${place}, FL. Get help with ${decision.topic}. Call to check availability.`)
     : (es
       ? `Encuentre localidades de ${place} con cerrajería móvil para autos, viviendas y negocios. Conozca los servicios móviles de Pro Locksmith Tech.`
       : `Browse the communities served in ${place} and find mobile locksmith help for cars, homes and businesses from Pro Locksmith Tech.`);
@@ -73,9 +71,17 @@ export function LocationDetailPage({ slug, onNavigate }: RouteProps) {
       <section className={panel} aria-labelledby="local-coverage-heading">
         <h1 id="local-coverage-heading" className="font-heading text-3xl font-bold tracking-tight text-white sm:text-5xl">{title}</h1>
         <p className="mt-4 max-w-3xl text-lg leading-8 text-slate-300">{intro}</p>
-        <p className="mt-3 max-w-3xl text-base leading-7 text-slate-300">
-          {es ? 'Llámenos y nuestro equipo le ayudará a coordinar el servicio en su ubicación.' : 'Call and our team will help you schedule mobile service at your location.'}
-        </p>
+        {decision ? (
+          <div className="mt-3 text-sm leading-6 text-slate-300">
+            <p>{es ? 'Domingo a jueves' : 'Sun–Thu'} <span className="whitespace-nowrap">6:45 AM–11:30 PM</span></p>
+            <p>{es ? 'Viernes' : 'Fri'} <span className="whitespace-nowrap">6:45 AM–4 PM</span> · <span className="whitespace-nowrap">{es ? 'Sábado cerrado' : 'Sat closed'}</span></p>
+            <p>{es ? 'Mismo horario en días festivos.' : 'Regular hours apply on holidays.'}</p>
+          </div>
+        ) : (
+          <p className="mt-3 max-w-3xl text-base leading-7 text-slate-300">
+            {es ? 'Llámenos y nuestro equipo le ayudará a coordinar el servicio en su ubicación.' : 'Call and our team will help you schedule mobile service at your location.'}
+          </p>
+        )}
         <LocalizedA href={TEL} onClick={() => trackPhoneClick({ ctaLocation: lead, pagePath: es ? '/es' + path : path })}
           className="mt-5 inline-flex min-h-12 items-center rounded-xl bg-amber-400 px-5 py-3 font-bold text-slate-950 hover:bg-amber-300">
           {es ? 'Llame al ' : 'Call '}<PhoneText />
@@ -87,6 +93,11 @@ export function LocationDetailPage({ slug, onNavigate }: RouteProps) {
           {es ? 'Kendall es una comunidad no incorporada del condado de Miami-Dade.' : 'Kendall is an unincorporated community in Miami-Dade County.'}
         </p>
       )}
+
+      {decision?.question && <section className={panel + ' plt-paper'}>
+        <h2 className="font-heading text-2xl font-bold text-white">{decision.question}</h2>
+        <p className="mt-3 max-w-3xl leading-7 text-slate-300">{decision.answer}</p>
+      </section>}
 
       {help && <section className={panel + ' plt-paper' + (keyPhoto ? ' grid items-start gap-5 lg:grid-cols-[2fr_1fr]' : '')}>
         {keyPhoto ? <div>{helpContent}</div> : helpContent}

@@ -40,30 +40,15 @@ export const BLOG_POSTS: BlogPost[] = [
     imageAlt: 'Automotive key cutting machine used by Pro Locksmith Tech',
     readTime: '2 min read',
     slug: "can-locksmith-make-car-key-without-original",
-    title: "Replacing a car key without the original",
-    excerpt: "Lost every copy? Learn how Pro Locksmith Tech comes to your vehicle to cut and program a compatible replacement without the original.",
+    title: "Can you get a car key made without the original?",
+    excerpt: "Often, yes. With no original to copy, the next question is whether a provider supports your exact vehicle with every key missing.",
     dateModified: "2026-11-27",
-    metaDescription: "Lost every copy? Learn how Pro Locksmith Tech comes to your vehicle to cut and program a compatible replacement without the original.",
-    quickAnswer: "Yes, our mobile technicians can make a compatible replacement car key without the original for many vehicles. We can come to your car, cut the blade when needed, program the key and test it on site.",
+    metaDescription: "Often, yes. With no original to copy, the next question is whether a provider supports your exact vehicle with every key missing.",
+    quickAnswer: "Often, yes. With no original to copy, the next question is whether a provider supports your exact vehicle with every key missing.",
     content: [
-      {
-        heading: "How an all-keys-lost job differs from a spare",
-        paragraphs: [
-          "A spare starts with a working key. If every key is missing, our technician identifies the compatible replacement through the vehicle and its key system. Traditional blades, transponders and push-to-start remotes each have distinct requirements.",
-        ],
-      },
-      {
-        heading: "Why mobile replacement can save a trip",
-        paragraphs: [
-          "A mobile visit can eliminate a separate trip or tow. Cutting and programming are distinct parts of the job, and we can handle both at your vehicle when supported. That can save time and transport costs compared with taking the vehicle in.",
-        ],
-      },
-      {
-        heading: "What happens after you call",
-        paragraphs: [
-          "Call Pro Locksmith Tech to talk through your lost key. Our team can explain what the visit involves and arrange same-day service when available. We verify the replacement’s starting and remote functions with you after the work.",
-        ],
-      },
+      {"heading": "Describe how the car normally starts", "paragraphs": ["Picture the last time you drove. Did you turn a metal blade, insert a remote into a slot or press a start button? That distinction helps narrow down the equipment needed. Check the model year on registration paperwork rather than guessing from the purchase year."]},
+      {"heading": "Compare two routes before arranging transport", "paragraphs": ["Ask a mobile provider whether they can complete an all-keys-lost job at the parked vehicle. Ask the dealer whether the vehicle must be present and whether a key must be ordered. Compare travel, towing and programming together."]},
+      {"heading": "Decide what to do about the missing key", "paragraphs": ["If theft is a concern, ask which lost credentials can be removed from the vehicle’s memory. A mechanical blade may still fit the door even after its electronic authorization is removed. Discuss physical access separately before closing the job."]},
     ],
     sources: [["Ford owner manual: replacing a lost key or remote", "https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2134031&Uid=G2309772&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1405311&userMarket=USA&vFilteringEnabled=False&variantid=9379"], ["Toyota owner manual directory", "https://www.toyota.com/owners/warranty-owners-manuals"]],
     keywords: ["replacing a car key without the original"],
@@ -82,30 +67,15 @@ export const BLOG_POSTS: BlogPost[] = [
     imageAlt: 'Two Kia flip-key fobs held inside the vehicle',
     readTime: '2 min read',
     slug: "why-is-my-key-fob-not-working",
-    title: "Why a car key fob stops working",
-    excerpt: "Is your key fob losing range or failing to respond? Learn what can cause the problem and when mobile fob replacement can help.",
+    title: "Why did my key fob stop working?",
+    excerpt: "One dead button, reduced range and a completely silent remote give different clues. Start with the symptom you can reproduce.",
     dateModified: "2026-11-27",
-    metaDescription: "Is your key fob losing range or failing to respond? Learn what can cause the problem and when mobile fob replacement can help.",
-    quickAnswer: "If your fob has weak range, unresponsive buttons or a starting warning, we can help determine whether a battery, replacement or programming is the practical fix.",
+    metaDescription: "One dead button, reduced range and a completely silent remote give different clues. Start with the symptom you can reproduce.",
+    quickAnswer: "One dead button, reduced range and a completely silent remote give different clues. Start with the symptom you can reproduce.",
     content: [
-      {
-        heading: "Remote buttons and starting are separate",
-        paragraphs: [
-          "A fob can still start the vehicle even if the door buttons stop responding. Short range may point to a battery, while inconsistent buttons or physical damage may call for another part. Similar-looking remotes can use different electronics.",
-        ],
-      },
-      {
-        heading: "When a replacement makes sense",
-        paragraphs: [
-          "If the remote no longer works or the casing is damaged, Pro Locksmith Tech can assess compatibility at your vehicle. We carry a wide selection of remotes and smart keys and can discuss a repair or replacement based on the symptom.",
-        ],
-      },
-      {
-        heading: "On-site cutting and programming",
-        paragraphs: [
-          "Where supported, our mobile technician can cut the emergency blade, program the remote and test the functions you use. Call for same-day availability and keep the vehicle where it is while our team coordinates the visit.",
-        ],
-      },
+      {"heading": "Check for a single failed button", "paragraphs": ["Stand near the parked car and test lock and unlock separately with the key in your hand. If only one button fails while the others respond consistently, write down which one. Reprogramming may not correct a worn switch."]},
+      {"heading": "Change one variable at a time", "paragraphs": ["Remove the fob from a signal-blocking pouch and separate it from other electronics. Try again at the same distance. If it works outside the pouch, you may already have your answer. Compare with a second remote in the same spot if available."]},
+      {"heading": "If a fresh battery makes no difference", "paragraphs": ["Follow the manual for owner-replaceable cells. Stop if the case is damaged or the contacts show corrosion. If both remotes fail and the interior lights are also dim, ask about the vehicle battery before buying another fob."]},
     ],
     sources: [["Ford owner manual: replacing a lost key or remote", "https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2134031&Uid=G2309772&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1405311&userMarket=USA&vFilteringEnabled=False&variantid=9379"], ["Toyota owner manual directory", "https://www.toyota.com/owners/warranty-owners-manuals"]],
     keywords: ["why a car key fob stops working"],
@@ -124,30 +94,15 @@ export const BLOG_POSTS: BlogPost[] = [
     imageAlt: 'Automotive key cutting machine used by Pro Locksmith Tech',
     readTime: '2 min read',
     slug: "how-much-does-car-key-programming-cost",
-    title: "Car key programming cost factors",
-    excerpt: "The cost depends on whether you need a part, blade cutting, programming or diagnosis, and whether an existing key still works.",
+    title: "How to compare car key programming prices",
+    excerpt: "A programming-only price can leave out the most expensive part of the job. Compare two estimates for the same working result.",
     dateModified: "2026-11-27",
-    metaDescription: "The cost depends on whether you need a part, blade cutting, programming or diagnosis, and whether an existing key still works.",
-    quickAnswer: "The estimate depends on the part, blade cutting, programming and whether you want a spare or need to replace every missing key. Call us and we will explain what your service involves.",
+    metaDescription: "A programming-only price can leave out the most expensive part of the job. Compare two estimates for the same working result.",
+    quickAnswer: "A programming-only price can leave out the most expensive part of the job. Compare two estimates for the same working result.",
     content: [
-      {
-        heading: "The key and programming are separate parts",
-        paragraphs: [
-          "A conventional key may need only a cut, while a transponder or push-to-start remote can need both a compatible part and electronic programming. A replacement after every key is lost can take different work from duplicating a working key.",
-        ],
-      },
-      {
-        heading: "How on-site service helps",
-        paragraphs: [
-          "Pro Locksmith Tech can supply a wide selection of compatible keys and fobs and handle cutting and programming at your vehicle. That can save a separate trip or towing charge. The technician can confirm the work once the vehicle and key system are assessed.",
-        ],
-      },
-      {
-        heading: "Understand your estimate before work starts",
-        paragraphs: [
-          "Call us to talk through the problem. We can explain expected work and confirm changes before proceeding, including whether a blade, remote buttons or starting functions are part of the replacement. We accept convenient payment on site.",
-        ],
-      },
+      {"heading": "Write down what you already own", "paragraphs": ["List the vehicle, the number of keys you want working afterward and whether you are supplying a remote. A quote for adding a second key can change if no recognized key is available at the appointment."]},
+      {"heading": "Ask for a total at your location", "paragraphs": ["On separate lines write down the remote, any emergency blade, cutting, electronic pairing, mobile visit and applicable taxes. Mark each item included, extra or unknown. Leave an unknown blank instead of counting it as zero."]},
+      {"heading": "Price the unsuccessful case too", "paragraphs": ["If you bring an online purchase, ask what you would owe if it cannot be paired and whether a second trip costs extra. Check the return policy before opening the package. The lower programming fee can be the more expensive choice if the part is unusable."]},
     ],
     sources: [["Ford owner manual: replacing a lost key or remote", "https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2134031&Uid=G2309772&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1405311&userMarket=USA&vFilteringEnabled=False&variantid=9379"]],
     keywords: ["car key programming cost factors"],
@@ -166,30 +121,15 @@ export const BLOG_POSTS: BlogPost[] = [
     imageAlt: 'Locksmith handling a lock cylinder at the workbench',
     readTime: '2 min read',
     slug: "rekeying-vs-changing-locks-difference",
-    title: "Rekeying vs. replacing locks",
-    excerpt: "Rekeying changes which keys operate a compatible lock. Replacement changes the hardware and may be suitable when a lock is damaged or your access needs change.",
+    title: "Should you rekey a lock or replace it?",
+    excerpt: "If the only problem is who has a copy, a working cylinder may be worth keeping. A loose handle or damaged bolt changes the decision.",
     dateModified: "2026-11-27",
-    metaDescription: "Rekeying changes which keys operate a compatible lock. Replacement changes the hardware and may be suitable when a lock is damaged or your access needs change.",
-    quickAnswer: "Rekeying changes which key operates a compatible working lock. Replacement changes the hardware, which can help when a lock is worn, damaged or due for an upgrade.",
+    metaDescription: "If the only problem is who has a copy, a working cylinder may be worth keeping. A loose handle or damaged bolt changes the decision.",
+    quickAnswer: "If the only problem is who has a copy, a working cylinder may be worth keeping. A loose handle or damaged bolt changes the decision.",
     content: [
-      {
-        heading: "When rekeying makes sense",
-        paragraphs: [
-          "If the lock still works and you want to retire an old key, rekeying a compatible cylinder can restore key control without replacing all the hardware. Several compatible locks may be able to use a single key.",
-        ],
-      },
-      {
-        heading: "When new hardware helps",
-        paragraphs: [
-          "A worn cylinder, damaged handle or a door that will not latch can need repair or replacement. If you want a keypad or a different deadbolt, our technician can assess the existing door and discuss a suitable option.",
-        ],
-      },
-      {
-        heading: "Get an on-site recommendation",
-        paragraphs: [
-          "We come to homes, rentals and businesses across South Florida. Call Pro Locksmith Tech and our team can help arrange a mobile visit. The technician can check the affected locks and explain the solution that fits.",
-        ],
-      },
+      {"heading": "Name the outcome first", "paragraphs": ["Write down what you want to change. For example, “the previous tenant’s key should stop working” is an access issue. “The handle spins without pulling the latch” is a hardware issue. You may have both on the same door."]},
+      {"heading": "Decide what is worth keeping", "paragraphs": ["If you like the handle and the lock operates smoothly, ask whether the cylinder can be rekeyed or replaced separately. If you want a keypad or a different handle style, compare the complete hardware cost and the work to fit it."]},
+      {"heading": "Compare the finished key sets", "paragraphs": ["Two estimates may cover different numbers of cylinders. Count the knob and the deadbolt separately, then ask how many finished keys are included. If one key for several doors matters, confirm compatibility before ordering parts."]},
     ],
     sources: [["Schlage lock rekeying guidance", "https://schlage-res.zendesk.com/hc/en-us/articles/39886333039636-Can-I-Rekey-My-Schlage-Lock"]],
     keywords: ["rekeying vs. replacing locks"],
@@ -208,30 +148,15 @@ export const BLOG_POSTS: BlogPost[] = [
     imageAlt: 'Key-cutting machine and tools inside the mobile locksmith van',
     readTime: '2 min read',
     slug: "what-to-do-when-locked-out-of-car",
-    title: "What to do when locked out of your car",
-    excerpt: "Locked out of your car in South Florida? Pro Locksmith Tech comes to the vehicle for an opening or compatible replacement when the key is lost.",
+    title: "Locked your keys in the car? Check these options first",
+    excerpt: "For a routine lockout with everyone safely outside, check for an existing way back in before arranging a second service.",
     dateModified: "2026-11-27",
-    metaDescription: "Locked out of your car in South Florida? Pro Locksmith Tech comes to the vehicle for an opening or compatible replacement when the key is lost.",
-    quickAnswer: "Locked your keys in the car or lost them altogether? Call Pro Locksmith Tech for mobile help during dispatch hours. We can meet you where the car is parked.",
+    metaDescription: "For a routine lockout with everyone safely outside, check for an existing way back in before arranging a second service.",
+    quickAnswer: "For a routine lockout with everyone safely outside, check for an existing way back in before arranging a second service.",
     content: [
-      {
-        heading: "Get help for a routine car lockout",
-        paragraphs: [
-          "Our mobile technicians come to parking lots, garages and gated properties. If the keys are inside the vehicle, an opening may be enough. If a key is lost or broken, we can discuss on-site replacement so you can resume using the vehicle.",
-        ],
-      },
-      {
-        heading: "Opening a door and replacing a key are different jobs",
-        paragraphs: [
-          "We assess the vehicle and lock before choosing an approach. A lost transponder key or proximity fob may require a compatible replacement as well as programming. Our team can explain those options when you call.",
-        ],
-      },
-      {
-        heading: "Request mobile service at your car",
-        paragraphs: [
-          "Call Pro Locksmith Tech to arrange an opening or replacement key. We can check same-day availability and explain what the technician can do at the vehicle, including on-site key cutting and programming when supported.",
-        ],
-      },
+      {"heading": "Start with the doors you can reach safely", "paragraphs": ["If the car is parked away from traffic, try the normal handles once. Some vehicles unlock only the driver’s door on the first press. If you can see the keys in the trunk, mention that location when asking for help."]},
+      {"heading": "Check whether a ride or a benefit is faster", "paragraphs": ["Find out how soon a trusted person can bring a spare. If your insurance or vehicle plan includes lockout help, ask for the expected wait and any charge. Confirm whether a request is already active before booking another provider."]},
+      {"heading": "Avoid turning a lockout into a repair", "paragraphs": ["Leave the weather seals and window gap alone. Improvised wedges can deform the frame or damage wiring. If the keys are in a separate trunk, ask whether opening the passenger door will actually restore access on your model."]},
     ],
     keywords: ["what to do when locked out of your car"],
     relatedServices: [
@@ -249,30 +174,15 @@ export const BLOG_POSTS: BlogPost[] = [
     imageAlt: 'Locksmith handling a lock cylinder at the workbench',
     readTime: '2 min read',
     slug: "what-to-do-when-locked-out-of-house",
-    title: "What to do when locked out of your home",
-    excerpt: "Locked out of your house or apartment? Get mobile help opening the door, repairing a jammed lock or replacing a missing key.",
+    title: "Locked out of your house? Find the right way back in",
+    excerpt: "A forgotten key, a locked common entrance and a key that won’t turn need different solutions. Identify the barrier before paying for entry.",
     dateModified: "2026-11-27",
-    metaDescription: "Locked out of your house or apartment? Get mobile help opening the door, repairing a jammed lock or replacing a missing key.",
-    quickAnswer: "Call Pro Locksmith Tech if you are locked out of your house or apartment. We come directly to your location, with emergency service available Sunday–Thursday, 6:45 a.m.–11:30 p.m.; Friday, 6:45 a.m.–4 p.m.; Saturday closed (local time; same schedule on holidays).",
+    metaDescription: "A forgotten key, a locked common entrance and a key that won’t turn need different solutions. Identify the barrier before paying for entry.",
+    quickAnswer: "A forgotten key, a locked common entrance and a key that won’t turn need different solutions. Identify the barrier before paying for entry.",
     content: [
-      {
-        heading: "A mobile technician comes to your door",
-        paragraphs: [
-          "Whether your keys are inside, missing or no longer turn in the lock, call us for on-site help. We serve houses, apartments and gated communities and can coordinate a visit with you directly.",
-        ],
-      },
-      {
-        heading: "When opening alone is not enough",
-        paragraphs: [
-          "A jammed bolt, a binding cylinder or damage to the door may need more than an opening. Our technician can assess the lock and explain when a repair, rekey or replacement can restore normal everyday access.",
-        ],
-      },
-      {
-        heading: "Call now and our team handles the next steps",
-        paragraphs: [
-          "Our dispatch team can discuss technician availability and arrange service. We can answer your questions about the visit and explain payment options. When the lock is compatible and in good condition, rekeying may be an option after a key goes missing.",
-        ],
-      },
+      {"heading": "Identify which door is stopping you", "paragraphs": ["At an apartment building, a working unit key is little help if the lobby reader is down. Check for a posted management number or use the normal intercom. Building staff may be able to restore common access."]},
+      {"heading": "Try an authorized backup", "paragraphs": ["Call a household member or someone entrusted with a spare. If you already use an approved smart lock app, check its connection and try its normal unlock control. Avoid resetting the lock while outside because that may erase existing access."]},
+      {"heading": "When the key is in your hand", "paragraphs": ["Check the key label and look for a bent blade. If a known good key stops partway, leave it alone. Describe whether it enters fully, turns or spins without releasing the latch so the visit can address the actual fault."]},
     ],
     sources: [["Schlage lock rekeying guidance", "https://schlage-res.zendesk.com/hc/en-us/articles/39886333039636-Can-I-Rekey-My-Schlage-Lock"]],
     keywords: ["what to do when locked out of your home"],
@@ -291,30 +201,15 @@ export const BLOG_POSTS: BlogPost[] = [
     imageAlt: 'Automotive key cutting machine used by Pro Locksmith Tech',
     readTime: '2 min read',
     slug: "can-locksmith-program-push-to-start-key",
-    title: "Can a locksmith replace a push-to-start key?",
-    excerpt: "Some smart keys can be replaced on site. Support depends on the vehicle, the part and whether any working key is available.",
+    title: "Can a locksmith program a push-to-start fob?",
+    excerpt: "Many push-button vehicles support mobile pairing. Ask about the exact start system and the remote you plan to use before buying one.",
     dateModified: "2026-11-27",
-    metaDescription: "Some smart keys can be replaced on site. Support depends on the vehicle, the part and whether any working key is available.",
-    quickAnswer: "Yes, we program compatible push-to-start keys at the vehicle. Call Pro Locksmith Tech even if every working key is missing.",
+    metaDescription: "Many push-button vehicles support mobile pairing. Ask about the exact start system and the remote you plan to use before buying one.",
+    quickAnswer: "Many push-button vehicles support mobile pairing. Ask about the exact start system and the remote you plan to use before buying one.",
     content: [
-      {
-        heading: "What a smart key needs to do",
-        paragraphs: [
-          "A smart key can support starting, passive access, remote buttons and a mechanical emergency blade. Similar-looking remotes can use different components. Matching the functions and vehicle system is part of selecting the right replacement.",
-        ],
-      },
-      {
-        heading: "Programming where the vehicle is parked",
-        paragraphs: [
-          "Our mobile technicians work across vehicle makes and models and carry a wide selection of remotes. We can assess the starting system and explain compatible programming options, including replacement after every key is lost.",
-        ],
-      },
-      {
-        heading: "Test the replacement before the visit ends",
-        paragraphs: [
-          "The technician can check starting and the relevant remote functions with you after programming. Call us for help with an unresponsive remote, a spare smart key or a lost push-to-start key at your location.",
-        ],
-      },
+      {"heading": "List the features you want to keep", "paragraphs": ["Passive entry, push-button start, remote start and a powered liftgate are separate functions. Make a note of the ones your current remote actually operates. A replacement can start the car and still lack an option you rely on."]},
+      {"heading": "Tell the provider if the remote is used", "paragraphs": ["A previously paired fob may not be reusable on your vehicle. Ask whether the provider accepts customer-supplied parts and can verify the specific unit. Keep the packaging intact until that question is settled."]},
+      {"heading": "Verify each function independently", "paragraphs": ["Test the new fob with the original well away from the car. Try passive entry with the new remote in your pocket, then the buttons and the vehicle’s normal start procedure in a suitable location. Verify that retained remotes still work before leaving."]},
     ],
     sources: [["Ford owner manual: replacing a lost key or remote", "https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2134031&Uid=G2309772&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1405311&userMarket=USA&vFilteringEnabled=False&variantid=9379"], ["Toyota owner manual directory", "https://www.toyota.com/owners/warranty-owners-manuals"]],
     keywords: ["can a locksmith replace a push-to-start key?"],
@@ -333,30 +228,15 @@ export const BLOG_POSTS: BlogPost[] = [
     imageAlt: 'Locksmith handling a lock cylinder at the workbench',
     readTime: '2 min read',
     slug: "should-you-rekey-locks-after-moving",
-    title: "Rekeying locks after moving into a home",
-    excerpt: "Review the doors and keys you received after moving. Rekeying may help regain key control if the existing locks are compatible and in good condition.",
+    title: "Which locks should you rekey after moving in?",
+    excerpt: "Use the first walkthrough to find overlooked entrances and decide which old keys should stop working.",
     dateModified: "2026-11-27",
-    metaDescription: "Review the doors and keys you received after moving. Rekeying may help regain key control if the existing locks are compatible and in good condition.",
-    quickAnswer: "If your new home has compatible locks that work smoothly, rekeying can make old keys stop working and let you keep the existing hardware.",
+    metaDescription: "Use the first walkthrough to find overlooked entrances and decide which old keys should stop working.",
+    quickAnswer: "Use the first walkthrough to find overlooked entrances and decide which old keys should stop working.",
     content: [
-      {
-        heading: "Regain control of the keys",
-        paragraphs: [
-          "Rekeying changes which key operates a compatible cylinder. It is useful after a move, a rental turnover or when copies are unaccounted for. Where the hardware matches, one key may be able to operate several locks.",
-        ],
-      },
-      {
-        heading: "Decide which doors need hardware work",
-        paragraphs: [
-          "A sticking cylinder, loose bolt or door that will not close can need separate attention. Our technician can assess working locks for rekeying and explain when repair or replacement is the better fit.",
-        ],
-      },
-      {
-        heading: "Plan a mobile visit after a move",
-        paragraphs: [
-          "Call Pro Locksmith Tech for residential lock service on site. Our team can help coordinate the visit and discuss the doors and keys with you during service, including how to hand over any new keys.",
-        ],
-      },
+      {"heading": "Walk the perimeter in daylight", "paragraphs": ["Start at the front door and work around the property. Include a side gate, detached garage, patio door and any door between the garage and living space. Mark each as keyed, electronic or controlled by someone else."]},
+      {"heading": "Check who still needs access", "paragraphs": ["Separate the keys handed over at closing from those held by contractors or former occupants. If work continues after move-in, choose when temporary access should end. A final rekey after the last contractor visit may save a second change."]},
+      {"heading": "Finish the electronic handover", "paragraphs": ["Review garage remotes, keypad users and smart lock ownership using the manufacturer’s transfer procedure. Confirm your own access before removing old permissions. A physical rekey alone leaves separately managed codes unchanged."]},
     ],
     sources: [["Schlage lock rekeying guidance", "https://schlage-res.zendesk.com/hc/en-us/articles/39886333039636-Can-I-Rekey-My-Schlage-Lock"]],
     keywords: ["rekeying locks after moving into a home"],
@@ -375,30 +255,15 @@ export const BLOG_POSTS: BlogPost[] = [
     imageAlt: 'Key-cutting machine and tools inside the mobile locksmith van',
     readTime: '2 min read',
     slug: "why-wont-car-key-turn-in-ignition",
-    title: "Why a car key may not turn in the ignition",
-    excerpt: "Car key will not turn in the ignition? See how a mobile technician can assess a worn key, a binding cylinder or another ignition fault at the vehicle.",
+    title: "Car key won’t turn in the ignition? What to try while parked",
+    excerpt: "If the blade goes in but refuses to rotate, check the selector, steering lock and key condition before assuming the ignition needs replacement.",
     dateModified: "2026-11-27",
-    metaDescription: "Car key will not turn in the ignition? See how a mobile technician can assess a worn key, a binding cylinder or another ignition fault at the vehicle.",
-    quickAnswer: "Call Pro Locksmith Tech for a key that will not enter or turn, a stuck ignition lock or a key recognition problem. Our technicians can assess it at your location.",
+    metaDescription: "If the blade goes in but refuses to rotate, check the selector, steering lock and key condition before assuming the ignition needs replacement.",
+    quickAnswer: "If the blade goes in but refuses to rotate, check the selector, steering lock and key condition before assuming the ignition needs replacement.",
     content: [
-      {
-        heading: "Why an ignition key might stop turning",
-        paragraphs: [
-          "A worn blade, a binding cylinder or a fault in the ignition lock can produce similar symptoms. Applying extra force can break the blade and turn an intermittent problem into a stuck fragment.",
-        ],
-      },
-      {
-        heading: "Separate a lock problem from a starting symptom",
-        paragraphs: [
-          "A key that turns normally but will not start the car can point to electronics or a different system. We can assess whether a worn key, recognition issue or mechanical ignition lock is contributing to the problem.",
-        ],
-      },
-      {
-        heading: "Get ignition and key service where the car sits",
-        paragraphs: [
-          "Pro Locksmith Tech offers mobile automotive locksmith service. We can explain options for a worn key, lock repair or a compatible replacement before you decide how to proceed. Call to ask about same-day availability.",
-        ],
-      },
+      {"heading": "Check the vehicle’s normal starting position", "paragraphs": ["With the vehicle stationary and parking brake applied, confirm the selector shows Park on an automatic. If the display disagrees with the lever, stop and ask for vehicle assistance. Never force the selector or try to defeat an interlock."]},
+      {"heading": "Look at the blade in good light", "paragraphs": ["Compare it with a straight, known working spare on a flat surface. A twist, crack or severely rounded edge is a reason to retire that key. Keep pliers and spray products away from the ignition."]},
+      {"heading": "Know when the problem has changed", "paragraphs": ["If the key rotates normally and the engine cranks, you have a different symptom. Record the dashboard message and ask for starting-system diagnosis. If neither undamaged key will rotate, ask about the ignition cylinder."]},
     ],
     sources: [["Ford owner manual: replacing a lost key or remote", "https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2134031&Uid=G2309772&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1405311&userMarket=USA&vFilteringEnabled=False&variantid=9379"], ["Toyota owner manual directory", "https://www.toyota.com/owners/warranty-owners-manuals"]],
     keywords: ["why a car key may not turn in the ignition"],
@@ -417,30 +282,15 @@ export const BLOG_POSTS: BlogPost[] = [
     imageAlt: 'Workbench and tool drawers inside the mobile locksmith van',
     readTime: '2 min read',
     slug: "what-information-needed-before-calling-mobile-locksmith",
-    title: "How a mobile locksmith visit works",
-    excerpt: "Learn how Pro Locksmith Tech dispatches a mobile technician for openings, replacement keys and lock repairs at cars, homes and businesses.",
+    title: "What to tell a mobile locksmith on the phone",
+    excerpt: "A useful first call can be as short as a location, what stopped working and what you can still do. Use these examples if you’re unsure how to describe it.",
     dateModified: "2026-11-27",
-    metaDescription: "Learn how Pro Locksmith Tech dispatches a mobile technician for openings, replacement keys and lock repairs at cars, homes and businesses.",
-    quickAnswer: "Call Pro Locksmith Tech and our dispatch team will help identify the right service and arrange a technician at your location.",
+    metaDescription: "A useful first call can be as short as a location, what stopped working and what you can still do. Use these examples if you’re unsure how to describe it.",
+    quickAnswer: "A useful first call can be as short as a location, what stopped working and what you can still do. Use these examples if you’re unsure how to describe it.",
     content: [
-      {
-        heading: "Tell us what happened in your own words",
-        paragraphs: [
-          "A missing car key, locked door and latch that will not catch call for different work. Our team can help identify the right service without making you diagnose the lock yourself.",
-        ],
-      },
-      {
-        heading: "What you can expect during the call",
-        paragraphs: [
-          "We can discuss availability in your area and explain what the mobile visit may involve. Once a technician sees the vehicle or hardware, they can explain the options and the expected scope before work begins.",
-        ],
-      },
-      {
-        heading: "Convenient help at your location",
-        paragraphs: [
-          "Pro Locksmith Tech comes to homes, rental units, vehicles and businesses across our South Florida service area. Same-day and emergency service are available. We accept cash, cards and popular on-site payment methods.",
-        ],
-      },
+      {"heading": "For a car, describe the last working function", "paragraphs": ["Try “I’m in Margate with a 2019 sedan. The remote opens the door but the dash says the key isn’t detected.” Add the make and model if available. That tells the dispatcher more than asking for a new remote without describing the problem."]},
+      {"heading": "For a door, say which side you’re on", "paragraphs": ["“I’m inside my office and the bolt won’t extend” calls for different help than “I’m outside and left my key on the desk.” Mention building access restrictions without sharing alarm or entry codes."]},
+      {"heading": "Close the call with a read-back", "paragraphs": ["Confirm the meeting place, who is coming, the estimated arrival window and any charge for the visit. Ask what proof of authorization the provider accepts if your paperwork is inside. Keep sensitive documents off public posts."]},
     ],
     keywords: ["what to share when you call a locksmith"],
     relatedServices: [

@@ -1,3 +1,4 @@
+import { decisions } from '../data/serviceDecisions';
 import { CoralSpringsLink } from '../components/CoralSpringsLink';
 import { PhoneText } from '../components/WebsitePhone';
 import { ServiceCallPanel } from '../components/ServiceCallPanel';
@@ -73,16 +74,27 @@ export function ServiceDetailPage({ slug, onNavigate }: ServiceDetailPageProps) 
     );
   }
 
+  const pick = decisions[service.slug]?.[isSpanish ? "es" : "en"];
   const esData = SPANISH_SERVICES[service.slug];
-  const serviceName = isSpanish && esData ? esData.name : service.name;
-  const serviceBadge = isSpanish && esData ? esData.badge : (service.badge || service.category);
-  const serviceShortDesc = isSpanish && esData ? esData.shortDescription : service.shortDescription;
-  const serviceFullDesc = isSpanish && esData ? esData.fullDescription : service.fullDescription;
+  const serviceName = pick?.name ?? (service.slug === 'key-replacement'
+    ? (isSpanish ? 'Reemplazo de llaves de auto' : 'Car Key Replacement')
+    : (isSpanish && esData ? esData.name : service.name));
+  const serviceBadge = service.slug === 'key-replacement'
+    ? (isSpanish ? 'Servicio móvil' : 'Mobile service')
+    : (isSpanish && esData ? esData.badge : (service.badge || service.category));
+  const serviceShortDesc = pick?.shortDescription ?? (service.slug === 'key-replacement'
+    ? (isSpanish ? 'Para confirmar el servicio, díganos dónde está el auto, el año, la marca y el modelo, y si le queda una llave que arranca el motor.' : 'Tell us where the car is parked, its year, make and model, and whether you still have a key that starts it.')
+    : (isSpanish && esData ? esData.shortDescription : service.shortDescription));
+  const serviceFullDesc = pick?.fullDescription ?? (service.slug === 'key-replacement'
+    ? (isSpanish
+      ? 'Antes de pedir una grúa, llámenos para confirmar si podemos hacer la llave donde está el auto. El precio depende del tipo de llave, de si hay que cortarla o programarla y de si todavía tiene una que funciona. Si la llave quedó dentro del auto, avísenos. Tal vez solo necesite que abramos la puerta. También reemplazamos llaves de cerraduras compatibles para casas y negocios.'
+      : 'Before arranging a tow, call to check whether we can make a key where the car is parked. The cost depends on the key type, whether it needs cutting or programming, and whether you have a working key. If the key is locked inside, tell us. You may only need the door opened. We also replace keys for compatible home and business locks.')
+    : (isSpanish && esData ? esData.fullDescription : service.fullDescription));
   const serviceFeatures = isSpanish && esData ? esData.features : service.features;
 
   const serviceImage = getServiceImage(service.slug);
   const fobPhoto = service.slug === 'automotive-locksmith' ? getServiceImage('key-replacement') : null;
-  const searchMetadata = SERVICE_SEARCH_METADATA[service.slug];
+  const searchMetadata = pick ? { title: pick.name + ' | Pro Locksmith Tech', description: pick.shortDescription } : SERVICE_SEARCH_METADATA[service.slug];
 
   const trail: [string, string][] = [[t('nav.services'), '/services'], [serviceName, '/services/' + service.slug]];
 
@@ -134,10 +146,10 @@ export function ServiceDetailPage({ slug, onNavigate }: ServiceDetailPageProps) 
                 <LocalizedA
                   href="tel:+17542616528"
                   onClick={() => trackPhoneClick({ ctaLocation: 'service_detail_hero', pagePath: `/services/${service.slug}` })}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3.5 px-6 min-h-[48px] rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-400 text-slate-950 font-black text-sm uppercase tracking-wider shadow-lg transition-transform hover:scale-[1.02] cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3.5 px-2 sm:px-6 min-h-[48px] rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-400 text-slate-950 font-black text-sm uppercase tracking-wider shadow-lg transition-transform hover:scale-[1.02] cursor-pointer"
                 >
                   <Phone className="w-4 h-4 fill-current" />
-                  <span><PhoneText>{isSpanish ? 'Llamar Ahora: (754) 261-6528' : 'Call Now: +1 754-261-6528'}</PhoneText></span>
+                  <span><PhoneText>{isSpanish ? 'Llamar (754) 261-6528' : 'Call (754) 261-6528'}</PhoneText></span>
                 </LocalizedA>
 
                 
@@ -172,8 +184,9 @@ export function ServiceDetailPage({ slug, onNavigate }: ServiceDetailPageProps) 
         <ServiceTestimonials slug={service.slug} />
 
         <section className="plt-paper max-w-4xl mx-auto rounded-xl border p-6 sm:p-8">
-          <h2 className="font-heading text-xl sm:text-2xl font-bold text-white mb-3">{isSpanish ? 'Acerca de este servicio de cerrajería' : 'About This Locksmith Service'}</h2>
+          <h2 className="font-heading text-xl sm:text-2xl font-bold text-white mb-3">{pick?.heading ?? (isSpanish ? '¿Perdió la última llave?' : 'What if you lost the last key?')}</h2>
           <p className="text-base leading-8 text-slate-300">{serviceFullDesc}</p>
+          {pick && <p className="mt-4 text-base leading-8 text-slate-300">{pick.tip}</p>}
           <div className="mt-5 flex flex-wrap items-center gap-3 text-sm font-semibold text-amber-300">
             <span className="inline-flex items-center gap-1.5"><Clock className="h-4 w-4" />{isSpanish ? 'Servicio de domingo a viernes' : 'Service Sun–Fri'}</span>
             <span className="inline-flex items-center gap-1.5"><MapPin className="h-4 w-4" />{isSpanish ? 'Servicio en el sur de Florida' : 'South Florida service area'}</span>
@@ -242,17 +255,9 @@ export function ServiceDetailPage({ slug, onNavigate }: ServiceDetailPageProps) 
         {['automotive-locksmith', 'key-replacement', 'key-duplication', 'emergency-lockout-service', 'residential-locksmith', 'lock-rekeying'].includes(service.slug) && (
           <section className="rounded-2xl border border-slate-800 bg-slate-950 p-6 sm:p-8" aria-labelledby="mobile-service-options">
             <h2 id="mobile-service-options" className="font-heading text-2xl font-bold text-white">
-              {isSpanish ? 'Cómo podemos ayudarle en el lugar' : 'How We Can Help On Site'}
+              {pick?.name ?? 'Testing your replacement key'}
             </h2>
-            <p className="mt-3 max-w-3xl text-base leading-7 text-slate-300">
-              {['automotive-locksmith', 'key-replacement', 'key-duplication'].includes(service.slug)
-                ? (isSpanish
-                  ? 'Nuestros técnicos llevan llaves, controles y equipo de programación hasta su auto. Podemos cortar una copia o fabricar una llave de reemplazo compatible aunque no tenga ninguna.'
-                  : 'We bring a wide range of car keys, fobs and programming equipment to your vehicle. We can cut a spare or make a compatible replacement even when every key is lost.')
-                : (isSpanish
-                  ? 'Vamos hasta su puerta para aperturas, cambios de combinación y cerraduras dañadas. Un técnico puede revisar el problema en el lugar y explicarle sus opciones.'
-                  : 'We come to your door for lockouts, rekeying and damaged locks. A technician can assess the problem on site and explain your options.')}
-            </p>
+            {!pick && <p className="mt-3 text-base leading-7 text-slate-300">Before the visit ends, check that the new key opens the door and starts the engine. For a remote, test the lock and unlock buttons too.</p>}
             {fobPhoto && (
               <img src={fobPhoto.src} srcSet={fobPhoto.srcSet} sizes="(min-width: 640px) 480px, calc(100vw - 96px)"
                 width={480} height={320} className="mt-5 h-auto w-full max-w-[480px] rounded-xl"
@@ -354,7 +359,7 @@ export function ServiceDetailPage({ slug, onNavigate }: ServiceDetailPageProps) 
             {isSpanish ? 'Explorar Otros Servicios de Cerrajería' : 'Explore Other Locksmith Services'}
           </h3>
           <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3">
-            {SERVICES_DATA.filter(s => s.id !== service.id).slice(0, 8).map(other => {
+            {SERVICES_DATA.filter(s => s.id !== service.id).sort((a,b) => Number(b.category === service.category) - Number(a.category === service.category)).slice(0, 3).map(other => {
               const otherDisplayName = isSpanish 
                 ? (SPANISH_SERVICES[other.slug]?.name || other.name)
                 : other.name;

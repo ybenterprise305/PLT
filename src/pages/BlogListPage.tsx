@@ -1,3 +1,4 @@
+import { articleCards } from '../data/articleCards';
 import { PhoneText } from '../components/WebsitePhone';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import React, { useState } from 'react';
@@ -130,7 +131,7 @@ export function BlogListPage({ onNavigate }: BlogListPageProps) {
                   </h2>
 
                   <p className="text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-3">
-                    {post.excerpt}
+                    {articleCards['/blog/' + post.slug] ?? post.excerpt}
                   </p>
                 </div>
               </LocalizedA>

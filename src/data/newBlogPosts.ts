@@ -5,36 +5,21 @@ export const NEW_BLOG_POSTS: BlogPost[] = [
   {
     id: 'garage-locksmith',
     slug: 'mobile-locksmith-parking-garage-condo-south-florida',
-    title: 'Calling a Mobile Locksmith to a Parking Garage',
-    excerpt: 'Mobile car lockout, key and fob help at condos, hotels and parking garages in South Florida.',
+    title: "How to meet a mobile locksmith in a parking garage",
+    excerpt: "A garage can have three different addresses for the lobby, parking entrance and loading dock. Here’s how to pick a meeting point that works.",
     category: 'Emergency',
     date: 'November 26, 2026',
-    readTime: '3 min read',
+    readTime: "2 min read",
     author: 'Pro Locksmith Tech',
     image: locksmithVanImg,
     imageAlt: 'Key-cutting machine and tools inside the mobile locksmith van',
-    metaDescription: 'Locked out in a South Florida garage? Pro Locksmith Tech comes to your vehicle for lockouts, key replacement and fob programming.',
+    metaDescription: "A garage can have three different addresses for the lobby, parking entrance and loading dock. Here’s how to pick a meeting point that works.",
     keywords: ['mobile locksmith parking garage', 'condo car lockout', 'South Florida roadside locksmith'],
-    quickAnswer: "We can come to your vehicle in a condo, hotel or public garage. Call Pro Locksmith Tech for a lockout, lost key or fob that stopped working.",
+    quickAnswer: "A garage can have three different addresses for the lobby, parking entrance and loading dock. Here’s how to pick a meeting point that works.",
     content: [
-      {
-        heading: "Mobile locksmiths come to the garage",
-        paragraphs: [
-          "Our mobile team can help at garages, hotels, condos and other South Florida properties. Call us and our dispatch team can coordinate the visit so you can stay near your vehicle.",
-        ],
-      },
-      {
-        heading: "Opening the car or making a key",
-        paragraphs: [
-          "A key locked inside may only need vehicle entry. A lost or broken key can require a compatible new key, a cut blade and programming. We can explain which service can return the car to normal use.",
-        ],
-      },
-      {
-        heading: "On-site help in South Florida",
-        paragraphs: [
-          "From Brickell to downtown Boca Raton, our technicians can meet you where you are. Call Pro Locksmith Tech to ask about same-day service, including on-site key cutting and fob programming.",
-        ],
-      },
+      {"heading": "Trace the route a visitor would take", "paragraphs": ["Read the sign at the vehicle entrance or ask the front desk which ramp admits visitors. A resident gate may require a pass even if the map sends everyone there. Find out whether staff need to add a visitor to the entry list."]},
+      {"heading": "Give the level a second marker", "paragraphs": ["Try a description like “visitor ramp off the west driveway, blue level 3, row C by the north elevator.” If the garage serves two towers, include the tower name. Numbered spaces can repeat in another building."]},
+      {"heading": "Check the posted clearance", "paragraphs": ["A sedan fitting under the entrance bar tells you little about a service van. Read the posted height from a safe spot and ask where a van can legally park if it cannot enter. Confirm whether the equipment needed for your job can reach the vehicle."]},
     ],
     relatedServices: [{ name: 'Vehicle lockouts and keys', slug: 'automotive-locksmith' }],
     relatedAreas: [{ name: 'Brickell', path: '/service-areas/miami/brickell' }, { name: 'Downtown Boca Raton', path: '/service-areas/boca-raton/downtown-boca-raton' }],
@@ -42,36 +27,21 @@ export const NEW_BLOG_POSTS: BlogPost[] = [
   {
     id: 'replace-spare-fob',
     slug: 'spare-car-key-vs-all-keys-lost',
-    title: 'Making a Spare Car Key vs. Replacing All Lost Keys',
-    excerpt: 'How mobile service handles spare keys and replacements when every key is missing.',
+    title: "Do you need a spare car key or a replacement from scratch?",
+    excerpt: "Sort the keys you have by what they actually do. A worn backup that still starts the car can change the job you need.",
     category: 'Automotive',
     date: 'November 26, 2026',
-    readTime: '3 min read',
+    readTime: "2 min read",
     author: 'Pro Locksmith Tech',
     image: carKeyProgImg,
     imageAlt: 'Two Kia flip-key fobs held inside the vehicle',
-    metaDescription: 'Compare spare car keys and lost car key replacement. Get same-day key cutting and fob programming at your vehicle in South Florida.',
+    metaDescription: "Sort the keys you have by what they actually do. A worn backup that still starts the car can change the job you need.",
     keywords: ['spare car key', 'all car keys lost', 'mobile car key programming Broward'],
-    quickAnswer: "We can make a spare or create a compatible replacement after every key is lost. Our technicians come to your vehicle for cutting and programming.",
+    quickAnswer: "Sort the keys you have by what they actually do. A worn backup that still starts the car can change the job you need.",
     content: [
-      {
-        heading: "What changes when no working key remains",
-        paragraphs: [
-          "A spare begins with a key that works. If all keys are missing, the technician identifies a compatible part through the car and its key system. A blade, electronic chip and proximity remote can require different work.",
-        ],
-      },
-      {
-        heading: "If the missing key was stolen",
-        paragraphs: [
-          "Some vehicles let a technician remove a missing electronic key from the active list during authorized service. We can explain whether your vehicle supports that option and what it changes.",
-        ],
-      },
-      {
-        heading: "Get cutting, programming and testing on site",
-        paragraphs: [
-          "Our technicians carry a wide selection of keys and fobs. We can cut a compatible blade, program it if needed and test starting and remote functions. Call to arrange mobile service across South Florida.",
-        ],
-      },
+      {"heading": "Make a three-column list", "paragraphs": ["Label each key A or B with removable tape. On paper, give each one a row for door access, remote buttons and engine recognition. Mark anything you haven’t tested as unknown. A dead remote battery can make a useful key look worthless."]},
+      {"heading": "Count working starts", "paragraphs": ["If one key reliably starts the vehicle, ask for a spare while that key is available. If both remotes unlock the doors but neither is recognized for starting, explain that symptom before ordering another key. The vehicle may need diagnosis."]},
+      {"heading": "Choose where the spare will live", "paragraphs": ["A backup on the same ring disappears with the original. Pick a separate, secure place accessible to someone you trust. If two people share the car, agree on how the backup gets returned after a trip."]},
     ],
     relatedServices: [{ name: 'Car key replacement', slug: 'key-replacement' }, { name: 'Key duplication', slug: 'key-duplication' }],
     relatedAreas: [{ name: 'Coral Springs', path: '/service-areas/coral-springs' }, { name: 'Boca Raton', path: '/service-areas/boca-raton' }],
@@ -79,36 +49,21 @@ export const NEW_BLOG_POSTS: BlogPost[] = [
   {
     id: 'storefront-door-trouble',
     slug: 'storefront-door-will-not-latch-or-lock',
-    title: 'What to Check When a Storefront Door Will Not Lock',
-    excerpt: 'See how we assess a door, latch, closer or cylinder during mobile commercial locksmith service.',
+    title: "Storefront won’t lock at closing time? What to check",
+    excerpt: "Find out whether the entrance stays open, fails to latch or won’t take the key. Each observation helps the closing manager decide whom to contact.",
     category: 'Commercial',
     date: 'November 26, 2026',
-    readTime: '3 min read',
+    readTime: "2 min read",
     author: 'Pro Locksmith Tech',
     image: techRekeyingImg,
     imageAlt: 'Locksmith handling a lock cylinder at the workbench',
-    metaDescription: 'Storefront door will not latch or lock? See how a mobile commercial locksmith can assess the latch, lock, closer and door alignment on site.',
+    metaDescription: "Find out whether the entrance stays open, fails to latch or won’t take the key. Each observation helps the closing manager decide whom to contact.",
     keywords: ['storefront door will not lock', 'commercial door lock repair', 'mobile commercial locksmith South Florida'],
-    quickAnswer: "If your business door will not latch or lock, call Pro Locksmith Tech. An on-site assessment can clarify whether the cylinder, latch, closer or alignment needs attention.",
+    quickAnswer: "Find out whether the entrance stays open, fails to latch or won’t take the key. Each observation helps the closing manager decide whom to contact.",
     content: [
-      {
-        heading: "Why the door might fail to lock",
-        paragraphs: [
-          "The closer moves the door, the latch holds it shut and the cylinder accepts the key. Wear or misalignment can produce similar symptoms. A door that bounces open may need a different service from one that closes but will not lock.",
-        ],
-      },
-      {
-        heading: "Commercial door service at your location",
-        paragraphs: [
-          "Our mobile locksmiths assess mechanical hardware and discuss repairs or compatible replacements. We can help coordinate the visit and explain which components are involved, including doors with specialized exit hardware.",
-        ],
-      },
-      {
-        heading: "Keep the business operating",
-        paragraphs: [
-          "An on-site assessment can help avoid replacing working parts. Call Pro Locksmith Tech for an unreliable latch, damaged cylinder or lock that stopped turning. We can discuss urgent availability and what repair may involve.",
-        ],
-      },
+      {"heading": "Watch one normal closing cycle", "paragraphs": ["From a clear position, watch the last few inches of travel. Does the door slow to a stop, bounce back or reach the frame and then drift open? Note which panel moves on a pair of doors. Keep fingers away from the gap."]},
+      {"heading": "Compare the last successful close", "paragraphs": ["Ask the previous shift when the door last secured normally. A new floor mat, a delivery or strong wind can explain a sudden change. Note if it happens only while a second entrance is open. Leave closer adjustments to a technician."]},
+      {"heading": "Hand off an unsecured entrance", "paragraphs": ["Tell the manager exactly which entrance failed and whether people can still exit normally. Follow the site’s security procedure if it cannot be secured. Never tie doors together or block an exit. Ask for commercial door help if the fault persists."]},
     ],
     relatedServices: [{ name: 'Commercial locksmith service', slug: 'commercial-locksmith' }, { name: 'Lock repair', slug: 'lock-repair' }],
     relatedAreas: [{ name: 'Miracle Mile', path: '/service-areas/coral-gables/miracle-mile' }, { name: 'Pineapple Grove Arts District', path: '/service-areas/delray-beach/pineapple-grove-arts-district' }],
@@ -116,36 +71,21 @@ export const NEW_BLOG_POSTS: BlogPost[] = [
   {
     id: 'condo-lock-change',
     slug: 'condo-lock-change-south-florida-checklist',
-    title: 'Changing a Condo Door Lock in South Florida',
-    excerpt: 'On-site rekeying and lock replacement options for South Florida condo doors.',
+    title: "Changing a condo lock in South Florida",
+    excerpt: "Before ordering a lock for a condo unit, check what the association controls and how a visiting technician will get upstairs.",
     category: 'Residential',
     date: 'November 26, 2026',
-    readTime: '3 min read',
+    readTime: "2 min read",
     author: 'Pro Locksmith Tech',
     image: keyMachineImg,
     imageAlt: 'Automotive key cutting machine used by Pro Locksmith Tech',
-    metaDescription: 'Compare condo lock replacement and rekeying. Pro Locksmith Tech offers mobile locksmith service at South Florida condos and apartments.',
+    metaDescription: "Before ordering a lock for a condo unit, check what the association controls and how a visiting technician will get upstairs.",
     keywords: ['condo lock change', 'rekey condo door', 'South Florida condo locksmith'],
-    quickAnswer: "Call us for condo door lock service. We come to the property and can explain when a compatible working lock can be rekeyed or when it makes sense to replace the hardware.",
+    quickAnswer: "Before ordering a lock for a condo unit, check what the association controls and how a visiting technician will get upstairs.",
     content: [
-      {
-        heading: "Rekeying a working condo door lock",
-        paragraphs: [
-          "When the lock works correctly and you only need old keys to stop opening it, a rekey can keep the lock in service. This can be practical after a move, rental turnover or missing key.",
-        ],
-      },
-      {
-        heading: "When installation or repair can help",
-        paragraphs: [
-          "A loose handle, stuck cylinder or damaged lock can require a different solution. We can assess the door and discuss a compatible replacement, such as a new deadbolt or keypad lock.",
-        ],
-      },
-      {
-        heading: "Mobile service for condos and apartments",
-        paragraphs: [
-          "Our technician comes to your property, including buildings with controlled access. Our team can help coordinate the visit and any requirements that apply to the door during service. Call for same-day availability.",
-        ],
-      },
+      {"heading": "Separate the unit from common areas", "paragraphs": ["Put the unit key, building fob and parking credential on your list as separate items. The association may manage the last two electronically. A new cylinder on your unit won’t cancel a missing building credential."]},
+      {"heading": "Ask for the exact hardware rule", "paragraphs": ["Request the approved finish, model restrictions and any requirement for management access in writing. If the door bears a rating label, mention it before choosing hardware. Wait for approval before drilling or making other changes."]},
+      {"heading": "Book the building as well as the visit", "paragraphs": ["Ask about contractor hours, visitor registration and elevator reservations. Check whether a certificate or advance paperwork is required before booking. Keep the approval with the final work description so a future manager can see what changed."]},
     ],
     relatedServices: [{ name: 'Residential locksmith service', slug: 'residential-locksmith' }, { name: 'Lock rekeying', slug: 'lock-rekeying' }],
     relatedAreas: [{ name: 'Williams Island', path: '/service-areas/aventura/williams-island' }, { name: 'North Beach', path: '/service-areas/miami-beach/north-beach' }],
