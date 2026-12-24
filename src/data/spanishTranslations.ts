@@ -28,11 +28,11 @@ export const SPANISH_SERVICES: Record<string, SpanishServiceTranslation> = {
     name: 'Cerrajería Residencial',
     badge: 'Seguridad del Hogar',
     categoryName: 'Residencial',
-    shortDescription: 'Servicios integrales para el hogar: cambio de combinación (cambio de combinación), cerrojos de alta seguridad y cerraduras inteligentes.',
-    fullDescription: 'La seguridad de su familia es nuestra máxima prioridad. Pro Locksmith Tech brinda servicios dedicados de cerrajería residencial para casas, casas adosadas, condominios y apartamentos en el Sur de la Florida. Desde cambiar la combinación de sus cerraduras al mudarse hasta instalar cerrojos de uso pesado y teclados electrónicos, nuestras camionetas móviles cuentan con herrajes resistente al clima húmedo y al salitre de la costa de Florida.',
+    shortDescription: 'Cambiamos la combinación de cerraduras, instalamos cerrojos y revisamos cerraduras inteligentes.',
+    fullDescription: 'Si acaba de mudarse, podemos revisar qué cerraduras conviene conservar y cuáles necesitan reparación. También comprobamos si las puertas pueden usar una misma llave.',
     features: [
       'Instalación de cerrojos y manijas de seguridad',
-      'Cambio de combinación (cambio de combinación) de toda la casa',
+      'Cambio de combinación en las puertas de su casa',
       'Cerraduras inteligentes y teclados digitales',
       'Seguros para puertas corredizas de patio y ventanas',
       'Reemplazo de cerraduras de buzón y copias de llaves'
@@ -71,12 +71,12 @@ export const SPANISH_SERVICES: Record<string, SpanishServiceTranslation> = {
     badge: 'Despacho Rápido',
     categoryName: 'Automotriz',
     shortDescription: 'Apertura rápida y segura de vehículos sin rayar la pintura, los vidrios ni dañar las gomas.',
-    fullDescription: 'Dejar las llaves adentro del carro puede ocurrirle a cualquiera. Pro Locksmith Tech utiliza cuñas de aire profesionales y herramientas de alcance largo especializadas que ingresan suavemente por el marco de la puerta para accionar el seguro sin doblar el metal ni romper empaques.',
+    fullDescription: 'Si dejó las llaves dentro del auto, díganos la marca, el modelo y el año. Si están en el maletero, avísenos antes de la visita porque el acceso depende del vehículo.',
     features: [
       'Llame para confirmar la disponibilidad de un técnico',
       'Se priorizan técnicas no destructivas cuando sea posible; no se garantiza la ausencia de daños',
       'Apertura de maleteros bloqueados',
-      'Compatible con marcas americanas, asiáticas y europeas',
+      'Revisión del tipo de cierre según el modelo',
       'Servicio disponible de domingo a viernes durante el horario de atención'
     ]
   },
@@ -211,7 +211,7 @@ export const SPANISH_SERVICES: Record<string, SpanishServiceTranslation> = {
   'key-replacement': {
     name: 'Reemplazo de Llaves', badge: 'Llaves de Reemplazo', categoryName: 'Automotriz',
     shortDescription: 'Ayuda cuando pierde, rompe o necesita reemplazar una llave.',
-    fullDescription: 'Si perdió una llave o necesita una nueva, ofrecemos soluciones de reemplazo para llaves compatibles de vehículos y cerraduras. Llámenos para confirmar las opciones disponibles.',
+    fullDescription: 'Una llave puede abrir la puerta del auto y aun así necesitar un chip programado para arrancar. Pregunte si el precio incluye el corte, la programación y la prueba del control.',
     features: ['Llaves de reemplazo', 'Corte de llaves', 'Llaves de autos compatibles', 'Servicio en su ubicación']
   },
   'lock-installation': {
@@ -246,38 +246,38 @@ export const SPANISH_COUNTIES: Record<string, { name: string; overview: string }
 export const SPANISH_FAQS = [
   {
     id: 'es-faq-1',
-    question: '¿Ofrecen servicio de cerrajería móvil en el Sur de la Florida?',
-    answer: 'Sí. Desde el año 2000, Pro Locksmith Tech ofrece cerrajería automotriz, residencial y comercial de domingo a viernes durante el horario de atención en Miami-Dade, Broward y Palm Beach.'
+    question: '¿El cerrajero viene hasta donde estoy?',
+    answer: 'Sí. Trabajamos en el lugar donde está su auto, en su casa o en su negocio. Al llamar, indique la ciudad para confirmar la cobertura.'
   },
   {
     id: 'es-faq-2',
-    question: '¿Qué tan rápido puede llegar un cerrajero móvil a mi ubicación?',
-    answer: 'El tiempo de llegada estimado puede ser de 15 a 25 minutos*, pero no está garantizado y varía según la ubicación, el tráfico y la disponibilidad de técnicos. Como nuestras camionetas patrullan activamente las carreteras y avenidas principales del Sur de la Florida, despachamos la unidad más cercana a sus coordenadas al llamar al (754) 261-6528.'
+    question: '¿Cuánto tarda en llegar un cerrajero?',
+    answer: 'El tiempo de llegada depende del tráfico y de dónde esté el técnico disponible. Con la dirección o el cruce de calles más cercano podemos darle un tiempo aproximado.'
   },
   {
     id: 'es-faq-3',
-    question: '¿Qué debo hacer si dejé las llaves adentro de mi auto?',
-    answer: 'Si se quedó afuera de su vehículo, llame a Pro Locksmith Tech al (754) 261-6528 para despacho inmediato. Evite alambres u objetos caseros que doblan marcos y dañan sellos de goma. Llegamos con cuñas de aire profesionales y herramientas de alcance largo para abrir su auto o maletero sin rayones.'
+    question: '¿Qué hago si dejé las llaves dentro del auto?',
+    answer: 'Si tiene una copia cerca, vea si alguien puede acercársela. También puede consultar si su seguro incluye asistencia en carretera. Evite introducir alambres por la ventana porque pueden dañar los sellos y el cableado.'
   },
   {
     id: 'es-faq-4',
-    question: '¿Pueden cortar llaves nuevas y programar controles  en el lugar?',
-    answer: 'Sí. Nuestras unidades móviles cuentan con duplicadoras láser CNC computarizadas y escáneres diagnósticos OBD-II. Elaboramos llaves de auto nuevas, programamos chips transponder y configuramos llaves inteligentes de botón de arranque por botón en el acto para marcas americanas, asiáticas y europeas, incluso habiendo perdido todas las copias.'
+    question: '¿Pueden hacer una llave de auto en el lugar?',
+    answer: 'En vehículos compatibles podemos cortar la llave y programar el control. Para verificarlo, necesitamos el año, la marca y el modelo. Díganos también si le queda una llave que arranque el motor.'
   },
   {
     id: 'es-faq-5',
-    question: '¿Cuál es la diferencia entre cambio de combinación (cambio de combinación) y cambio de cerraduras?',
-    answer: 'El cambio de combinación ajusta una cerradura compatible para que funcione con una llave nueva. Si la cerradura está dañada, desgastada o no es adecuada para la puerta, puede ser mejor reemplazar los herrajes.'
+    question: '¿Cuándo conviene cambiar la combinación en vez de reemplazar la cerradura?',
+    answer: 'Si la cerradura funciona bien y quiere que las llaves anteriores dejen de abrir, suele bastar con cambiar la combinación. Si el mecanismo se traba incluso con la puerta abierta, conviene revisarlo antes de decidir.'
   },
   {
     id: 'es-faq-6',
-    question: '¿Ofrecen cerraduras comerciales y sistemas de llave maestra para negocios?',
-    answer: 'Sí. Pro Locksmith Tech provee cerrajería comercial para locales, oficinas y almacenes en el Sur de la Florida. Instalamos cerraduras de embutir Adams Rite, cerrojos comerciales ANSI Grado 1, cambio de combinación, barras antipánico y sistemas de llave maestra para controlar múltiples accesos con una sola llave.'
+    question: '¿Cómo funciona una llave maestra en un negocio?',
+    answer: 'Un empleado puede tener acceso solo a su oficina, mientras que el encargado puede abrir varias oficinas con una llave maestra. Antes de elegir el sistema, haga una lista de las puertas que debe poder abrir cada persona.'
   },
   {
     id: 'es-faq-7',
-    question: '¿Qué áreas del Sur de la Florida atienden?',
-    answer: 'Atendemos todo el corredor tri-condal del Sur de la Florida con centro de despacho en Coral Springs, cubriendo el Condado de Broward (Fort Lauderdale, Pompano Beach, Hollywood, Pembroke Pines), Palm Beach (Boca Raton, Delray Beach, West Palm Beach) y Miami-Dade (Miami, Hialeah, Doral). Vamos a donde usted esté.'
+    question: '¿En qué ciudades trabajan?',
+    answer: 'Salimos de Coral Springs y atendemos zonas de Broward, Palm Beach y Miami-Dade. Si está en Parkland, Margate, Coconut Creek o Boca Ratón, por ejemplo, podemos confirmar la disponibilidad para su dirección al llamar.'
   },
   {
     id: 'es-faq-8',
@@ -286,8 +286,8 @@ export const SPANISH_FAQS = [
   },
   {
     id: 'es-faq-9',
-    question: '¿Cómo solicito un cerrajero móvil de emergencia?',
-    answer: 'Para solicitar auxilio móvil inmediato, llame directamente a nuestra línea de despacho al +1 (754) 261-6528 o envíe un mensaje de texto con su dirección o ubicación GPS. Hablará directamente con un técnico en servicio sin grabaciones automáticas ni demoras.'
+    question: '¿Cómo pido ayuda si me quedé afuera?',
+    answer: 'Llame al (754) 261-6528 durante el horario de atención. Indique dónde está y si necesita abrir un auto, una vivienda o un local. Si su identificación quedó adentro, pregunte cómo puede acreditar que tiene permiso para entrar.'
   },
   ...ADDITIONAL_SPANISH_FAQS,
 ];

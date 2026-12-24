@@ -51,7 +51,6 @@ function NeighborhoodContent({ city, county, area }: Props) {
       <div className="rounded-2xl border border-slate-800 bg-slate-950 p-6 sm:p-8">
         <h1 className="font-heading text-3xl font-bold text-white sm:text-4xl">Mobile locksmith service in {area.name}</h1>
         <p className="mt-4 text-lg leading-8 text-slate-300">{area.situation}</p>
-        <p className="mt-3 text-sm text-slate-300">Call to confirm availability in {area.name}.</p>
         <LocalizedA href="tel:+17542616528" onClick={() => trackPhoneClick({ ctaLocation: 'neighborhood_call', pagePath: path })}
           className="mt-5 inline-flex min-h-12 items-center rounded-xl bg-amber-400 px-5 py-3 font-bold text-slate-950 hover:bg-amber-300">
           <PhoneText>Call (754) 261-6528</PhoneText>
@@ -63,7 +62,6 @@ function NeighborhoodContent({ city, county, area }: Props) {
         <p className="leading-7 text-slate-300"><LocalizedA href={`/services/${area.service}`} className="text-amber-300 underline">{serviceLabels[area.service]}</LocalizedA></p>
       </section>
       {guide && <p><LocalizedA href={guide[1]} className="text-amber-300 underline">{guide[0]}</LocalizedA></p>}
-      <p className="text-sm leading-6 text-slate-300">{area.localContext}</p>
       <p><LocalizedA href={`/service-areas/${city.slug}`} className="text-amber-300 underline">See all {city.name} service information</LocalizedA></p>
     </article>
   );

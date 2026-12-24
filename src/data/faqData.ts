@@ -12,7 +12,7 @@ export const FAQ_DATA: FAQItem[] = [
     id: 'mobile-locksmith-service',
     category: 'mobile',
     question: 'Do you provide mobile locksmith service in South Florida?',
-    answer: 'Yes. Pro Locksmith Tech provides on-site automotive, residential and commercial locksmith service throughout Miami-Dade, Broward and Palm Beach counties. Our equipped technicians offer same-day and emergency service.'
+    answer: 'Yes. We bring our tools to your vehicle, home or business. You don’t need to take the lock off your door or bring your car to a shop.'
   },
   {
     id: 'how-fast-arrival',
@@ -24,13 +24,13 @@ export const FAQ_DATA: FAQItem[] = [
     id: 'car-lockout-help',
     category: 'automotive',
     question: 'What should I do if I am locked out of my car in South Florida?',
-    answer: 'Call (754) 261-6528 to request a car locksmith at your location. We offer emergency lockout assistance and same-day car key replacement.'
+    answer: 'If you’re safe, check whether someone can bring a spare or your roadside plan includes entry. If the keys are in the trunk, mention that when you call. Opening the driver’s door doesn’t always release the trunk.'
   },
   {
     id: 'car-key-programming',
     category: 'automotive',
     question: 'Can you make replacement car keys and program key fobs on-site?',
-    answer: 'Yes. We carry a wide selection of car keys, transponder keys, remotes, smart keys and key fobs for same-day cutting and programming at your vehicle. Call to request service.'
+    answer: 'For many vehicles, yes. The year, make, model and type of ignition help us check compatibility. If you bought a fob online, tell us before booking so we can check whether it can be paired.'
   },
   {
     id: 'rekeying-vs-replacement',
@@ -42,13 +42,13 @@ export const FAQ_DATA: FAQItem[] = [
     id: 'commercial-master-keys',
     category: 'commercial',
     question: 'Do you provide commercial lock hardware and master key systems?',
-    answer: 'Yes. Pro Locksmith Tech provides commercial locksmith solutions for storefronts, offices, and facilities across South Florida. Our commercial services include high-security Adams Rite mortise lock replacement, ANSI Grade 1 deadbolts, commercial rekeying, panic exit crash bar repair, and customized master key system design to give managers tiered property access with a single key.'
+    answer: 'Yes. We work on office and storefront locks. A master key system can let a manager open several doors while employees keep access to their own rooms.'
   },
   {
     id: 'areas-served',
     category: 'general',
     question: 'What areas in South Florida do you serve?',
-    answer: 'We provide mobile service in parts of Broward County (Fort Lauderdale, Pompano Beach, Hollywood, Pembroke Pines), Palm Beach County (Boca Raton, Delray Beach, West Palm Beach), and Miami-Dade County (Miami, Hialeah, Doral, Miami Beach). Our technicians travel directly to you.'
+    answer: 'We’re based in Coral Springs and serve nearby communities including Parkland, Margate, Coconut Creek and Boca Raton. Call to check coverage for other parts of Broward, Palm Beach and Miami-Dade.'
   },
   {
     id: 'service-24-7',
@@ -59,8 +59,8 @@ export const FAQ_DATA: FAQItem[] = [
   {
     id: 'how-to-request',
     category: 'general',
-    question: 'How do I request an immediate mobile locksmith?',
-    answer: 'To request immediate mobile service, call our direct dispatch phone line at +1 (754) 261-6528 to request help. Our team can discuss availability and service options and connect you with a mobile technician.'
+    question: 'How do I arrange a mobile visit?',
+    answer: 'Call (754) 261-6528 during business hours. Tell us where you are and which door or vehicle you need help with. We can then check availability and explain what proof of access you’ll need.'
   },
   ...ADDITIONAL_FAQS,
 ];

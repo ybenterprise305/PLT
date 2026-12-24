@@ -3,11 +3,11 @@ export const cityDecisions: Record<string, { en: Decision; es: Decision }> = {
   "coral-springs": {
     "en": {
       "topic": "car keys that unlock but won’t start the engine",
-      "intro": "In Ramblewood or Cypress Run, a key that opens the door but won’t start the car calls for a different visit than a lockout. Does a second key start it?"
+      "intro": "If your key opens the car but the engine won’t start, try a spare by itself. If it works, we can check the first key where you’re parked in Coral Springs."
     },
     "es": {
       "topic": "llaves que abren el auto pero no arrancan el motor",
-      "intro": "En Ramblewood o Cypress Run, ¿la llave abre el auto pero no arranca el motor? Si otra llave sí funciona, podemos revisar la primera antes de sugerir un reemplazo."
+      "intro": "Si la llave abre el auto pero el motor no arranca, pruebe la copia sin tener la otra llave cerca. Si la copia funciona, podemos revisar la primera donde esté su auto en Coral Springs."
     }
   },
   "margate": {
@@ -23,11 +23,11 @@ export const cityDecisions: Record<string, { en: Decision; es: Decision }> = {
   "coconut-creek": {
     "en": {
       "topic": "a sticking handle or jammed cylinder",
-      "intro": "At a Regency Lakes or Winston Park home, notice whether the handle moves normally when the door sticks. A stiff handle and a key that won’t turn point to different repairs."
+      "intro": "Does the handle stick even when the door is open? That detail helps us decide whether to check the hardware or the fit of the door during a visit in Coconut Creek."
     },
     "es": {
       "topic": "manijas atascadas y cilindros que no giran",
-      "intro": "Si se atasca la puerta de su casa en Regency Lakes o Winston Park, ¿se mueve la manija? Conviene distinguir entre una manija dura y una llave que no gira en el cilindro."
+      "intro": "Si le cuesta bajar la manija, pruébela con la puerta abierta. Si así funciona bien, podemos revisar el ajuste de la puerta al llegar a su casa en Coconut Creek."
     }
   },
   "boca-raton": {

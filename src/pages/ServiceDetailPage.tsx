@@ -79,16 +79,13 @@ export function ServiceDetailPage({ slug, onNavigate }: ServiceDetailPageProps) 
   const serviceName = pick?.name ?? (service.slug === 'key-replacement'
     ? (isSpanish ? 'Reemplazo de llaves de auto' : 'Car Key Replacement')
     : (isSpanish && esData ? esData.name : service.name));
-  const serviceBadge = service.slug === 'key-replacement'
-    ? (isSpanish ? 'Servicio móvil' : 'Mobile service')
-    : (isSpanish && esData ? esData.badge : (service.badge || service.category));
   const serviceShortDesc = pick?.shortDescription ?? (service.slug === 'key-replacement'
     ? (isSpanish ? 'Para confirmar el servicio, díganos dónde está el auto, el año, la marca y el modelo, y si le queda una llave que arranca el motor.' : 'Tell us where the car is parked, its year, make and model, and whether you still have a key that starts it.')
     : (isSpanish && esData ? esData.shortDescription : service.shortDescription));
   const serviceFullDesc = pick?.fullDescription ?? (service.slug === 'key-replacement'
     ? (isSpanish
-      ? 'Antes de pedir una grúa, llámenos para confirmar si podemos hacer la llave donde está el auto. El precio depende del tipo de llave, de si hay que cortarla o programarla y de si todavía tiene una que funciona. Si la llave quedó dentro del auto, avísenos. Tal vez solo necesite que abramos la puerta. También reemplazamos llaves de cerraduras compatibles para casas y negocios.'
-      : 'Before arranging a tow, call to check whether we can make a key where the car is parked. The cost depends on the key type, whether it needs cutting or programming, and whether you have a working key. If the key is locked inside, tell us. You may only need the door opened. We also replace keys for compatible home and business locks.')
+      ? 'Una llave de metal puede abrir la puerta sin arrancar el motor. Para comparar precios, pregunte si el presupuesto incluye el corte, la programación del chip y la prueba del control. Si dejó la llave dentro del auto, tal vez solo necesite una apertura.'
+      : 'A metal blade may open the door even if the engine needs a programmed chip to start. Ask whether the quote covers cutting, programming and testing the remote. If you can see your key inside the car, you may only need help getting in.')
     : (isSpanish && esData ? esData.fullDescription : service.fullDescription));
   const serviceFeatures = isSpanish && esData ? esData.features : service.features;
 
@@ -122,15 +119,6 @@ export function ServiceDetailPage({ slug, onNavigate }: ServiceDetailPageProps) 
         <div className="bg-slate-950 border border-slate-800 rounded-3xl plt-hero-frame p-6 sm:p-10 relative overflow-hidden shadow-2xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
             <div className="lg:col-span-7 space-y-4">
-              <div className="flex items-center gap-3">
-                <span className="px-3 py-1 bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold rounded-md uppercase tracking-wider">
-                  {serviceBadge}
-                </span>
-                <span className="text-sm text-slate-400 leading-6">
-                  {isSpanish ? 'Despacho Móvil en el Sur de la Florida' : 'Mobile Dispatch Across South Florida'}
-                </span>
-              </div>
-
               <h1 className="font-heading font-black text-3xl sm:text-5xl text-white tracking-tight leading-tight">
                 {serviceName}
               </h1>
@@ -184,7 +172,7 @@ export function ServiceDetailPage({ slug, onNavigate }: ServiceDetailPageProps) 
         <ServiceTestimonials slug={service.slug} />
 
         <section className="plt-paper max-w-4xl mx-auto rounded-xl border p-6 sm:p-8">
-          <h2 className="font-heading text-xl sm:text-2xl font-bold text-white mb-3">{pick?.heading ?? (isSpanish ? '¿Perdió la última llave?' : 'What if you lost the last key?')}</h2>
+          <h2 className="font-heading text-xl sm:text-2xl font-bold text-white mb-3">{pick?.heading ?? (isSpanish ? '¿Qué incluye el reemplazo de la llave?' : 'What does a replacement key include?')}</h2>
           <p className="text-base leading-8 text-slate-300">{serviceFullDesc}</p>
           {pick && <p className="mt-4 text-base leading-8 text-slate-300">{pick.tip}</p>}
           <div className="mt-5 flex flex-wrap items-center gap-3 text-sm font-semibold text-amber-300">
@@ -202,14 +190,8 @@ export function ServiceDetailPage({ slug, onNavigate }: ServiceDetailPageProps) 
           <div className="bg-slate-950 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-4">
             <h3 className="font-heading font-bold text-xl text-white flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-amber-400" />
-              <span>{isSpanish ? 'Servicios Incluidos en su Ubicación' : 'On-Site Service Capabilities'}</span>
+              <span>{isSpanish ? 'Servicios Incluidos en su Ubicación' : 'What we can do on site'}</span>
             </h3>
-            <p className="text-xs text-slate-400">
-              {isSpanish 
-                ? 'Nuestros técnicos móviles realizan los siguientes trabajos directamente en su vehículo, domicilio o empresa:'
-                : `Services may include the following options, depending on your equipment and needs:`
-              }
-            </p>
             <ul className="space-y-3 text-base text-slate-300">
               {serviceFeatures.map((feat, i) => (
                 <li key={i} className="p-3 bg-slate-900 rounded-xl border border-slate-800/80 flex items-start gap-3">
@@ -224,14 +206,8 @@ export function ServiceDetailPage({ slug, onNavigate }: ServiceDetailPageProps) 
           <div className="bg-slate-950 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-4">
             <h3 className="font-heading font-bold text-xl text-white flex items-center gap-2">
               <Wrench className="w-5 h-5 text-amber-400" />
-              <span>{isSpanish ? 'Equipos y Métodos Profesionales' : 'Techniques & Equipment Used'}</span>
+              <span>{isSpanish ? 'Equipos y Métodos Profesionales' : 'Tools and methods'}</span>
             </h3>
-            <p className="text-xs text-slate-400">
-              {isSpanish
-                ? 'Nuestras unidades móviles cuentan con instrumental de alta tecnología para garantizar aperturas e instalaciones limpias:'
-                : 'Our mobile locksmiths use appropriate equipment for each service. Methods depend on the lock, key or vehicle:'
-              }
-            </p>
             <ul className="space-y-3 text-xs sm:text-sm text-slate-300">
               {service.techniquesAndTools.map((tool, i) => (
                 <li key={i} className="p-3 bg-slate-900 rounded-xl border border-slate-800/80 flex items-start gap-3">
@@ -334,12 +310,6 @@ export function ServiceDetailPage({ slug, onNavigate }: ServiceDetailPageProps) 
               : `Get ${service.name} at Your Location`
             }
           </h3>
-          <p className="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto">
-            {isSpanish
-              ? 'Llame a nuestra línea directa de despacho para enviar una camioneta taller a su ubicación en el Sur de la Florida.'
-              : 'Call our direct dispatch line to request a mobile locksmith van to your location in South Florida.'
-            }
-          </p>
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
             <LocalizedA
               href="tel:+17542616528"

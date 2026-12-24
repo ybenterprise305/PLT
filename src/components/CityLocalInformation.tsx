@@ -14,9 +14,8 @@ export function CityLocalInformation({ city, slug, spanish = false }: Props) {
   return (
     <section className="rounded-2xl border border-slate-800 bg-slate-950 p-6 sm:p-8">
       <h2 className="font-heading text-2xl font-bold text-white">
-        {spanish ? `Vecindarios y zonas de ${city}` : `Neighborhoods and local areas in ${city}`}
+        {spanish ? `Guías de los barrios de ${city} (en inglés)` : `Neighborhoods in ${city}`}
       </h2>
-      {spanish && <p className="mt-2 text-sm text-slate-300">Guías locales en inglés.</p>}
       <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {neighborhoods.map(area => (
           <li key={area.slug}>

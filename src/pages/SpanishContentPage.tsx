@@ -44,7 +44,7 @@ export function SpanishContentPage({ path }: Props) {
     ...SPANISH_SERVICES[service.slug],
     name: 'Reemplazo de llaves de auto',
     shortDescription: 'Díganos dónde está el auto, el año, la marca y el modelo, y si todavía tiene una llave que arranca el motor.',
-    fullDescription: 'Antes de pedir una grúa, llámenos para confirmar si podemos hacer la llave donde está el auto. El precio depende del tipo de llave, de si hay que cortarla o programarla y de si aún tiene una que funciona. Si dejó la llave dentro del auto, tal vez solo necesite que abramos la puerta. También reemplazamos llaves de cerraduras compatibles para casas y negocios.',
+    fullDescription: SPANISH_SERVICES['key-replacement'].fullDescription,
   } : service ? SPANISH_SERVICES[service.slug] : undefined;
   const fallback = service ? serviceFallbacks[service.slug] : undefined;
   const call = (location: string) => trackPhoneClick({ ctaLocation: location, pagePath: '/es' + path });
@@ -116,7 +116,7 @@ export function SpanishContentPage({ path }: Props) {
 
       {service && (
         <section className="plt-paper mx-auto my-4 max-w-6xl rounded-xl border px-5 py-7 sm:px-8">
-          <h2 className="mb-5 font-heading text-2xl font-bold">{pick?.heading ?? '¿Perdió la última llave del auto?'}</h2>
+          <h2 className="mb-5 font-heading text-2xl font-bold">{pick?.heading ?? '¿Qué incluye una llave de reemplazo?'}</h2>
           <p className="mb-6 max-w-3xl text-base leading-8 text-slate-300">{details?.fullDescription || desc}</p>
           {pick && <p className="mb-6 text-base leading-8">{pick.tip}</p>}
           {fobPhoto && (
@@ -166,9 +166,8 @@ export function SpanishContentPage({ path }: Props) {
 
       {(path === '/about' || path === '/contact') && (
         <section className="mx-auto max-w-4xl space-y-5 px-5 py-6">
-          <h2 className="font-heading text-2xl font-bold">Cerrajería móvil para su tranquilidad</h2>
-          <p className="text-base leading-8 text-slate-300">Ofrecemos servicios de cerrajería para vehículos, viviendas y comercios. Nuestro equipo se desplaza directamente a la ubicación del cliente. Estamos disponibles de domingo a jueves, de 6:45 a. m. a 11:30 p. m.; viernes, de 6:45 a. m. a 4 p. m.; sábado cerrado (hora local; mismo horario en días festivos).</p>
-          <p className="text-base leading-8 text-slate-300">Vamos hasta su vehículo, casa o negocio. Llámenos para pedir servicio el mismo día o atención de emergencia.</p>
+          <h2 className="font-heading text-2xl font-bold">{path === "/about" ? "Nuestro taller móvil" : "Horario de atención"}</h2>
+          <p className="text-base leading-8 text-slate-300">{path === "/about" ? "Llevamos la máquina de corte y el equipo de programación hasta el vehículo. Para una puerta, revisamos cómo encaja el pestillo en el marco antes de recomendar un cambio de cerradura." : "De domingo a jueves atendemos de 6:45 a. m. a 11:30 p. m. y los viernes de 6:45 a. m. a 4 p. m. Cerramos los sábados. El horario se mantiene en días festivos."}</p>
           {cta('spanish_company_call')}
         </section>
       )}
