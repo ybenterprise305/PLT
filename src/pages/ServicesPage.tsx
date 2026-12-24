@@ -1,3 +1,4 @@
+import { decisions } from '../data/serviceDecisions';
 import { PhoneText } from '../components/WebsitePhone';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { homeVan } from '../assets/images/vanImages';
@@ -119,7 +120,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
               {isSpanish ? 'Todos los 12 Servicios de Cerrajería' : 'All 12 Locksmith Services'}
             </h2>
             <p className="text-xs text-slate-400 mt-1">
-              {isSpanish ? 'Seleccione cualquier servicio para ver técnicas especializadas y herramientas.' : 'Select any service to view specialized techniques and tooling.'}
+              {isSpanish ? 'Seleccione cualquier servicio para ver técnicas especializadas y herramientas.' : 'Keys inside? Choose lockout service. Lost the last car key? Choose replacement. To retire old house keys, start with rekeying.'}
             </p>
           </div>
 
@@ -145,9 +146,9 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
           {filtered.map((srv) => {
             const srvImage = getServiceImage(srv.slug);
             const esTrans = SPANISH_SERVICES[srv.slug];
-            const name = (isSpanish && esTrans) ? esTrans.name : srv.name;
+            const name = decisions[srv.slug]?.[isSpanish ? 'es' : 'en'].name ?? ((isSpanish && esTrans) ? esTrans.name : srv.name);
             const badge = (isSpanish && esTrans) ? esTrans.badge : srv.badge;
-            const shortDesc = (isSpanish && esTrans) ? esTrans.shortDescription : srv.shortDescription;
+            const shortDesc = decisions[srv.slug]?.[isSpanish ? 'es' : 'en'].card ?? ((isSpanish && esTrans) ? esTrans.shortDescription : srv.shortDescription);
             const features = (isSpanish && esTrans) ? esTrans.features : srv.features;
 
             return (

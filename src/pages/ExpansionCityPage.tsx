@@ -1,3 +1,4 @@
+import { cityDecisions } from '../data/cityDecisions';
 import { Phone } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { LocalizedA } from '../components/LocalizedA';
@@ -13,13 +14,14 @@ export function ExpansionCityPage({ slug, path }: RouteProps) {
   const es = useLanguage().language === 'es';
   const city = expansionCities.find(entry => entry[0] === slug);
   if (!city) return null;
+  const decision = cityDecisions[slug][es ? 'es' : 'en'];
   const [, name, , enTitle, esTitle, enTip, esTip, service] = city;
 
   return (
     <div className="mx-auto max-w-5xl space-y-7 px-5 py-10 sm:py-14">
       <SEOHead title={es ? `Cerrajería móvil en ${name} | Pro Locksmith Tech` : `Mobile Locksmith in ${name} | Pro Locksmith Tech`}
-        description={es ? `Consulta la disponibilidad de cerrajería móvil en ${name}, Florida, y qué información ayuda al técnico a evaluar tu solicitud.`
-          : `Check mobile locksmith availability in ${name}, Florida, and see what details can help a technician assess your request.`}
+        description={es ? `Cerrajería móvil en ${name}. Consulta disponibilidad para tu ubicación y orientación sobre ${decision.topic}.`
+          : `Check mobile locksmith availability in ${name}, FL. Get guidance on ${decision.topic}.`}
         canonicalPath={path} />
       <Breadcrumbs trail={[[es ? 'Áreas de servicio' : 'Service areas', '/service-areas'], [name, path]]} />
       <section className="rounded-2xl border border-slate-800 bg-slate-950 p-6 sm:p-8">
@@ -27,12 +29,11 @@ export function ExpansionCityPage({ slug, path }: RouteProps) {
         <h1 className="mt-2 font-heading text-3xl font-bold tracking-tight text-white sm:text-5xl">
           {es ? `Cerrajería móvil en ${name}, Florida` : `Mobile locksmith in ${name}, Florida`}
         </h1>
-        <p className="mt-4 max-w-3xl text-lg leading-8 text-slate-300">{es
-          ? `Pro Locksmith Tech coordina servicio móvil en ${name} para autos, viviendas y negocios. Llámanos para confirmar la disponibilidad de un técnico según tu ubicación y el trabajo que necesites.`
-          : `Pro Locksmith Tech dispatches mobile technicians in ${name} for vehicles, homes and businesses. Call to confirm availability for your address and the locksmith service you need.`}</p>
+        <p className="mt-4 max-w-3xl text-lg leading-8 text-slate-300">{decision.intro}</p>
         <LocalizedA href={TEL} onClick={() => trackPhoneClick({ ctaLocation: 'expansion_city_check_availability', pagePath: es ? '/es' + path : path })}
-          className="mt-6 inline-flex min-h-12 flex-wrap items-center gap-2 rounded-xl bg-amber-400 px-5 py-3 font-bold text-slate-950 hover:bg-amber-300">
-          <Phone className="h-4 w-4" aria-hidden="true" />{es ? 'Consultar disponibilidad' : 'Check availability'} · <PhoneText />
+          className="mt-6 inline-flex min-h-12 flex-col items-center justify-center gap-1 sm:flex-row sm:gap-2 rounded-xl bg-amber-400 px-5 py-3 font-bold text-slate-950 hover:bg-amber-300">
+          <span className="inline-flex items-center gap-2"><Phone className="h-4 w-4" aria-hidden="true" />{es ? 'Consultar disponibilidad' : 'Check availability'}</span>
+          <span className="whitespace-nowrap"><PhoneText /></span>
         </LocalizedA>
       </section>
       <section className="plt-paper rounded-xl border p-6 sm:p-8">
@@ -45,8 +46,8 @@ export function ExpansionCityPage({ slug, path }: RouteProps) {
       <section className="plt-paper rounded-xl border p-6 sm:p-8">
         <h2 className="font-heading text-2xl font-bold text-white">{es ? 'Qué pasa al llamar' : 'What happens when you call'}</h2>
         <p className="mt-3 max-w-3xl leading-7 text-slate-300">{es
-          ? 'Comparte tu ubicación y el tipo de ayuda que necesitas. Si hay disponibilidad, el técnico confirma los detalles, qué trabajo puede realizar, el precio estimado y cuándo podría llegar.'
-          : 'Tell us where you are and what you need. If someone is available, the technician confirms the details, what can be done, the estimate and when they could arrive.'}</p>
+          ? 'Confirma si hay servicio para tu dirección en ' + name + ' y pide un presupuesto y una hora estimada de llegada antes de reservar.'
+          : 'Call to confirm coverage at your address in ' + name + ' and ask for an estimate and arrival window before booking.'}</p>
       </section>
       <LocalizedA href="/service-areas" className="inline-flex min-h-11 items-center font-semibold text-amber-300 underline">
         {es ? 'Ver todas las áreas de servicio' : 'See all Florida service areas'}

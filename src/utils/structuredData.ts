@@ -13,7 +13,7 @@ export const siteIdentity = {
       url: homeURL,
       telephone: PHONE_E164,
       logo: SITE + '/brand/pro-locksmith-tech-512.png',
-      description: `Serving South Florida since ${SERVICE_SINCE}, ${BUSINESS_NAME} provides mobile automotive, residential and commercial locksmith services Sunday–Thursday, 6:45 a.m.–11:30 p.m.; Friday, 6:45 a.m.–4 p.m.; Saturday closed (local time; same schedule on holidays).`,
+      description: `Professional locksmith service since ${SERVICE_SINCE}. ${BUSINESS_NAME} provides mobile automotive, residential and commercial locksmith services in South Florida Sunday–Thursday, 6:45 a.m.–11:30 p.m.; Friday, 6:45 a.m.–4 p.m.; Saturday closed (local time; same schedule on holidays).`,
       sameAs: VERIFIED_PROFILES.map(([, url]) => url),
     },
     {

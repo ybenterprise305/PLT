@@ -22,8 +22,8 @@ const SERVICE_CONVERSION_PROMISES: Record<string, { en: string; es: string }> = 
     es: '¿Se quedó fuera de su auto, casa o negocio? Llame a nuestro equipo de despacho de domingo a viernes para solicitar servicio móvil.',
   },
   'emergency-locksmith-service': {
-    en: 'A broken key, failed lock or unexpected lockout does not have to disrupt your day. Our mobile locksmith team is available Sunday–Thursday, 6:45 a.m.–11:30 p.m.; Friday, 6:45 a.m.–4 p.m.; Saturday closed (local time; same schedule on holidays).',
-    es: 'Una llave rota, una cerradura averiada o una apertura urgente no tiene por qué interrumpir su día. Nuestro equipo móvil atiende llamadas de domingo a viernes.',
+    en: 'If a broken key or jammed lock leaves your door unsecured, call to check availability. Our mobile locksmith team is available Sunday–Thursday, 6:45 a.m.–11:30 p.m.; Friday, 6:45 a.m.–4 p.m.; Saturday closed (local time; same schedule on holidays).',
+    es: 'Una llave rota o una cerradura averiada no tiene por qué interrumpir su día. Nuestro equipo móvil atiende llamadas de domingo a viernes.',
   },
   'residential-locksmith': {
     en: 'From house lockouts to rekeying and new deadbolts, our locksmiths bring the right tools to your door.',

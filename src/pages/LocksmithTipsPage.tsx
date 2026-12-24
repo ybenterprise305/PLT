@@ -1,3 +1,4 @@
+import { articleCards } from '../data/articleCards';
 import { useState } from 'react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SEOHead } from '../components/SEOHead';
@@ -67,7 +68,7 @@ export function LocksmithTipsPage() {
                   <h3 className="font-semibold text-white">
                     <LocalizedA href={'/tips/' + slug} className="inline-flex min-h-11 items-center text-amber-300 underline">{text.title}</LocalizedA>
                   </h3>
-                  <p className="leading-6 text-slate-300">{text.summary}</p>
+                  <p className="leading-6 text-slate-300">{articleCards[(es ? '/es/tips/' : '/tips/') + slug] ?? text.summary}</p>
                 </li>
               ))}
             </ul>

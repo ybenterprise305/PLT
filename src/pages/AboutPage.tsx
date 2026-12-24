@@ -44,7 +44,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             
             <div className="lg:col-span-7 space-y-4">
               <div className="flex items-center gap-3">
-                <Logo size="lg" showText={false} />
+                <div className="hidden shrink-0 sm:block"><Logo size="lg" showText={false} /></div>
                 <div>
                   <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold rounded-md uppercase tracking-wider mb-2">
                     <Truck className="w-3.5 h-3.5" />
@@ -59,8 +59,8 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
 
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
                 {isSpanish 
-                  ? 'Desde el año 2000, Pro Locksmith Tech ofrece servicios profesionales de cerrajería automotriz, residencial y comercial en Miami-Dade, Broward y Palm Beach. Nuestros técnicos acuden a su ubicación con servicio el mismo día y atención de emergencias de domingo a viernes.'
-                  : 'Since 2000, Pro Locksmith Tech has provided professional automotive, residential and commercial locksmith services throughout South Florida, including Miami-Dade, Broward and Palm Beach counties. Our fully equipped technicians come to your location for same-day service and Sunday–Friday emergency locksmith help.'}
+                  ? 'Servicio profesional de cerrajería desde el año 2000. Pro Locksmith Tech ofrece servicios profesionales de cerrajería automotriz, residencial y comercial en Miami-Dade, Broward y Palm Beach. Nuestros técnicos acuden a su ubicación con servicio el mismo día y atención de emergencias de domingo a viernes.'
+                  : 'We bring over 25 years of locksmith experience to car, home and business calls across Broward, Miami-Dade and Palm Beach counties. Our fully equipped technicians come to your location for same-day service and Sunday–Friday emergency locksmith help.'}
               </p>
 
               <div className="pt-2 flex flex-col sm:flex-row gap-3">

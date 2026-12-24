@@ -1,23 +1,108 @@
 import { PhoneText } from '../components/WebsitePhone';
 import { ResourceLinks } from '../components/ResourceLinks';
-import { topicResources } from '../data/editorialLinks';
+const reading: Record<string, [string, string][]> = {
+  "mobile-locksmith-parking-garage-condo-south-florida": [
+    [
+      "Who can help with a routine lockout?",
+      "/tips/lockout-what-to-do"
+    ]
+  ],
+  "spare-car-key-vs-all-keys-lost": [
+    [
+      "What does the chip in a car key actually do?",
+      "/tips/transponder-car-key-programming-guide"
+    ]
+  ],
+  "storefront-door-will-not-latch-or-lock": [
+    [
+      "How to document a commercial latch alignment problem",
+      "/tips/commercial-door-latch-alignment"
+    ]
+  ],
+  "condo-lock-change-south-florida-checklist": [
+    [
+      "How to document a rental lock change",
+      "/tips/rental-lock-changes"
+    ]
+  ],
+  "can-locksmith-make-car-key-without-original": [
+    [
+      "How to check a car key or fob before buying it",
+      "/tips/vehicle-key-compatibility"
+    ]
+  ],
+  "why-is-my-key-fob-not-working": [
+    [
+      "How to check a car key or fob before buying it",
+      "/tips/vehicle-key-compatibility"
+    ]
+  ],
+  "how-much-does-car-key-programming-cost": [
+    [
+      "What affects a mobile locksmith estimate?",
+      "/tips/locksmith-pricing-factors"
+    ]
+  ],
+  "rekeying-vs-changing-locks-difference": [
+    [
+      "How to narrow down a sticking door lock",
+      "/tips/how-to-fix-sticking-door-lock"
+    ]
+  ],
+  "what-to-do-when-locked-out-of-car": [
+    [
+      "Who can help with a routine lockout?",
+      "/tips/lockout-what-to-do"
+    ]
+  ],
+  "what-to-do-when-locked-out-of-house": [
+    [
+      "Smart lock battery dead? How to restore normal operation",
+      "/tips/smart-lock-dead-battery-override"
+    ]
+  ],
+  "can-locksmith-program-push-to-start-key": [
+    [
+      "How to check a car key or fob before buying it",
+      "/tips/vehicle-key-compatibility"
+    ]
+  ],
+  "should-you-rekey-locks-after-moving": [
+    [
+      "Standard or high-security deadbolt? Compare the features",
+      "/tips/high-security-vs-standard-deadbolts"
+    ]
+  ],
+  "why-wont-car-key-turn-in-ignition": [
+    [
+      "Is the ignition wearing out or is the key failing?",
+      "/tips/failing-car-ignition-symptoms"
+    ]
+  ],
+  "what-information-needed-before-calling-mobile-locksmith": [
+    [
+      "What affects a mobile locksmith estimate?",
+      "/tips/locksmith-pricing-factors"
+    ]
+  ]
+};
 import { StructuredData } from '../components/StructuredData';
 import { articleData } from '../utils/structuredData';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import React from 'react';
-import { 
-  ArrowLeft, 
-  Clock, 
-  Calendar, 
-  User, 
-  Phone, 
-  Share2, 
-  ArrowRight, 
-  CheckCircle2, 
-  ShieldCheck, 
-  Truck, 
+import {
+  ArrowLeft,
+  Clock,
+  Calendar,
+  User,
+  Phone,
+  Share2,
+  ArrowRight,
+  CheckCircle2,
+  ShieldCheck,
+  Truck,
   MapPin,
-  Sparkles 
+
 } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
 import { BLOG_POSTS } from '../data/blogData';
@@ -35,6 +120,65 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
   if (!post) return <NotFoundPage onNavigate={onNavigate} />;
 
   const published = new Date(post.date + ' UTC').toISOString().slice(0, 10);
+  const articleHelp: Record<string, [string, string]> = {
+    "mobile-locksmith-parking-garage-condo-south-florida": [
+        "Can someone find your parking space?",
+        "Check the nearest elevator sign for the level and building number. A map pin can point to the roof of a garage. If you call, tell us which entrance visitors can use."
+    ],
+    "spare-car-key-vs-all-keys-lost": [
+        "Do you already have a usable spare?",
+        "Take the main fob out of range and try the spare on its own while parked. If it starts the car, ask us about copying that key."
+    ],
+    "storefront-door-will-not-latch-or-lock": [
+        "What’s catching at the threshold?",
+        "Look for a folded mat or loose debris in the door’s path. Clear it if safe and let the door close normally. Call if the latch still misses."
+    ],
+    "condo-lock-change-south-florida-checklist": [
+        "Can you keep the hallway side unchanged?",
+        "Check the building’s alteration rules for approved finishes and key requirements. If the outside trim must stay, ask us whether the existing cylinder can be rekeyed."
+    ],
+    "can-locksmith-make-car-key-without-original": [
+        "Is there a key code tag in your paperwork?",
+        "Look in the original delivery envelope for a numbered key tag. Keep it private. Even without the tag, you can call with the year, make and model to check mobile options."
+    ],
+    "why-is-my-key-fob-not-working": [
+        "Did the remote stop after a battery change?",
+        "Compare the battery number and the plus sign with the diagram in the manual. A reversed cell can look like a programming failure. Call if the buttons still won’t respond."
+    ],
+    "how-much-does-car-key-programming-cost": [
+        "What does the quote include?",
+        "Check whether the quote includes the remote, blade cutting, pairing and travel. Ask us for the same breakdown so you can compare totals."
+    ],
+    "rekeying-vs-changing-locks-difference": [
+        "Does the inside turn move freely?",
+        "Try the thumbturn with the door open and retract the bolt before closing. A stiff mechanism may need repair even after the key changes. We can check both."
+    ],
+    "what-to-do-when-locked-out-of-car": [
+        "Already enrolled in connected services?",
+        "From a safe place, check your vehicle app for an active unlock option. If the car is offline, you can call us with the parking location."
+    ],
+    "what-to-do-when-locked-out-of-house": [
+        "Is a spare closer than you think?",
+        "If you rent, check your resident portal for the after-hours lockout policy. A manager may have a spare available. If you prefer mobile help, call us."
+    ],
+    "can-locksmith-program-push-to-start-key": [
+        "Will a look-alike remote work?",
+        "Before buying, compare the part number on the listing with your working remote. Identical buttons alone cannot confirm compatibility. Call us to check the vehicle and remote together."
+    ],
+    "should-you-rekey-locks-after-moving": [
+        "Which keys came with the house?",
+        "Match the closing envelope labels to each entrance, including the garage side door. Set aside any unidentified keys. Call if you want to retire old copies."
+    ],
+    "why-wont-car-key-turn-in-ignition": [
+        "Is the steering wheel under pressure?",
+        "With the car parked and parking brake set, follow the manual’s steering lock instructions. Never twist a resisting key harder. Call if the key still binds."
+    ],
+    "what-information-needed-before-calling-mobile-locksmith": [
+        "Does your map pin lead to the right gate?",
+        "Zoom in on the street entrance. If directions end at a residents-only gate, note the visitor entrance or cross street for your call."
+    ]
+};
+  const articleCall = articleHelp[post.slug];
   const otherPosts = BLOG_POSTS.filter(p => p.slug !== post.slug);
   const relatedPosts = [
     ...otherPosts.filter(p => p.category === post.category),
@@ -58,7 +202,7 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
 
       {/* Main Container */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
-        
+
         <Breadcrumbs trail={[['Blog', '/blog'], [post.title, `/blog/${post.slug}`]]} />
 
         {/* Back Link */}
@@ -124,51 +268,6 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
 
         <p className="-mt-7 mb-8 text-xs text-slate-300">{post.imageAlt}</p>
 
-        {/* Urgent In-Article Callout Box */}
-        <div className="bg-gradient-to-r from-amber-500/20 to-slate-950 border-2 border-amber-500/40 rounded-2xl p-6 sm:p-7 mb-10 shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
-          <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-amber-400">
-              <Truck className="w-4 h-4" />
-              <span>Need Immediate Locksmith Service?</span>
-            </div>
-            <h2 className="font-heading font-black text-xl text-white">
-              Locked Out Right Now? We Come to You.
-            </h2>
-            <p className="text-xs text-slate-300 max-w-md">
-              Call our mobile dispatch hotline for prompt arrival in Broward, Miami-Dade, or Palm Beach County.
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row gap-2.5 w-full sm:w-auto shrink-0">
-            <LocalizedA
-              href="tel:+17542616528"
-              onClick={() => trackPhoneClick({ ctaLocation: 'blog_post_urgent_call', pagePath: `/blog/${post.slug}` })}
-              className="py-3 px-5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs sm:text-sm rounded-xl shadow-lg flex items-center justify-center gap-2 transition-transform hover:scale-105 cursor-pointer"
-            >
-              <Phone className="w-4 h-4 fill-current" />
-              <span><PhoneText>Call: (754) 261-6528</PhoneText></span>
-            </LocalizedA>
-            
-          </div>
-        </div>
-
-        {/* Direct Answer Block (AEO / Google AI Overview Optimized) */}
-        {post.quickAnswer && post.quickAnswer !== post.excerpt && (
-          <div className="bg-amber-500/10 border-2 border-amber-500/60 rounded-2xl p-6 mb-10 shadow-lg">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="p-1 rounded-md bg-amber-500 text-slate-950">
-                <Sparkles className="w-3.5 h-3.5" />
-              </span>
-              <span className="text-xs font-black uppercase tracking-wider text-amber-400">
-                Direct Answer · Quick Overview
-              </span>
-            </div>
-            <p className="text-sm sm:text-base font-medium text-amber-100/90 leading-relaxed">
-              {post.quickAnswer}
-            </p>
-          </div>
-        )}
-
         {/* Article Body Content */}
         <div className="space-y-8 text-slate-200 leading-relaxed text-base sm:text-lg">
           {post.content.map((section, idx) => (
@@ -202,8 +301,36 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
           ))}
         </div>
 
+        {/* Urgent In-Article Callout Box */}
+        <div className="bg-gradient-to-r from-amber-500/20 to-slate-950 border-2 border-amber-500/40 rounded-2xl p-6 sm:p-7 mb-10 shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-amber-400">
+              <Truck className="w-4 h-4" />
+              <span>{articleCall ? 'Prefer help? Call our mobile locksmith' : 'Need Immediate Locksmith Service?'}</span>
+            </div>
+            <h2 className="font-heading font-black text-xl text-white">
+              {articleCall?.[0] ?? 'Locked Out Right Now? We Come to You.'}
+            </h2>
+            <p className="text-xs text-slate-300 max-w-md">
+              {articleCall?.[1] ?? 'Call our mobile dispatch hotline for prompt arrival in Broward, Miami-Dade, or Palm Beach County.'}
+            </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-2.5 w-full sm:w-auto shrink-0">
+            <LocalizedA
+              href="tel:+17542616528"
+              onClick={() => trackPhoneClick({ ctaLocation: 'blog_post_urgent_call', pagePath: `/blog/${post.slug}` })}
+              className="py-3 px-5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs sm:text-sm rounded-xl shadow-lg flex items-center justify-center gap-2 transition-transform hover:scale-105 cursor-pointer"
+            >
+              <Phone className="w-4 h-4 fill-current" />
+              <span><PhoneText>Call: (754) 261-6528</PhoneText></span>
+            </LocalizedA>
+
+          </div>
+        </div>
+
         <div className="my-8 space-y-6">
-          <ResourceLinks title="Related guides" links={topicResources[post.category]} />
+          <ResourceLinks title="Related guides" links={reading[post.slug]} />
           {post.sources && <ResourceLinks title="Sources" links={post.sources} />}
         </div>
 
@@ -214,7 +341,7 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
               Related Mobile Locksmith Services:
             </h3>
             <div className="flex flex-wrap gap-2.5">
-              {post.relatedServices.map((service, sIdx) => (
+              {post.relatedServices.filter((entry, i, all) => all.findIndex(item => item.slug === entry.slug) === i).map((service, sIdx) => (
                 <LocalizedA href={`/services/${service.slug}`}
                   key={sIdx}
                   className="px-4 py-2.5 bg-slate-950 hover:bg-amber-500 hover:text-slate-950 text-slate-200 border border-slate-800 hover:border-amber-400 rounded-xl transition-all font-semibold text-xs flex items-center gap-2 cursor-pointer group text-center"
@@ -231,13 +358,13 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
         <div className="mt-12 bg-slate-950 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-4 text-center sm:text-left sm:flex sm:items-center sm:justify-between">
           <div>
             <span className="text-xs font-black uppercase tracking-wider text-amber-400">
-              Mobile Dispatch Hotline
+              South Florida mobile service
             </span>
             <h4 className="font-heading font-black text-2xl text-white mt-1">
-              Ready for a Mobile Locksmith Technician?
+              Would you like help on site?
             </h4>
             <p className="text-xs sm:text-sm text-slate-400 mt-1 max-w-md">
-              We come directly to your vehicle, home, or business location in South Florida. Sunday–Thursday, 6:45 a.m.–11:30 p.m.; Friday, 6:45 a.m.–4 p.m.; Saturday closed (local time; same schedule on holidays).
+              Sunday–Thursday, 6:45 a.m.–11:30 p.m.; Friday, 6:45 a.m.–4 p.m.; Saturday closed (local time; same schedule on holidays).
             </p>
           </div>
 

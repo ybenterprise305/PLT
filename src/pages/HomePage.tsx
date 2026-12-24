@@ -17,9 +17,9 @@ import { ReviewCarousel } from '../components/ReviewCarousel';
 interface HomePageProps { onNavigate: (path: string) => void; }
 
 const services = [
-  { slug: 'automotive-locksmith', en: 'Car Lockouts & Keys', es: 'Apertura y llaves de autos', enDesc: 'Locked out or lost your keys? We come to your vehicle.', esDesc: '¿Quedó fuera de su auto o perdió sus llaves? Vamos hasta usted.', img: getServiceImage('automotive-locksmith').src, srcSet: getServiceImage('automotive-locksmith').srcSet, imageAlt: getServiceImage('automotive-locksmith').enAlt, imageAltEs: getServiceImage('automotive-locksmith').esAlt, icon: Car },
-  { slug: 'residential-locksmith', en: 'Home Locksmith', es: 'Cerrajería residencial', enDesc: 'House lockouts, rekeying and new door locks.', esDesc: 'Aperturas de viviendas, cambios de combinación e instalación de cerraduras.', img: getServiceImage('residential-locksmith').src, srcSet: getServiceImage('residential-locksmith').srcSet, imageAlt: getServiceImage('residential-locksmith').enAlt, imageAltEs: getServiceImage('residential-locksmith').esAlt, icon: Home },
-  { slug: 'commercial-locksmith', en: 'Business Locksmith', es: 'Cerrajería comercial', enDesc: 'Lock service for offices, shops and businesses.', esDesc: 'Servicios de cerraduras para oficinas, tiendas y negocios.', img: getServiceImage('commercial-locksmith').src, srcSet: getServiceImage('commercial-locksmith').srcSet, imageAlt: getServiceImage('commercial-locksmith').enAlt, imageAltEs: getServiceImage('commercial-locksmith').esAlt, icon: Building2 },
+  { slug: 'automotive-locksmith', en: 'Car Remotes & Ignition', es: 'Controles y encendido', enDesc: 'Check options for a fob the car won’t recognize or a key that won’t turn.', esDesc: 'Consulte qué hacer si el auto no detecta el control o la llave no gira.', img: getServiceImage('automotive-locksmith').src, srcSet: getServiceImage('automotive-locksmith').srcSet, imageAlt: getServiceImage('automotive-locksmith').enAlt, imageAltEs: getServiceImage('automotive-locksmith').esAlt, icon: Car },
+  { slug: 'residential-locksmith', en: 'Home Locksmith', es: 'Cerrajería residencial', enDesc: 'Plan access for family members after a move.', esDesc: 'Organice el acceso de su familia después de una mudanza.', img: getServiceImage('residential-locksmith').src, srcSet: getServiceImage('residential-locksmith').srcSet, imageAlt: getServiceImage('residential-locksmith').enAlt, imageAltEs: getServiceImage('residential-locksmith').esAlt, icon: Home },
+  { slug: 'commercial-locksmith', en: 'Business Locksmith', es: 'Cerrajería comercial', enDesc: 'Sort out staff keys or a storefront latch that catches.', esDesc: 'Revise las llaves del personal o un pestillo que se traba al cerrar el local.', img: getServiceImage('commercial-locksmith').src, srcSet: getServiceImage('commercial-locksmith').srcSet, imageAlt: getServiceImage('commercial-locksmith').enAlt, imageAltEs: getServiceImage('commercial-locksmith').esAlt, icon: Building2 },
 ];
 
 const rekeyBenchPhoto = realServicePhoto('lock-rekeying-pin-kit', 'Lock rekeying pin kit open on a locksmith workbench', 'Juego de pernos para cambiar la combinación de cerraduras sobre el banco de trabajo');
@@ -31,10 +31,10 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
   return (
     <div className="bg-slate-950 text-white">
       <SEOHead
-        title={isSpanish ? 'Cerrajería móvil en Florida | Pro Locksmith Tech' : 'Mobile Locksmith in Florida | Pro Locksmith Tech'}
+        title={isSpanish ? 'Cerrajero móvil en el sur de Florida | Pro Locksmith Tech' : 'South Florida Mobile Locksmith | Pro Locksmith Tech'}
         description={isSpanish
-          ? 'Cerrajería móvil con base en Coral Springs para autos, viviendas y negocios. Consulta las áreas de servicio en Florida y la disponibilidad.'
-          : 'Mobile locksmith based in Coral Springs for cars, homes and businesses. See our Florida service areas and check local availability.'}
+          ? '¿Perdió la llave del auto o se quedó afuera? Desde Coral Springs vamos a su auto, casa o negocio. Llame para consultar el costo y la disponibilidad.'
+          : 'Lost your car key or locked out? Pro Locksmith Tech comes to your car, home or business from Coral Springs. Call to check coverage, timing and cost.'}
         canonicalPath="/"
       />
       {!isSpanish && <StructuredData data={siteIdentity} />}
@@ -43,24 +43,24 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
           <div className="space-y-5">
             <p className="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-amber-400/10 px-3 py-2 text-sm font-semibold text-amber-300">
               <Clock className="h-4 w-4" aria-hidden="true" />
-              {isSpanish ? 'Cerrajería móvil · Vamos hasta usted' : 'Mobile Locksmith · We Come to You'}
+              {isSpanish ? 'Domingo a viernes · Servicio a domicilio' : 'Sunday–Friday · We come to you'}
             </p>
             <h1 className="max-w-2xl font-heading text-4xl font-extrabold leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl">
-              {isSpanish ? '¿Necesita un cerrajero en Florida?' : 'Need a Locksmith in Florida?'}
-              <span className="mt-2 block text-amber-400">{isSpanish ? 'Llámenos ahora.' : 'We’re One Call Away.'}</span>
+              {isSpanish ? 'Cerrajero móvil' : 'Mobile Locksmith'}{' '}
+              <span className="mt-2 block text-amber-400">{isSpanish ? 'en el sur de Florida' : 'in South Florida'}</span>
             </h1>
             <p className="max-w-xl text-base leading-7 text-slate-200 sm:text-lg">
               {isSpanish
-                ? 'Aperturas de autos y casas, llaves de auto y cambios de cerraduras. Con base en Coral Springs, atendemos el sur de Florida y otras ciudades del estado.'
-                : 'Car keys, car and home lockouts, and lock changes. Based in Coral Springs, we serve South Florida and select cities across the state.'}
+                ? '¿Perdió la llave del auto o se quedó afuera? Díganos en qué ciudad está y qué pasó. Le explicamos qué podemos hacer allí y de qué depende el precio.'
+                : 'Lost your car key or locked out? Tell us your city and what happened. We’ll explain what we can do on site, when we can get there and what affects the price.'}
             </p>
             <LocalizedA href={TEL} onClick={() => call('homepage_hero_call')}
-              className="inline-flex min-h-[58px] w-full items-center justify-center gap-3 rounded-xl bg-amber-400 px-6 py-4 text-lg font-extrabold text-slate-950 shadow-lg hover:bg-amber-300 sm:w-auto">
+              className="inline-flex min-h-[58px] w-full items-center justify-center gap-2 rounded-xl bg-amber-400 px-2 py-4 text-base sm:px-6 sm:text-lg font-extrabold text-slate-950 shadow-lg hover:bg-amber-300 sm:w-auto">
               <Phone className="h-6 w-6" aria-hidden="true" />
-              {isSpanish ? 'LLAME AHORA' : 'CALL NOW'} · <PhoneText />
+              {isSpanish ? 'LLAMAR' : 'CALL'} · <PhoneText />
             </LocalizedA>
             <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-300">
-              <span className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-amber-400" />{isSpanish ? 'Servicio móvil' : 'Mobile service'}</span>
+              <span className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-amber-400" />{isSpanish ? '25+ años de experiencia' : '25+ years of experience'}</span>
               <span className="flex items-center gap-2"><MapPin className="h-4 w-4 text-amber-400" />{isSpanish ? 'Con base en Coral Springs, FL' : 'Based in Coral Springs, FL'}</span>
               <span className="flex items-center gap-2"><Clock className="h-4 w-4 text-amber-400" />{isSpanish ? 'Consulta de disponibilidad' : 'Check Availability'}</span>
             </div>
@@ -82,22 +82,22 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
         <div className="mx-auto grid max-w-7xl gap-5 px-5 sm:grid-cols-3 sm:gap-8">
           {[
             {
-              enTitle: 'Same-day mobile locksmith',
-              esTitle: 'Cerrajería móvil el mismo día',
-              enBody: 'We come to your car, home or business across South Florida.',
-              esBody: 'Vamos hasta su auto, hogar o negocio en el sur de Florida.',
+              enTitle: 'Where should we meet you?',
+              esTitle: '¿Dónde nos encontramos?',
+              enBody: 'At a shopping center, the nearest store entrance helps us find your car in a shared lot.',
+              esBody: 'Si está en un centro comercial, díganos frente a qué tienda estacionó el auto.',
             },
             {
-              enTitle: 'Car keys cut and programmed on site',
-              esTitle: 'Llaves de auto hechas en el lugar',
-              enBody: 'Lost-key replacements, compatible smart keys and key fobs.',
-              esBody: 'Reemplazos de llaves perdidas, controles y llaves inteligentes compatibles.',
+              enTitle: 'Does any key still start the car?',
+              esTitle: '¿Le queda una llave que arranque el auto?',
+              enBody: 'A key that opens the door may still lack a working chip. We check mobile options by year, make and model.',
+              esBody: 'Una llave puede abrir la puerta aunque falle el chip. Revisamos las opciones según el año, la marca y el modelo.',
             },
             {
-              enTitle: 'Call to check availability',
-              esTitle: 'Llame para consultar disponibilidad',
-              enBody: 'Emergency lockouts, rekeying, lock repair and business lock service.',
-              esBody: 'Aperturas urgentes, cambios de combinación, reparación y cerraduras comerciales.',
+              enTitle: 'Can you get in but can’t lock up?',
+              esTitle: '¿Puede entrar pero no cerrar con llave?',
+              enBody: 'Mention whether the door swings shut or stops short of the frame. That helps narrow down the repair.',
+              esBody: 'Cuéntenos si la puerta llega al marco o si algo la frena antes de cerrar. Así podemos orientar la reparación.',
             },
           ].map(item => (
             <div key={item.enTitle} className="border-l-2 border-amber-400/70 pl-4">
@@ -105,6 +105,25 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
               <p className="mt-1 text-sm leading-6 text-slate-300">{isSpanish ? item.esBody : item.enBody}</p>
             </div>
           ))}
+        </div>
+      </section>
+      {/* High-intent service discovery for visitors and search crawlers. */}
+      <section className="border-y border-slate-800 bg-slate-950 py-12 sm:py-16" aria-labelledby="popular-locksmith-requests">
+        <div className="mx-auto max-w-7xl px-5">
+          <h2 id="popular-locksmith-requests" className="font-heading text-2xl font-bold sm:text-3xl">{isSpanish ? "¿Qué le pasó?" : "What happened?"}</h2>
+          <p className="mt-3 max-w-3xl text-base leading-7 text-slate-300">{isSpanish ? "Elija su situación para ver las opciones o llámenos si tiene dudas." : "Choose the closest match to see your options, or call if you’re unsure."}</p>
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { href: '/services/key-replacement', en: 'I lost my last car key', es: 'Perdí la última llave del auto' },
+              { href: '/services/emergency-lockout-service', en: 'My keys are locked inside', es: 'Se me quedaron las llaves adentro' },
+              { href: '/services/lock-rekeying', en: 'I want old keys to stop working', es: 'Quiero anular las llaves anteriores' },
+              { href: '/services/emergency-locksmith-service', en: 'My door won’t lock', es: 'No puedo cerrar con llave' },
+            ].map(item => (
+              <LocalizedA key={item.href} href={item.href} className="flex min-h-[64px] items-center justify-between gap-2 rounded-xl border border-slate-700 bg-slate-900 p-4 font-semibold text-white hover:border-amber-400">
+                <span>{isSpanish ? item.es : item.en}</span><ArrowRight className="h-5 w-5 shrink-0 text-amber-400" aria-hidden="true" />
+              </LocalizedA>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -143,25 +162,6 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* High-intent service discovery for visitors and search crawlers. */}
-      <section className="border-y border-slate-800 bg-slate-950 py-12 sm:py-16" aria-labelledby="popular-locksmith-requests">
-        <div className="mx-auto max-w-7xl px-5">
-          <h2 id="popular-locksmith-requests" className="font-heading text-2xl font-bold sm:text-3xl">{isSpanish ? 'Servicios de cerrajería más solicitados' : 'Popular Locksmith Requests'}</h2>
-          <p className="mt-3 max-w-3xl text-base leading-7 text-slate-300">{isSpanish ? '¿Necesita un cerrajero hoy? Llámenos para solicitar servicio móvil el mismo día, atención de emergencia y un presupuesto para su trabajo.' : 'Need a locksmith today? Call to check local availability for same-day service or emergency help.'}</p>
-          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { href: '/services/automotive-locksmith', en: 'Car Lockouts & Replacement Keys', es: 'Apertura y llaves de auto' },
-              { href: '/services/key-replacement', en: 'Car Key Replacement', es: 'Reemplazo de llaves' },
-              { href: '/services/residential-locksmith', en: 'House Lockouts', es: 'Apertura de viviendas' },
-              { href: '/services/lock-rekeying', en: 'Rekeying & Lock Changes', es: 'Cambio de combinación y cerraduras' },
-            ].map(item => (
-              <LocalizedA key={item.href} href={item.href} className="flex min-h-[64px] items-center justify-between gap-2 rounded-xl border border-slate-700 bg-slate-900 p-4 font-semibold text-white hover:border-amber-400">
-                <span>{isSpanish ? item.es : item.en}</span><ArrowRight className="h-5 w-5 shrink-0 text-amber-400" aria-hidden="true" />
-              </LocalizedA>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <div className="mx-auto w-full max-w-7xl px-5 py-10">
         <ReviewCarousel />
@@ -179,11 +179,11 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
             },
             {
               question: isSpanish ? '¿Pueden acudir a mi ubicación?' : 'Can a locksmith come to my location?',
-              answer: isSpanish ? 'Sí. Nuestros cerrajeros acuden a su vehículo, hogar o negocio con servicio el mismo día y de emergencia.' : 'Yes. Our equipped locksmiths come directly to your location throughout South Florida, with same-day and emergency service available.'
+              answer: isSpanish ? 'Díganos la ciudad y una intersección cercana para consultar la cobertura y el tiempo estimado. Si hay una entrada para visitantes, indíquenos por qué calle se llega.' : 'Give us your city and a nearby intersection so we can check coverage and estimate travel time. For a gated property, tell us which street leads to the visitor entrance.'
             },
             {
-              question: isSpanish ? '¿Pueden reemplazar una llave de auto perdida?' : 'Can you replace a lost car key?',
-              answer: isSpanish ? 'Sí. Pro Locksmith Tech corta llaves de reemplazo y programa controles compatibles en la ubicación de su auto. Llame para confirmar el servicio para su vehículo.' : 'Yes. Pro Locksmith Tech cuts replacement car keys and programs compatible key fobs at your vehicle. Call to confirm service for your vehicle.'
+              question: isSpanish ? '¿Qué incluye el presupuesto?' : 'What should I ask about the estimate?',
+              answer: isSpanish ? 'Pregunte por el desplazamiento, la mano de obra y las piezas. Para un auto, confirme si el presupuesto incluye el corte de la llave y la programación del control.' : 'Ask about the trip, labor and any parts separately. For a car key, check whether the estimate covers both cutting the blade and pairing the remote.'
             },
             {
               question: isSpanish ? '¿Cómo puedo pagar?' : 'How can I pay?',
@@ -216,8 +216,8 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
           </h2>
           <p className="mt-3 max-w-4xl text-base leading-7 text-slate-300">
             {isSpanish
-              ? 'Atendemos el sur de Florida desde 2000. Nuestras áreas de servicio incluyen comunidades de Broward, Miami-Dade y Palm Beach. Consulta qué otras ciudades atendemos en Florida.'
-              : 'We’ve served South Florida since 2000. Our established service areas include communities in Broward, Miami-Dade and Palm Beach. See the other Florida cities we serve and check availability for your location.'}
+              ? 'Servicio profesional de cerrajería desde el año 2000. En Pro Locksmith Tech salimos de Coral Springs. Consulte las zonas de servicio en Broward, Palm Beach y Miami-Dade o llame para confirmar si podemos llegar a su ubicación.'
+              : 'Professional locksmith service since 2000. Pro Locksmith Tech is based in Coral Springs. Check your community in Broward, Palm Beach or Miami-Dade and call to confirm coverage for your address.'}
           </p>
           <div className="mt-7 grid gap-7 md:grid-cols-3">
             {[
@@ -317,8 +317,8 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
               <h2 className="font-heading text-2xl font-bold sm:text-4xl">{isSpanish ? 'Servicio móvil con base en Coral Springs' : 'Mobile Locksmiths Based in Coral Springs'}</h2>
               <p className="text-base leading-7 text-slate-300">
                 {isSpanish
-                  ? 'Atendemos comunidades de Broward, Miami-Dade y Palm Beach. Explore nuestras ciudades de servicio y llámenos para recibir atención móvil en su ubicación.'
-                  : 'We serve communities across Broward, Miami-Dade and Palm Beach counties. Explore our city directory and call for mobile locksmith service at your location.'}
+                  ? 'Dentro de la camioneta llevamos equipo para cortar llaves. Si perdió la última llave del auto, consulte si podemos hacer una donde está estacionado antes de pedir una grúa.'
+                  : 'Our van carries key-cutting equipment. Before arranging a tow, ask whether we can make a working key for your vehicle right where it’s parked.'}
               </p>
               <LocalizedA href="/service-areas" className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-amber-400/60 px-5 py-3 font-semibold text-amber-300 hover:bg-slate-800">
                 {isSpanish ? 'Ver ciudades atendidas' : 'View service areas'} <ArrowRight className="h-4 w-4" />
