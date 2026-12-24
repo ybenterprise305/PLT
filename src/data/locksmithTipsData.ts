@@ -104,13 +104,15 @@ export const LOCKSMITH_TIPS_DATA: LocksmithGuide[] = [
   {
     slug: 'lockout-what-to-do',
     title: "Who can help with a routine lockout?",
-    summary: "Choose the right first call by identifying who controls access and whether your key is inside, missing or still in your hand.",
+    summary: "Locked out of a car, apartment complex or workplace? Find out who can let you in, what your coverage includes and when to call a locksmith.",
     category: 'Emergency', service: urgent,
     related: [['Vehicle lockout guidance', '/blog/what-to-do-when-locked-out-of-car'], ['Home lockout guidance', '/blog/what-to-do-when-locked-out-of-house'], pricing],
     sections: [
-      ["Find the boundary you cannot cross", "A parking gate, lobby reader and private apartment door can have three different administrators. Start with the operator of the first barrier. A locksmith at your unit cannot restore an expired building pass."],
-      ["Check for an existing arrangement", "For a rental car, check the rental company’s assistance instructions. At work, contact the designated keyholder. At home, check whether management offers a lockout service and when it is available."],
-      ["Request the right outcome", "If a spare is waiting inside, opening the door may finish the job. A missing key can leave you unable to drive or secure the property afterward. Ask which of those needs the visit covers."],
+      ["Which door is blocking you?", "Use this checklist for routine lockouts when everyone is safe. From a safe spot, check the entrance name or parking level. A map pin can send help to the front office when you are actually at the back gate. Write down the nearest sign and the name of the street you came in on."],
+      ["Car door locked? Check your coverage before booking a visit", "If you already use the manufacturer’s app, look for remote unlock. With a rental, use the assistance number on the agreement. For your own car, ask your roadside provider whether it must dispatch the locksmith itself. Some plans require approval before you hire anyone. Tell them whether the key is on the seat or missing entirely. Getting the door open only solves the first problem."],
+      ["At a gate or apartment lobby, ask which entrance your pass covers", "Try the resident intercom or call the number posted at the entrance. Tell management the gate name and what the reader displayed. If a replacement fob opens the lobby but the garage rejects it, ask whether parking access was transferred. Once you reach your apartment, check whether the lease includes an after-hours key service and what it costs."],
+      ["At work, check who can authorize entry", "Call the shift lead or building security. Ask whether a supervisor can meet you with a spare and whether your badge works outside normal hours. If the building is open but your suite is locked, confirm who can approve a locksmith visit and be present to show authorization."],
+      ["Before a locksmith heads out", "Name the exact door and say what you need afterward. For example, “My car is in the garage on level two. I have access to the garage, but my only key is in the trunk.” Ask what proof to have ready, whether that access is possible for your vehicle and what the quoted amount covers. If roadside assistance is already sending someone, confirm cancellation before booking a second visit."],
     ],
     es: {
       title: "¿A quién llamar si se quedó afuera?",

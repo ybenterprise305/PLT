@@ -4,7 +4,7 @@ import { CompletedWorkLink } from '../components/CompletedWorkLink';
 import { StructuredData } from '../components/StructuredData';
 import { siteIdentity } from '../utils/structuredData';
 import { homeVan } from '../assets/images/vanImages';
-import { PAYMENT_METHODS, TEL } from '../config/business';
+import { TEL } from '../config/business';
 import React from 'react';
 import { Phone, Car, Home, Building2, KeyRound, ArrowRight, Clock, MapPin, ShieldCheck } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
@@ -78,55 +78,6 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      <section className="border-y border-amber-400/20 bg-slate-900 py-7 sm:py-9" aria-label={isSpanish ? 'Ventajas de nuestro servicio' : 'Why customers call us'}>
-        <div className="mx-auto grid max-w-7xl gap-5 px-5 sm:grid-cols-3 sm:gap-8">
-          {[
-            {
-              enTitle: 'Where should we meet you?',
-              esTitle: '¿Dónde nos encontramos?',
-              enBody: 'At a shopping center, the nearest store entrance helps us find your car in a shared lot.',
-              esBody: 'Si está en un centro comercial, díganos frente a qué tienda estacionó el auto.',
-            },
-            {
-              enTitle: 'Does any key still start the car?',
-              esTitle: '¿Le queda una llave que arranque el auto?',
-              enBody: 'A key that opens the door may still lack a working chip. We check mobile options by year, make and model.',
-              esBody: 'Una llave puede abrir la puerta aunque falle el chip. Revisamos las opciones según el año, la marca y el modelo.',
-            },
-            {
-              enTitle: 'Can you get in but can’t lock up?',
-              esTitle: '¿Puede entrar pero no cerrar con llave?',
-              enBody: 'Mention whether the door swings shut or stops short of the frame. That helps narrow down the repair.',
-              esBody: 'Cuéntenos si la puerta llega al marco o si algo la frena antes de cerrar. Así podemos orientar la reparación.',
-            },
-          ].map(item => (
-            <div key={item.enTitle} className="border-l-2 border-amber-400/70 pl-4">
-              <h2 className="text-base font-bold text-white">{isSpanish ? item.esTitle : item.enTitle}</h2>
-              <p className="mt-1 text-sm leading-6 text-slate-300">{isSpanish ? item.esBody : item.enBody}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-      {/* High-intent service discovery for visitors and search crawlers. */}
-      <section className="border-y border-slate-800 bg-slate-950 py-12 sm:py-16" aria-labelledby="popular-locksmith-requests">
-        <div className="mx-auto max-w-7xl px-5">
-          <h2 id="popular-locksmith-requests" className="font-heading text-2xl font-bold sm:text-3xl">{isSpanish ? "¿Qué le pasó?" : "What happened?"}</h2>
-          <p className="mt-3 max-w-3xl text-base leading-7 text-slate-300">{isSpanish ? "Elija su situación para ver las opciones o llámenos si tiene dudas." : "Choose the closest match to see your options, or call if you’re unsure."}</p>
-          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { href: '/services/key-replacement', en: 'I lost my last car key', es: 'Perdí la última llave del auto' },
-              { href: '/services/emergency-lockout-service', en: 'My keys are locked inside', es: 'Se me quedaron las llaves adentro' },
-              { href: '/services/lock-rekeying', en: 'I want old keys to stop working', es: 'Quiero anular las llaves anteriores' },
-              { href: '/services/emergency-locksmith-service', en: 'My door won’t lock', es: 'No puedo cerrar con llave' },
-            ].map(item => (
-              <LocalizedA key={item.href} href={item.href} className="flex min-h-[64px] items-center justify-between gap-2 rounded-xl border border-slate-700 bg-slate-900 p-4 font-semibold text-white hover:border-amber-400">
-                <span>{isSpanish ? item.es : item.en}</span><ArrowRight className="h-5 w-5 shrink-0 text-amber-400" aria-hidden="true" />
-              </LocalizedA>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="below-fold-section plt-paper border-t py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-5">
           <div className="mb-7 max-w-2xl">
@@ -154,7 +105,10 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
               {isSpanish ? 'Ver opiniones' : 'Read reviews'} <ArrowRight size={16} aria-hidden="true" />
             </a>
           </div>
-          <div className="mt-7 text-center">
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <LocalizedA href="/services/key-replacement" className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-slate-600 px-5 py-3 text-base font-semibold text-white hover:border-amber-400">
+              {isSpanish ? 'Reemplazo de llaves de auto' : 'Car key replacement'} <ArrowRight className="h-4 w-4" />
+            </LocalizedA>
             <LocalizedA href="/services" className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-slate-600 px-5 py-3 text-base font-semibold text-white hover:border-amber-400">
               {isSpanish ? 'Ver todos los servicios' : 'Explore all services'} <ArrowRight className="h-4 w-4" />
             </LocalizedA>
@@ -171,7 +125,7 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
       <section className="plt-paper py-12 sm:py-16" aria-labelledby="locksmith-quick-answers">
         <div className="mx-auto max-w-5xl px-5">
         <h2 id="locksmith-quick-answers" className="font-heading text-2xl font-bold sm:text-3xl">{isSpanish ? 'Preguntas frecuentes de cerrajería' : 'Common Locksmith Questions'}</h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
+        <div className="mt-6 grid gap-4 lg:grid-cols-3">
           {[
             {
               question: isSpanish ? '¿Cuál es su horario?' : 'What are your hours?',
@@ -180,14 +134,6 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
             {
               question: isSpanish ? '¿Pueden acudir a mi ubicación?' : 'Can a locksmith come to my location?',
               answer: isSpanish ? 'Díganos la ciudad y una intersección cercana para consultar la cobertura y el tiempo estimado. Si hay una entrada para visitantes, indíquenos por qué calle se llega.' : 'Give us your city and a nearby intersection so we can check coverage and estimate travel time. For a gated property, tell us which street leads to the visitor entrance.'
-            },
-            {
-              question: isSpanish ? '¿Qué incluye el presupuesto?' : 'What should I ask about the estimate?',
-              answer: isSpanish ? 'Pregunte por el desplazamiento, la mano de obra y las piezas. Para un auto, confirme si el presupuesto incluye el corte de la llave y la programación del control.' : 'Ask about the trip, labor and any parts separately. For a car key, check whether the estimate covers both cutting the blade and pairing the remote.'
-            },
-            {
-              question: isSpanish ? '¿Cómo puedo pagar?' : 'How can I pay?',
-              answer: isSpanish ? `Aceptamos ${PAYMENT_METHODS.es}.` : `We accept ${PAYMENT_METHODS.en}.`,
             },
             {
               question: isSpanish ? '¿Pueden abrir autos y cerraduras sin causar daños?' : 'Can you unlock cars and doors without causing damage?',
