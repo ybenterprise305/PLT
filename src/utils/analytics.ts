@@ -148,10 +148,10 @@ export function trackPhoneClick(params: PhoneClickEventParams): void {
     ...(params.citySlug ? { city_slug: params.citySlug } : {}),
   };
 
-  // Production GA4 uses Zaraz. The Search forwarding tag alone does not
+  // Production GA4 uses Zaraz on both standard and campaign pages. The Search forwarding tag alone does not
   // deliver this event to that stream. Use the existing analytics transport
   // without creating a second GA4 session or blocking the native tel: link.
-  if (campaignSlug && !GA_MEASUREMENT_ID && typeof window.zaraz?.track === 'function') {
+  if (!GA_MEASUREMENT_ID && typeof window.zaraz?.track === 'function') {
     try {
       void window.zaraz.track('phone_click', eventParams).catch(() => {});
     } catch {
