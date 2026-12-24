@@ -64,9 +64,10 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
   const heroReview = reviews[0];
   const lowerReviews = heroReview ? reviews.slice(1) : reviews;
   const heroImage = "/ppc-images/" + serviceSlug + "-v3";
-  const cityLine = local
-    ? (isSpanish ? 'Con sede en Coral Springs · Experiencia en cerrajería móvil desde 2000.' : 'Based in Coral Springs · Mobile locksmith experience since 2000.')
-    : (isSpanish ? 'Servicio móvil en Miami-Dade, Broward y Palm Beach desde 2000.' : 'Mobile service in Miami-Dade, Broward and Palm Beach since 2000.');
+  const cityLine = isSpanish
+    ? 'Con sede en Coral Springs · Servicio profesional desde 2000'
+    : 'Based in Coral Springs · Professional service since 2000';
+
   const trackCall = (ctaLocation: string) => trackPhoneClick({
     ctaLocation,
     pagePath,
@@ -108,12 +109,13 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
               {callButton('ppc_hero_call')}
               <div className="paid-call-trust">
                 <a className="paid-google-rating" href={GOOGLE_MAPS_REVIEWS_URL}>
-                  <span className="paid-stars" aria-hidden="true">★★★★★</span>
-                  <span>{isSpanish ? '5 de 5 en Google · Ver reseñas' : '5.0 on Google · Read customer reviews'}</span>
+                  <span>{isSpanish ? 'Ver reseñas en Google' : 'Read our Google reviews'}</span>
+
                 </a>
                 <p>{isSpanish
-                  ? 'Servicio móvil rápido. Llame para saber cuándo podemos llegar. ¿Ya tiene un presupuesto? Pregunte si podemos mejorarlo.'
-                  : 'Fast mobile service. Call for an ETA. Already have a quote? Ask if we can beat it.'}</p>
+                  ? 'Llame para consultar el precio y la hora estimada de llegada.'
+                  : 'Call for pricing and an estimated arrival time.'}</p>
+
               </div>
               {localLostKeys && heroReview && (
                 <div className="paid-hero-proof paid-hero-inline-proof">
@@ -138,31 +140,18 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
         )}
 
         <section className="paid-wrap paid-section" aria-labelledby="paid-benefits">
-          <h2 id="paid-benefits">{keyReplacement
-            ? (isSpanish ? 'Una llave que funciona, donde esté estacionado' : 'A working key, made where you’re parked')
-            : urgent ? (isSpanish ? 'Ayuda en su ubicación' : 'Help where you need it')
-            : (isSpanish ? 'Qué podemos hacer en el lugar' : 'What we can do on site')}</h2>
-          {keyReplacement ? (
-            <div className="paid-tiles">
-              {(isSpanish ? [
-                ['¿Perdió su única llave?', 'Cortamos y programamos una llave nueva en su ubicación, aunque haya perdido la única llave.'],
-                ['¿Necesita una copia?', 'Hacemos una segunda llave o control en su ubicación.'],
-                ['¿Falló el control?', 'Podemos suministrar y programar un reemplazo compatible.'],
-              ] : [
-                ['Lost your only key?', 'We cut and program a new car key at your location, even if you lost your only key.'],
-                ['Need a spare?', 'Get a second working key or fob right at your location.'],
-                ['Fob stopped working?', 'We can supply and program a compatible replacement, including smart and proximity keys.'],
-              ]).map(([title, description]) => <div className="paid-card" key={title}><h3>{title}</h3><p>{description}</p></div>)}
-            </div>
-          ) : <ul className="paid-tiles paid-benefit-list">{copy.benefits.map(benefit => <li className="paid-card" key={benefit}>{benefit}</li>)}</ul>}
+          <h2 id="paid-benefits">{isSpanish ? 'Servicios' : 'How we can help'}</h2>
+          <ul className="paid-tiles paid-benefit-list">{copy.benefits.map(benefit => <li className="paid-card" key={benefit}>{benefit}</li>)}</ul>
+
         </section>
 
         {vehicleKeys && (
           <section className="paid-band" aria-labelledby="paid-key-types">
             <div className="paid-wrap paid-section paid-split">
               <div>
-                <h2 id="paid-key-types">{isSpanish ? 'Llaves y controles para la mayoría de los autos' : 'Keys and fobs for most vehicles'}</h2>
-                <p>{isSpanish ? 'Atendemos la mayoría de los años, marcas y modelos de vehículos.' : 'We serve most vehicle years, makes and models.'}</p>
+                <h2 id="paid-key-types">{isSpanish ? 'Tipos de llaves y controles' : 'Key and remote options'}</h2>
+                <p>{isSpanish ? 'El tipo de llave depende del modelo y del sistema de arranque.' : 'The right key depends on your model and ignition system.'}</p>
+
               </div>
               <ul className="paid-types">{keyTypes.map(type => <li key={type}>{type}</li>)}</ul>
             </div>
@@ -170,10 +159,8 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
         )}
 
         <section className="paid-wrap paid-section" aria-labelledby="paid-reviews">
-          <h2 id="paid-reviews">{isSpanish ? 'Reseñas de clientes en Google' : 'Google customer reviews'}</h2>
-          {item.generalReviews && <p>{isSpanish
-            ? 'Estas reseñas describen otros trabajos de nuestro equipo de cerrajería móvil.'
-            : 'These reviews describe other jobs handled by our mobile locksmith team.'}</p>}
+          <h2 id="paid-reviews">{isSpanish ? 'Qué opinan nuestros clientes en Google' : 'Google reviews of our locksmith service'}</h2>
+
           <div className="paid-review-grid">
             {lowerReviews.map(review => <ReviewCard key={review.author} review={review} isSpanish={isSpanish} />)}
           </div>
@@ -184,12 +171,14 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
           <section className="paid-band" aria-labelledby="paid-tow">
             <div className="paid-wrap paid-section paid-split">
               <div>
-                <h2 id="paid-tow">{isSpanish ? 'Evite la grúa y la espera en el concesionario' : 'Skip the tow and dealership wait'}</h2>
-                <p>{isSpanish ? 'Vamos hasta su auto con llaves y equipos de corte y programación. Ofrecemos servicio el mismo día.' : 'We come to your vehicle with keys, cutting equipment and programming tools. Same-day service is available.'}</p>
+                <h2 id="paid-tow">{isSpanish ? 'Antes de pedir una grúa' : 'Before you arrange a tow'}</h2>
+                <p>{isSpanish ? 'Si perdió la última llave, aún podríamos hacer otra junto al auto.' : 'Even if you lost your last key, we may be able to make another at your car.'}</p>
+
               </div>
               <div>
-                <h3>{isSpanish ? 'Su auto se queda donde está' : 'We come to you. You keep your car where it is.'}</h3>
-                <p>{isSpanish ? 'Cortamos y programamos su llave en el lugar. Llame ahora para enviar un técnico a su ubicación.' : 'We cut and program your replacement key on the spot. Call now to get a technician on the way.'}</p>
+                <h3>{isSpanish ? '¿El auto tiene botón de arranque?' : 'Does your car have a start button?'}</h3>
+                <p>{isSpanish ? 'Un mismo modelo puede usar distintos controles. Saber cómo arranca el auto nos ayuda a identificar el correcto.' : 'The same model can take different remotes. Knowing how you start the car helps us identify the right one.'}</p>
+
               </div>
             </div>
           </section>
@@ -207,10 +196,11 @@ export function AdLandingPage({ slug, onNavigate }: AdLandingPageProps) {
             <div>
               <h2 id="paid-final">{local?.trackingSlug === 'general-locksmith'
                 ? (isSpanish ? '¿Necesita un cerrajero en ' + cityName + '?' : 'Need a locksmith in ' + cityName + '?')
-                : keyReplacement || localLostKeys ? (isSpanish ? '¿Necesita una llave que funcione?' : 'Need a working car key?')
-                : urgent ? (isSpanish ? 'Pida un cerrajero móvil ahora' : 'Get a mobile locksmith on the way')
-                : (isSpanish ? 'Pida un cerrajero a domicilio' : 'Bring a locksmith to your door')}</h2>
-              <p>{isSpanish ? 'Ofrecemos servicio móvil el mismo día. Llame ahora para coordinar la visita.' : 'Same-day mobile service is available. Call now to arrange your visit.'}</p>
+                : vehicleKeys ? (isSpanish ? '¿Necesita una llave o un control?' : 'Need a key or remote?')
+                : serviceSlug === 'ignition-repair' ? (isSpanish ? '¿Necesita ayuda con el encendido?' : 'Need help with the ignition?')
+                : urgent ? (isSpanish ? '¿Necesita ayuda ahora?' : 'Need help now?')
+                : (isSpanish ? 'Programe una visita' : 'Schedule a visit')}</h2>
+
             </div>
             {callButton('ppc_final_call')}
           </div>

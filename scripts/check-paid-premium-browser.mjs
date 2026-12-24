@@ -36,7 +36,7 @@ try {
       assert.equal(await trust.count(), 1, note + ' missing or repeated call trust copy');
       assert(await trust.evaluate(node => node.previousElementSibling?.getAttribute('data-paid-cta') === 'ppc_hero_call'), note + ' trust copy must follow the hero call button');
       assert.equal(await trust.locator('a').getAttribute('href'), 'https://maps.google.com/maps?cid=16992150185739281311', note + ' wrong Google review destination');
-      assert.match(await trust.textContent(), /5\.0 on Google.*Call for an ETA.*Ask if we can beat it\./, note + ' missing qualified trust copy');
+      assert.match(await trust.textContent(), /Read our Google reviews.*Call for pricing and an estimated arrival time\./, note + ' missing qualified trust copy');
       if (width === 390) {
         const rating = await trust.locator('a').boundingBox();
         assert(rating && rating.y + rating.height <= height - 70, note + ' rating is behind sticky call bar');
@@ -55,7 +55,7 @@ try {
       const slug = cityName ? (segments[2] || 'emergency-locksmith') : segments[1];
       const captureId = cityName ? segments[1] + '-' + slug : slug;
       const localLostKeys = Boolean(cityName) && slug === 'lost-car-keys';
-      if (slug === 'lost-car-keys') assert.equal(await page.locator('h1').innerText(), 'All Keys Lost? Get a Replacement Today!', note);
+      if (slug === 'lost-car-keys') assert.equal(await page.locator('h1').innerText(), 'Lost your only car key' + (cityName ? ' in ' + cityName : '') + '?', note);
       if (cityName) {
         assert.equal(await page.locator('.paid-page').getAttribute('data-paid-city'), segments[1], note);
         if (!localLostKeys) assert((await page.locator('h1').innerText()).includes(cityName), note);
@@ -115,7 +115,7 @@ try {
       if (slug === 'car-key-replacement') {
         assert.equal(await page.locator('.paid-hero-proof [data-paid-review]').getAttribute('data-paid-review'), 'Ben A', note);
         assert.deepEqual(reviews, ['Ben A', 'ROBERTO YOUNG', 'Roger Celler'], note);
-        assert.match(await page.locator('#paid-tow').textContent(), /Skip the tow and dealership wait/, note);
+        assert.match(await page.locator('#paid-tow').textContent(), /Before you arrange a tow/, note);
         assert(await page.locator('#paid-key-types').isVisible(), note);
         assert.equal(await page.getByText('If the vehicle needs to be present', { exact: false }).count(), 0, note);
       }
@@ -124,7 +124,7 @@ try {
       if (slug === 'car-key-fob-programming') assert.equal(reviews[0], 'Jennifer Julien', note);
       if (slug === 'house-lockout') assert.equal(reviews[0], 'max katz', note);
       if (slug === 'truck-lockout') assert.equal(reviews[0], 'Jacob Maman', note);
-      if (slug === 'lock-repair') assert.equal(reviews[0], 'M L', note);
+      if (slug === 'lock-repair') assert.equal(reviews[0], 'Leilani Winterdaal', note);
       if (axe && url.startsWith('/lp/')) {
         await page.addScriptTag({ path: axe });
         const violations = await page.evaluate(async () => (await window.axe.run({
@@ -147,13 +147,16 @@ try {
         }
       }
     }
-    const spanishRoute = '/lp/local/lost-car-keys/?lang=es';
-    await page.goto(origin + spanishRoute);
-    const spanishTrust = page.locator('.paid-call-trust');
-    await spanishTrust.getByText('5 de 5 en Google · Ver reseñas', { exact: true }).waitFor();
-    assert.match(await spanishTrust.textContent(), /Llame para saber cuándo podemos llegar/);
-    assert.match(await spanishTrust.textContent(), /Pregunte si podemos mejorarlo/);
-    assert.equal(await page.locator('[data-paid-cta=ppc_hero_call]').getAttribute('href'), 'tel:+17542616528');
+    for (const route of routes.filter(r => r.path.split('/').filter(Boolean)[0] === 'lp' && ['local', 'parkland', 'coconut-creek', 'coral-springs', 'margate'].includes(r.path.split('/')[2]))) {
+      await page.goto(origin + route.path.replace(/\/?$/, '/') + '?lang=es');
+      const trust = page.locator('.paid-call-trust');
+      await trust.getByText('Ver reseñas en Google', { exact: true }).waitFor();
+      assert.match(await trust.textContent(), /Llame para consultar el precio y la hora estimada de llegada/);
+      assert.doesNotMatch(await trust.textContent(), /Pregunte si podemos mejorarlo|5 de 5/);
+      assert.equal(await page.locator('[data-paid-cta=ppc_hero_call]').getAttribute('href'), 'tel:+17542616528');
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), route.path);
+      assert.match(await page.locator('h1').innerText(), /¿|Llaves|Cerrajero|Cambio/);
+    }
     console.log(`All ${routes.length} premium paid URLs passed at ${width} × ${height}`);
     await context.close();
   }));
