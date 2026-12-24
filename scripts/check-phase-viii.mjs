@@ -71,8 +71,10 @@ try {
     }
     const home = await page.goto(base + (prefix || '/') + (prefix ? '/' : ''));
     assert.equal(home.status(), 200);
-    assert(await page.locator('section[aria-label="Why customers call us"], section[aria-label="Ventajas de nuestro servicio"]').count());
-    assert.equal(await page.locator('section[aria-label="Why customers call us"] h2, section[aria-label="Ventajas de nuestro servicio"] h2').count(), 3);
+    assert.equal(await page.locator('section[aria-label="Why customers call us"], section[aria-label="Ventajas de nuestro servicio"], #popular-locksmith-requests').count(), 0);
+    assert.equal(await page.locator('section[aria-labelledby="locksmith-quick-answers"] article').count(), 3);
+    assert.equal(await page.locator('section[aria-labelledby="locksmith-quick-answers"] a[href^="tel:"]').count(), 1);
+    assert(await page.locator('main a[href="' + prefix + '/services/"]').count() > 0);
 
     const contact = await page.goto(base + `${prefix}/contact/`);
     assert.equal(contact.status(), 200);
