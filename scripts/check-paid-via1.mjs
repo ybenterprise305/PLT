@@ -34,10 +34,10 @@ for (const file of Object.keys(baseline)) {
 assert.equal(groups.size, 17, 'Unexpected number of paid page services');
 for (const [slug, hashes] of groups) assert.equal(hashes.size, 1, 'Aliases differ for: ' + slug);
 const keyHtml = fs.readFileSync('dist/lp/car-key-replacement/index.html', 'utf8');
-assert(keyHtml.includes('Get a new car key made right at your location'), 'Requested headline missing');
-assert(keyHtml.includes('No towing needed.'), 'Towing FAQ revision missing');
+assert(keyHtml.includes('Need a new car key?'), 'Requested headline missing');
+assert(keyHtml.includes('Before you arrange a tow'), 'Towing FAQ revision missing');
 const fobHtml = fs.readFileSync('dist/lp/car-key-fob-programming/index.html', 'utf8');
-assert(fobHtml.includes('Cut and program a key for your vehicle'), 'Requested fob service line missing');
+assert(fobHtml.includes('We pair compatible remotes and smart keys'), 'Requested fob service line missing');
 for (const slug of ['truck-lockout', 'lock-repair']) {
   const html = fs.readFileSync('dist/lp/' + slug + '/index.html', 'utf8');
   assert.match(html, /<meta name="robots" content="noindex, follow"/);
@@ -66,8 +66,8 @@ for (const { pagePath, city, slug } of localPaths) {
   assert(html.includes('https://prolocksmith-tech.com' + pagePath), 'Missing self-referencing canonical: ' + pagePath);
   assert(html.includes('tel:+17542616528'), 'Unmodified business telephone required: ' + pagePath);
   if (pagePath.endsWith('/lost-car-keys/')) {
-    assert(html.includes('All Keys Lost? Get a Replacement Today!'), 'Urgent lost-key headline missing: ' + pagePath);
-    assert(html.includes('No original key? No tow needed.'), 'No-original and no-tow message missing: ' + pagePath);
+    assert(html.includes('Lost your only car key in ' + city + '?'), 'Urgent lost-key headline missing: ' + pagePath);
+    assert(html.includes('Even without the original, we can make a new key for compatible vehicles'), 'Compatibility message missing: ' + pagePath);
     assert.match(html, /class="paid-hero-proof paid-hero-inline-proof"[^>]*><figure[^>]*data-paid-review="Shai Mengelgrein"/, 'Verified lost-key review must be beside the hero CTA: ' + pagePath);
   } else {
     assert(html.indexOf('class="paid-hero"') < html.indexOf('class="paid-wrap paid-hero-proof"'), 'Review must follow hero: ' + pagePath);
@@ -75,11 +75,11 @@ for (const { pagePath, city, slug } of localPaths) {
   assert(!sitemap.includes('https://prolocksmith-tech.com' + pagePath), 'Paid page leaked into organic sitemap: ' + pagePath);
 }
 const requiredLocalCopy = [
-  ['/lp/coral-springs/', 'Your Local Coral Springs Locksmith', 'Call Your Local Locksmith', 'Which locksmith services do you offer in Coral Springs?'],
-  ['/lp/coral-springs/car-key-replacement/', 'Get a New Car Key Made at Your Location in Coral Springs', 'Call for a New Car Key', 'Can you make a car key without the original?'],
-  ['/lp/coral-springs/car-lockout/', 'Locked Out of Your Car in Coral Springs?', 'Call for Car Lockout Help', 'Can you unlock an SUV or pickup?'],
-  ['/lp/coral-springs/house-lockout/', 'Locked Out of Your Home in Coral Springs?', 'Call for House Lockout Help', 'Do you help with apartment and condo lockouts?'],
-  ['/lp/coral-springs/lock-rekeying/', 'Rekey Your Locks in Coral Springs', 'Call for Lock Rekeying', 'What does rekeying do?'],
+  ['/lp/coral-springs/', 'Mobile locksmith in Coral Springs', 'Call Your Local Locksmith', 'Can I schedule a visit after moving in?'],
+  ['/lp/coral-springs/car-key-replacement/', 'Car key replacement in Coral Springs', 'Call for a New Car Key', 'Can you copy my only working key?'],
+  ['/lp/coral-springs/car-lockout/', 'Locked out of your car in Coral Springs?', 'Call for Car Lockout Help', 'Will opening the door unlock the trunk?'],
+  ['/lp/coral-springs/house-lockout/', 'Locked out of your home in Coral Springs?', 'Call for House Lockout Help', 'Should I call my landlord first?'],
+  ['/lp/coral-springs/lock-rekeying/', 'Lock rekeying in Coral Springs', 'Call for Lock Rekeying', 'Can one key open every door?'],
 ];
 for (const [pagePath, headline, cta, faq] of requiredLocalCopy) {
   const html = fs.readFileSync('dist' + pagePath + 'index.html', 'utf8');

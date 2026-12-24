@@ -214,10 +214,10 @@ async function check({ record, viewport, scenario }) {
       await page.locator('.paid-page[lang=es]').waitFor();
       const localLostKeys = record.path.endsWith('/lost-car-keys');
       if (localLostKeys) {
-        assert.equal(await page.locator('h1').innerText(), '¿Perdió todas las llaves? ¡Consiga una nueva hoy!');
+        assert.equal(await page.locator('h1').innerText(), '¿Perdió la única llave de su auto en ' + names[city] + '?');
         assert((await page.locator('.paid-eyebrow').innerText()).includes(names[city]));
       } else {
-        assert.match(await page.locator('h1').innerText(), /cerrajero|llave de auto|quedó fuera|combinación/i);
+        assert.match(await page.locator('h1').innerText(), /cerrajero|llaves de auto a domicilio|dejó las llaves dentro del auto|quedó fuera|combinación/i);
         assert((await page.locator('h1').innerText()).includes(names[city]));
       }
       assert.match(await page.locator('#paid-faq').innerText(), /preguntas/i);
