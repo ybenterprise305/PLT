@@ -5,6 +5,25 @@ import { useLanguage } from '../context/LanguageContext';
 
 import { recentJobsPath as pagePath, recentJobGroups as groups, recentJobPath, photoSource, photoSources, type Text } from '../data/recentJobsMedia';
 
+const fieldNotes: Record<string, Text> = {
+  '/services/automotive-locksmith': [
+    'Compare the two fobs in the first photo, then watch the remote test below. A flash from the car can confirm a button press. To check a spare, keep the original out of range and try starting the car with the spare alone.',
+    'En la primera foto hay dos controles. En el video se ve la prueba junto al auto. Aunque las luces respondan al botón, falta comprobar el arranque. Aleje el control original y pruebe encender el auto solo con la copia.',
+  ],
+  '/services/residential-locksmith': [
+    'Look at the keypad above the handle in the middle photo. If yours beeps but the bolt stops halfway, keep the door open and turn the inside knob on the deadbolt by hand. If it moves freely, check the opening in the frame for fresh scrape marks before buying another keypad.',
+    'Fíjese en el cerrojo con teclado de la foto central. Si el teclado suena y el pasador se queda a medio camino, abra la puerta y gire la perilla interior del cerrojo. Si gira sin esfuerzo, busque marcas de roce en el marco antes de comprar otro teclado.',
+  ],
+  '/services/commercial-locksmith': [
+    'The first photo shows the latch at the edge of the door. The next shows a lever with an electronic reader. When reporting a problem, tell the building manager what happens after the reader accepts a badge. Does the lever move? Does the latch pull back? Those details help separate a badge issue from a mechanical one.',
+    'La primera imagen muestra el pestillo en el canto de la puerta y la siguiente, una manija con lector electrónico. Si el lector acepta la tarjeta, dígale al administrador qué pasa al bajar la manija. ¿Se mueve la manija? ¿Se retrae el pestillo? Así podrá orientar la revisión del mecanismo.',
+  ],
+  '/services/lock-rekeying': [
+    'The small pins in the kit fit inside a lock cylinder. Changing their sizes lets a different key turn the same cylinder. After a rekey, keep each door open and check both keys. The new one should turn smoothly and the old one should no longer turn.',
+    'Los pines del estuche van dentro del cilindro. Al cambiar la combinación de tamaños, se conserva el cilindro y se usa otra llave. Antes de cerrar cada puerta, pruebe las dos llaves con la puerta abierta. La nueva debe girar con facilidad y la anterior debe dejar de funcionar.',
+  ],
+};
+
 const videos: { stem: string; label: Text; caption: Text; seconds: Text }[] = [
   { stem: 'vehicle-key-fob-check', label: ['Checking a vehicle key fob', 'Prueba de un control de auto'], caption: ['A remote is tested beside a vehicle. The clip plays in full with the original sound.', 'Se prueba un control junto a un vehículo. El video está completo y conserva el audio original.'], seconds: ['0:10', '0:10'] },
   { stem: 'key-cutting-machine', label: ['A key-cutting machine at work', 'Una máquina cortadora de llaves en acción'], caption: ['A close-up of the machine cutting a car key. The sound comes from the original recording.', 'Un primer plano de la máquina mientras corta una llave de auto. Se conserva el audio original.'], seconds: ['0:11', '0:11'] },
@@ -16,12 +35,12 @@ export function RecentJobsPage() {
   const lang = isSpanish ? 1 : 0;
   const title = isSpanish ? 'Trabajos recientes' : 'Recent Jobs';
   const description = isSpanish
-    ? 'Fotos y videos reales de Pro Locksmith Tech: llaves de auto, cerraduras residenciales, herrajes comerciales y nuestro taller móvil.'
-    : 'See real photos and videos of Pro Locksmith Tech’s car key jobs, home locks, commercial door hardware and mobile workshop.';
+    ? 'Vea 12 fotos de trabajos de cerrajería y tres videos del taller móvil. Aprenda qué comprobar al recibir una llave o al probar una cerradura.'
+    : 'Explore 12 locksmith job photos and three videos, from a car remote test to a tour of the van. Learn what to check when you get a new key.';
 
   return (
     <div className="mx-auto max-w-6xl space-y-10 px-5 py-10 sm:space-y-14 sm:py-14">
-      <SEOHead title={title + ' | Pro Locksmith Tech'} description={description} canonicalPath={pagePath} />
+      <SEOHead title={(isSpanish ? 'Fotos y videos de trabajos de cerrajería' : 'Recent Locksmith Jobs in Photos and Videos') + ' | Pro Locksmith Tech'} description={description} canonicalPath={pagePath} />
       <Breadcrumbs trail={[[title, pagePath]]} />
       <header className="space-y-3">
         <h1 className="font-heading text-4xl font-bold text-white sm:text-5xl">{title}</h1>
@@ -40,6 +59,7 @@ export function RecentJobsPage() {
               <h3 className="font-heading text-xl font-bold text-white sm:text-2xl">{group.title[lang]}</h3>
               <LocalizedA href={group.path} className="plt-text-link inline-flex min-h-11 items-center">{isSpanish ? 'Ver servicio' : 'View service'}</LocalizedA>
             </div>
+            <p className="max-w-3xl leading-7 text-slate-200">{fieldNotes[group.path][lang]}</p>
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {group.photos.map(photo => {
                 return (
