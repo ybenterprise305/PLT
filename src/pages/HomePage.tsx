@@ -105,7 +105,10 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
               {isSpanish ? 'Ver opiniones' : 'Read reviews'} <ArrowRight size={16} aria-hidden="true" />
             </a>
           </div>
-          <div className="mt-7 text-center">
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <LocalizedA href="/services/key-replacement" className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-slate-600 px-5 py-3 text-base font-semibold text-white hover:border-amber-400">
+              {isSpanish ? 'Reemplazo de llaves de auto' : 'Car key replacement'} <ArrowRight className="h-4 w-4" />
+            </LocalizedA>
             <LocalizedA href="/services" className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-slate-600 px-5 py-3 text-base font-semibold text-white hover:border-amber-400">
               {isSpanish ? 'Ver todos los servicios' : 'Explore all services'} <ArrowRight className="h-4 w-4" />
             </LocalizedA>
