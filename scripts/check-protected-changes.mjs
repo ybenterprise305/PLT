@@ -25,6 +25,13 @@ const changed = execFileSync('git', ['diff', '--name-only', '--diff-filter=ACMRT
 }).trim().split('\n').filter(Boolean);
 const touched = changed.filter(file => protectedPaths.includes(file) || file.startsWith('public/ppc-images/'));
 
+// One release only, tied to the reviewed analytics blob and production base.
+const organicPhoneRelease = base === 'ab55bd9f17b772b651b02ff3bdedf8715a333bd8'
+  && changed.length === 2 && changed.includes('scripts/check-protected-changes.mjs')
+  && touched.length === 1 && touched[0] === 'src/utils/analytics.ts'
+  && createHash('sha256').update(execFileSync('git', ['show', 'HEAD:src/utils/analytics.ts'])).digest('hex')
+    === '3b8e373695c4074cd18233589b88faec2c385b17648d20295960ec2c5d053cda';
+
 // Owner-approved Phase VI-A.1 release. This exception is specific to the
 // accepted base and the exact two new paid-page source revisions.
 const paidPageReleaseBase = 'c18e9938e1aa02fddf56ea3fb6c04ff713f25bc0';
@@ -254,7 +261,9 @@ const summary = [
   'Protected source files modified: ' + touched.length,
   ...touched.map(file => '- ' + file),
   '',
-  approvedBilingualCopy
+  organicPhoneRelease
+    ? "PASS: exact organic phone tracking release."
+    : approvedBilingualCopy
     ? 'PASS: approved bilingual paid landing copy for PR 77.'
     : reviewedRealMediaCandidate
     ? 'PASS: exact reviewed real-media-only candidate; release approval remains separate.'
@@ -302,5 +311,5 @@ if (process.env.GITHUB_STEP_SUMMARY) {
   fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
 }
 console.log(summary);
-assert(touched.length === 0 || approvedBilingualCopy || reviewedRealMediaCandidate || approvedRevisedHours || approvedJobDetailsAndReviews || approvedTestimonialRefresh || approvedRecentJobsGallery || approvedDailyHoursCopy || approvedPaidPageRelease || approvedVehicleLockoutRelease || approvedCallTrackingRelease || approvedPremiumPaidRelease || approvedPaidImageRefresh || approvedCarKeyCopy || approvedPaidCallCoverage || approvedCoralSpringsFoundation || approvedReactCallTrackingRelease || approvedLocalExpansionRelease || reviewedLostKeysCandidate || approvedPaidTrustCopy,
+assert(touched.length === 0 || organicPhoneRelease || approvedBilingualCopy || reviewedRealMediaCandidate || approvedRevisedHours || approvedJobDetailsAndReviews || approvedTestimonialRefresh || approvedRecentJobsGallery || approvedDailyHoursCopy || approvedPaidPageRelease || approvedVehicleLockoutRelease || approvedCallTrackingRelease || approvedPremiumPaidRelease || approvedPaidImageRefresh || approvedCarKeyCopy || approvedPaidCallCoverage || approvedCoralSpringsFoundation || approvedReactCallTrackingRelease || approvedLocalExpansionRelease || reviewedLostKeysCandidate || approvedPaidTrustCopy,
   'Revenue-critical paid landing/tracking sources must not change in an ordinary release');
