@@ -19,7 +19,7 @@ export function realServicePhoto(stem: string, enAlt: string, esAlt: string): Se
 }
 
 const realPhotos: Record<string, ServiceImage> = {
-  'emergency-lockout-service': realServicePhoto('residential-entry-handle-and-deadbolt', 'Front-door handle and deadbolt on a residential entry door', 'Manija y cerrojo en una puerta exterior de vivienda'),
+  'emergency-lockout-service': realServicePhoto('mobile-locksmith-at-vehicle', 'Mobile locksmith working beside the open driver door of a car', 'Cerrajero móvil trabajando junto a la puerta abierta de un auto'),
   'key-duplication': realServicePhoto('actual-key-cutting-machine', 'Automotive key cutting machine used by Pro Locksmith Tech', 'Máquina de corte de llaves automotrices de Pro Locksmith Tech'),
   'emergency-locksmith-service': realServicePhoto('mobile-locksmith-van-workbench', 'Key-cutting equipment and tools inside the mobile locksmith workshop', 'Equipo de corte de llaves y herramientas dentro del taller móvil de cerrajería'),
   'residential-locksmith': realServicePhoto('residential-entry-handle-and-deadbolt', 'Decorative front-door handle and deadbolt on a residential entry door', 'Manija decorativa y cerrojo en una puerta exterior de vivienda'),

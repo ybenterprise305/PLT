@@ -10,7 +10,7 @@ const outputDir = path.resolve('public/service-images');
 await mkdir(outputDir, { recursive: true });
 // Keep the twelve legacy URLs resolving, but source them only from vetted real photographs.
 const serviceStems = {
-  'emergency-lockout-service': 'residential-entry-handle-and-deadbolt',
+  'emergency-lockout-service': 'mobile-locksmith-at-vehicle',
   'residential-locksmith': 'residential-entry-handle-and-deadbolt',
   'commercial-locksmith': 'commercial-door-lock-hardware',
   'automotive-locksmith': 'mobile-locksmith-at-vehicle',
