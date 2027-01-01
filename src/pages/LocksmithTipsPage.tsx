@@ -21,7 +21,7 @@ export function LocksmithTipsPage() {
   const [query, setQuery] = useState('');
   const title = es ? 'Guías de cerrajería móvil' : 'Locksmith guides and customer resources';
   const description = es
-    ? 'Guías para identificar llaves de auto, comparar presupuestos de cerrajería y decidir qué ayuda pedir si se queda sin acceso.'
+    ? 'Guías para identificar llaves de auto, entender cómo funcionan las cerraduras y decidir qué ayuda pedir si se queda sin acceso.'
     : 'Customer guides for car key compatibility, lockouts, pricing, home locks and commercial door access.';
   const find = (value: string) => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
   const results = LOCKSMITH_TIPS_DATA.flatMap(guide => {

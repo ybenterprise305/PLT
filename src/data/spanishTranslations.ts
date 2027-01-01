@@ -132,7 +132,7 @@ export const SPANISH_SERVICES: Record<string, SpanishServiceTranslation> = {
       'Servicio cuando ha perdido todas las llaves (All Keys Lost)',
       'Corte de llaves compatibles',
       'Llaves tipo navaja, llaves tradicionales y controles remotos',
-      'Consulte qué incluye el presupuesto',
+      'Servicio móvil en su ubicación',
       'Prueba completa de encendido y seguros antes de finalizar'
     ]
   },
@@ -211,7 +211,7 @@ export const SPANISH_SERVICES: Record<string, SpanishServiceTranslation> = {
   'key-replacement': {
     name: 'Reemplazo de Llaves', badge: 'Llaves de Reemplazo', categoryName: 'Automotriz',
     shortDescription: 'Ayuda cuando pierde, rompe o necesita reemplazar una llave.',
-    fullDescription: 'Una llave puede abrir la puerta del auto y aun así necesitar un chip programado para arrancar. Pregunte si el precio incluye el corte, la programación y la prueba del control.',
+    fullDescription: 'Una llave puede abrir la puerta del auto y aun así necesitar un chip programado para arrancar. Cortamos la llave, programamos el chip y probamos el arranque en su auto.',
     features: ['Llaves de reemplazo', 'Corte de llaves', 'Llaves de autos compatibles', 'Servicio en su ubicación']
   },
   'lock-installation': {

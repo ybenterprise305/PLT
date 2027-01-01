@@ -1,3 +1,4 @@
+import { LocalGuides } from '../components/LocalGuides';
 import { decisions } from '../data/serviceDecisions';
 import { CoralSpringsLink } from '../components/CoralSpringsLink';
 import { PhoneText } from '../components/WebsitePhone';
@@ -80,12 +81,12 @@ export function ServiceDetailPage({ slug, onNavigate }: ServiceDetailPageProps) 
     ? (isSpanish ? 'Reemplazo de llaves de auto' : 'Car Key Replacement')
     : (isSpanish && esData ? esData.name : service.name));
   const serviceShortDesc = pick?.shortDescription ?? (service.slug === 'key-replacement'
-    ? (isSpanish ? 'Para confirmar el servicio, díganos dónde está el auto, el año, la marca y el modelo, y si le queda una llave que arranca el motor.' : 'Tell us where the car is parked, its year, make and model, and whether you still have a key that starts it.')
+    ? (isSpanish ? '¿Perdió las llaves del auto? Cortamos y programamos llaves y controles a domicilio, incluso si perdió todas las llaves. Al llamar, indique su ubicación y el año, la marca y el modelo del auto.' : 'Lost your car keys? We cut and program replacement keys and fobs on site even if every key is missing. When you call, tell us your location and the year, make and model.')
     : (isSpanish && esData ? esData.shortDescription : service.shortDescription));
   const serviceFullDesc = pick?.fullDescription ?? (service.slug === 'key-replacement'
     ? (isSpanish
-      ? 'Una llave de metal puede abrir la puerta sin arrancar el motor. Para comparar precios, pregunte si el presupuesto incluye el corte, la programación del chip y la prueba del control. Si dejó la llave dentro del auto, tal vez solo necesite una apertura.'
-      : 'A metal blade may open the door even if the engine needs a programmed chip to start. Ask whether the quote covers cutting, programming and testing the remote. If you can see your key inside the car, you may only need help getting in.')
+      ? 'Una llave de metal puede abrir la puerta sin arrancar el motor. Cortamos la llave, programamos el chip y comprobamos que arranque el auto. Si dejó la llave dentro del auto, tal vez solo necesite una apertura.'
+      : 'A metal blade may open the door even if the engine needs a programmed chip to start. We cut the key, program the chip and test it in your car. If you can see your key inside the car, you may only need help getting in.')
     : (isSpanish && esData ? esData.fullDescription : service.fullDescription));
   const serviceFeatures = isSpanish && esData ? esData.features : service.features;
 
@@ -172,7 +173,7 @@ export function ServiceDetailPage({ slug, onNavigate }: ServiceDetailPageProps) 
         <ServiceTestimonials slug={service.slug} />
 
         <section className="plt-paper max-w-4xl mx-auto rounded-xl border p-6 sm:p-8">
-          <h2 className="font-heading text-xl sm:text-2xl font-bold text-white mb-3">{pick?.heading ?? (isSpanish ? '¿Qué incluye el reemplazo de la llave?' : 'What does a replacement key include?')}</h2>
+          <h2 className="font-heading text-xl sm:text-2xl font-bold text-white mb-3">{pick?.heading ?? (isSpanish ? '¿Cómo funciona la llave nueva?' : 'How does the new key start the car?')}</h2>
           <p className="text-base leading-8 text-slate-300">{serviceFullDesc}</p>
           {pick && <p className="mt-4 text-base leading-8 text-slate-300">{pick.tip}</p>}
           <div className="mt-5 flex flex-wrap items-center gap-3 text-sm font-semibold text-amber-300">
@@ -281,7 +282,8 @@ export function ServiceDetailPage({ slug, onNavigate }: ServiceDetailPageProps) 
         )}
 
         <div className="flex flex-wrap gap-x-6 gap-y-2">
-          <CompletedWorkLink topic={service.slug} />
+          <LocalGuides service={service.slug} />
+            <CompletedWorkLink topic={service.slug} />
           <LocalizedA href="/service-areas" className="inline-flex min-h-11 items-center font-semibold text-amber-300 underline underline-offset-4">
             {isSpanish ? 'Consulte nuestras áreas de servicio' : 'Find mobile locksmith coverage near you'}
           </LocalizedA>

@@ -1,3 +1,5 @@
+import { SpanishDriverBlog } from './SpanishDriverBlog';
+import { useLanguage } from '../context/LanguageContext';
 import { articleCards } from '../data/articleCards';
 import { PhoneText } from '../components/WebsitePhone';
 import { Breadcrumbs } from '../components/Breadcrumbs';
@@ -15,6 +17,7 @@ interface BlogListPageProps {
 export function BlogListPage({ onNavigate }: BlogListPageProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
+  if (useLanguage().isSpanish) return <SpanishDriverBlog />;
   const filteredPosts = selectedCategory === 'all'
     ? BLOG_POSTS
     : BLOG_POSTS.filter(post => post.category.toLowerCase() === selectedCategory.toLowerCase());
@@ -92,7 +95,7 @@ export function BlogListPage({ onNavigate }: BlogListPageProps) {
       {/* Articles Grid */}
       <section className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 mb-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {filteredPosts.map((post) => (
+          {filteredPosts.map((post, index) => (
             <article
               key={post.id}
               onClick={() => onNavigate(`/blog/${post.slug}`)}
@@ -105,7 +108,9 @@ export function BlogListPage({ onNavigate }: BlogListPageProps) {
                     src={post.image}
                     alt={post.imageAlt}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    loading="lazy"
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    srcSet={post.image.endsWith('-720.webp') ? post.image.replace('-720.', '-480.') + ' 480w, ' + post.image + ' 720w' : undefined}
+                    sizes="(max-width:640px) 90vw, 380px"
                   />
                   <div className="absolute top-3 left-3">
                     <span className="px-2.5 py-1 rounded-md text-[11px] font-black uppercase tracking-wider bg-slate-950/90 text-amber-400 border border-slate-800 backdrop-blur-sm">
@@ -144,7 +149,7 @@ export function BlogListPage({ onNavigate }: BlogListPageProps) {
                 </span>
 
                 <span className="text-[11px] text-slate-400 font-medium">
-                  {post.author.replace(' Team', '')}
+                  PLT LLC
                 </span>
               </div>
             </article>
@@ -164,7 +169,7 @@ export function BlogListPage({ onNavigate }: BlogListPageProps) {
               Locked Out Right Now? We Come to You.
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
-              Don't wait for business hours. Pro Locksmith Tech provides fast on-site dispatch across Broward, Miami-Dade, and Palm Beach counties.
+              Call Sunday through Thursday from 6:45 AM to 11:30 PM or Friday from 6:45 AM to 4 PM for an arrival estimate. Closed Saturday. Holiday hours follow the same schedule.
             </p>
           </div>
 

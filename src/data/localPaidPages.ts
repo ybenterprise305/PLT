@@ -100,7 +100,7 @@ const CORAL_SPRINGS_PAGES: LocalPaidPage[] = [
     serviceSlug: 'car-lockout',
     en: {
       headline: "Locked out of your car in Coral Springs?",
-      lead: "We come to your parked car to help you get back in. If someone inside is in danger, call 911 first.",
+      lead: "We come to your parked car to help you get back in.",
       call: "Call for Car Lockout Help",
       benefits: ["Keys on the seat", "Doors locked with the engine running", "Keys in the trunk"],
       faqs: [
@@ -110,7 +110,7 @@ const CORAL_SPRINGS_PAGES: LocalPaidPage[] = [
     },
     es: {
       headline: "¿Dejó las llaves dentro del auto en Coral Springs?",
-      lead: "Vamos hasta su auto para abrirlo. Si alguien dentro está en peligro, llame primero al 911.",
+      lead: "Vamos hasta su auto para abrirlo.",
       call: "Llamar para abrir el auto",
       benefits: ["Llaves en el asiento", "Auto cerrado con el motor encendido", "Llaves en el maletero"],
       faqs: [

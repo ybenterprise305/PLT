@@ -211,8 +211,8 @@ export function ContactPage() {
                     </strong>
                     <span className="text-xs text-slate-400">
                       {isSpanish 
-                        ? 'Antes de reservar, pregunte qué incluye el precio y cuándo podría llegar el técnico.'
-                        : 'Before booking, ask what the estimate includes and when a technician could arrive.'}
+                        ? 'Le damos una hora estimada de llegada al confirmar la visita.'
+                        : 'We’ll give you an estimated arrival time when we confirm your visit.'}
                     </span>
                   </div>
                 </div>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Globe } from 'lucide-react';
-import { canonicalLink, switchPath } from '../utils/locale';
+import { canonicalLink, switchPath, hasSpanishVersion } from '../utils/locale';
 import { useLanguage } from '../context/LanguageContext';
 
 interface LanguageToggleProps {
@@ -17,6 +17,8 @@ export function LanguageToggle({ variant = 'standard', className = '' }: Languag
   };
   const href = (next: 'en' | 'es') => canonicalLink(switchPath(path, next));
 
+  const article = path.split(/[?#]/)[0];
+  if (language === 'en' && /^\/(blog|tips)\/[^/]+\/?$/.test(article) && !hasSpanishVersion(article)) return null;
   if (variant === 'compact') {
     return (
       <div className={`inline-flex items-center rounded-md bg-slate-900 border border-slate-700/80 p-0.5 text-[11px] font-bold ${className}`}>

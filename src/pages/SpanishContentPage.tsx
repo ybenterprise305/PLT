@@ -1,3 +1,4 @@
+import { LocalGuides } from '../components/LocalGuides';
 import { decisions } from '../data/serviceDecisions';
 import { CoralSpringsLink } from '../components/CoralSpringsLink';
 import { PhoneText } from '../components/WebsitePhone';
@@ -43,7 +44,7 @@ export function SpanishContentPage({ path }: Props) {
   const details = service && pick ? {...SPANISH_SERVICES[service.slug], ...pick} : service?.slug === 'key-replacement' ? {
     ...SPANISH_SERVICES[service.slug],
     name: 'Reemplazo de llaves de auto',
-    shortDescription: 'Díganos dónde está el auto, el año, la marca y el modelo, y si todavía tiene una llave que arranca el motor.',
+    shortDescription: '¿Perdió las llaves del auto? Cortamos y programamos llaves y controles a domicilio, incluso si perdió todas las llaves. Al llamar, indique su ubicación y el año, la marca y el modelo del auto.',
     fullDescription: SPANISH_SERVICES['key-replacement'].fullDescription,
   } : service ? SPANISH_SERVICES[service.slug] : undefined;
   const fallback = service ? serviceFallbacks[service.slug] : undefined;
@@ -116,7 +117,7 @@ export function SpanishContentPage({ path }: Props) {
 
       {service && (
         <section className="plt-paper mx-auto my-4 max-w-6xl rounded-xl border px-5 py-7 sm:px-8">
-          <h2 className="mb-5 font-heading text-2xl font-bold">{pick?.heading ?? '¿Qué incluye una llave de reemplazo?'}</h2>
+          <h2 className="mb-5 font-heading text-2xl font-bold">{pick?.heading ?? 'Cómo funciona la llave nueva'}</h2>
           <p className="mb-6 max-w-3xl text-base leading-8 text-slate-300">{details?.fullDescription || desc}</p>
           {pick && <p className="mb-6 text-base leading-8">{pick.tip}</p>}
           {fobPhoto && (
@@ -130,6 +131,7 @@ export function SpanishContentPage({ path }: Props) {
             ))}
           </div>
           <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+            <LocalGuides service={service.slug} />
             <CompletedWorkLink topic={service.slug} />
             <CoralSpringsLink topic={service.slug} />
             <LocalizedA href="/service-areas" className="inline-flex min-h-11 items-center font-semibold text-amber-300 underline underline-offset-4">
@@ -158,9 +160,10 @@ export function SpanishContentPage({ path }: Props) {
 
       {path === '/contact' && (
         <section className="mx-auto max-w-4xl space-y-3 px-5 py-6" aria-labelledby="contact-payment">
-          <h2 id="contact-payment" className="font-heading text-2xl font-bold">Formas de pago y precios</h2>
+          <p>Para agilizar la llamada, indique dónde necesita el servicio. Si es para un auto, diga el año, la marca y el modelo.</p>
+          <h2 id="contact-payment" className="font-heading text-2xl font-bold">Formas de pago</h2>
           <p className="text-slate-300">Aceptamos {PAYMENT_METHODS.es}.</p>
-          <p className="text-slate-300">El precio depende del servicio, el vehículo o la cerradura, las piezas necesarias y la ubicación. Llame al <PhoneText /> para consultar el precio de su servicio.</p>
+          <p className="text-slate-300">Llámenos al <PhoneText /> para solicitar servicio a domicilio.</p>
         </section>
       )}
 

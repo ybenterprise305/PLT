@@ -5,7 +5,7 @@ export const articleCards: Record<string, string> = {
   "/blog/condo-lock-change-south-florida-checklist": "Check association rules, common access and contractor hours before scheduling.",
   "/blog/can-locksmith-make-car-key-without-original": "Compare mobile and dealer options when no copy remains.",
   "/blog/why-is-my-key-fob-not-working": "Try a button-by-button check before replacing the remote.",
-  "/blog/how-much-does-car-key-programming-cost": "Find out who pays if a customer-supplied remote cannot be paired.",
+  "/blog/how-much-does-car-key-programming-cost": "Why matching buttons alone cannot tell you whether a remote will work.",
   "/blog/rekeying-vs-changing-locks-difference": "Match a security concern or mechanical fault to the right work.",
   "/blog/what-to-do-when-locked-out-of-car": "Check for existing assistance and explain where the keys are.",
   "/blog/what-to-do-when-locked-out-of-house": "Work out whether to call a keyholder, building manager or locksmith.",

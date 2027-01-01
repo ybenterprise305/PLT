@@ -70,34 +70,23 @@ export const LOCKSMITH_TIPS_DATA: LocksmithGuide[] = [
   },
   {
     slug: 'locksmith-pricing-factors',
-    title: "What affects a mobile locksmith estimate?",
-    summary: "Use a written scope to separate the visit, labor and materials. A small change in the job can explain a large difference between estimates.",
-    category: 'Pricing', service: ['Contact dispatch about an estimate', '/contact'], related: [keys, ['Car key programming cost factors', '/blog/how-much-does-car-key-programming-cost'], ['Lock rekeying', '/services/lock-rekeying']],
-    comparison: { caption: 'Questions to ask for a comparable estimate', columns: ['Service', 'Ask about'], rows: [
-      ['Lockout', 'What the visit and opening include, and when extra work would need approval.'],
-      ['Rekey or replace', 'How many locks and keys are included, and whether new hardware or repair is needed.'],
-      ['Car key replacement', 'The part, blade cutting, programming, verification and whether a working key is available.'],
-      ['Commercial door', 'Whether the fault is in the lock, the door alignment or another component, and who can assess any rated opening.'],
-    ]},
+    title: "What affects the cost of mobile locksmith service",
+    summary: "A working lock with a lost key and a damaged door can look like the same problem from outside. The work involved can be very different.",
+    category: 'Pricing', service: ['Mobile locksmith service', '/contact'], related: [keys, auto],
     sections: [
-      ["Count the work in units", "One front door might have two keyed cylinders. A request for three doors could therefore involve more than three locks. Count the cylinders, desired keys and any parts you already own before comparing two offers."],
-      ["Clarify the minimum charge", "Ask whether the service visit is included in the labor figure or added to it. If another person might bring a spare, ask when a cancellation charge would apply. Write down what is payable if no work goes ahead."],
-      ["Agree on a point to pause", "If a repair turns into a replacement, ask for a revised total before approving the part. Keep the itemized receipt with the model information so you can identify the hardware later."],
+      ["Getting back inside", "A key left on the kitchen counter usually calls for a door opening. When a handle spins without moving the latch, the technician may also need to repair a part before the door can close securely."],
+      ["Keeping your existing lock", "If the door closes smoothly, rekeying changes which keys work while keeping the handle and deadbolt. A broken cylinder or a split frame needs a different repair. Each entrance can have its own combination."],
+      ["Replacing a vehicle key", "Cutting the blade lets a key turn a lock. Many cars also need a programmed chip or remote to start. The vehicle’s security system determines the equipment and programming time involved."]
     ],
     es: {
-      title: "Cómo comparar presupuestos de cerrajería móvil",
-      summary: "Dos presupuestos pueden parecer muy distintos si uno incluye la visita y el otro solo indica la mano de obra. Compare el mismo trabajo en ambos.",
-      service: ['Contactar para consultar un presupuesto', '/contact'],
-      related: [['Reemplazo de llaves de auto', '/services/key-replacement'], ['Cambio de combinación de cerraduras', '/services/lock-rekeying']],
-      comparison: { caption: 'Preguntas para comparar presupuestos', columns: ['Servicio', 'Qué preguntar'], rows: [
-        ['Apertura', 'Qué incluye la visita y cuándo se solicitaría su aprobación para trabajo adicional.'],
-        ['Cambio de combinación o cerradura', 'Cuántas cerraduras y llaves incluye, y si hacen falta piezas nuevas.'],
-        ['Llave de auto', 'Si incluye el repuesto, corte, programación y prueba de funciones.'],
-      ]},
+      title: "Qué influye en el costo de un servicio de cerrajería",
+      summary: "Dejar una llave adentro y tener una cerradura averiada pueden parecer el mismo problema desde afuera. El trabajo que hace falta cambia según la causa.",
+      service: ['Cerrajero a domicilio','/contact'],
+      related: [['Apertura de puertas','/services/emergency-lockout-service'],['Cambio de combinación','/services/lock-rekeying']],
       sections: [
-        ["Cuente los cilindros y las copias", "Una sola puerta puede llevar una cerradura en la manija y un cerrojo aparte. Indique cuántos cilindros quiere cambiar y con cuántas llaves desea quedarse al final."],
-        ["Aclare el costo de la visita", "Pregunte si el desplazamiento se descuenta del trabajo o se cobra por separado. Si un familiar va en camino con una copia, averigüe hasta qué momento puede cancelar sin costo."],
-        ["Si cambia el trabajo, revise el total", "Cuando una reparación requiera sustituir una pieza, pida el nuevo importe antes de autorizarla. Guarde el recibo detallado y la referencia del modelo instalado por si necesita otro repuesto."],
+        ["Volver a entrar", "Si la llave quedó en la cocina, suele bastar con abrir la puerta. Si la manija gira sin mover el pestillo, quizá haya que reparar una pieza para que la puerta vuelva a cerrar bien."],
+        ["Conservar la cerradura", "Cuando el mecanismo funciona, podemos cambiar la combinación del cilindro y conservar la manija y el cerrojo. Una cerradura rota o un marco partido requieren otro tipo de reparación."],
+        ["Hacer una llave de auto", "El corte permite que la llave gire en la cerradura. Muchos autos también necesitan un chip o control programado para arrancar. El sistema de seguridad determina qué equipo se utiliza y cuánto tarda el trabajo."]
       ],
     },
   },
@@ -112,7 +101,7 @@ export const LOCKSMITH_TIPS_DATA: LocksmithGuide[] = [
       ["Car door locked? Check your coverage before booking a visit", "If you already use the manufacturer’s app, look for remote unlock. With a rental, use the assistance number on the agreement. For your own car, ask your roadside provider whether it must dispatch the locksmith itself. Some plans require approval before you hire anyone. Tell them whether the key is on the seat or missing entirely. Getting the door open only solves the first problem."],
       ["At a gate or apartment lobby, ask which entrance your pass covers", "Try the resident intercom or call the number posted at the entrance. Tell management the gate name and what the reader displayed. If a replacement fob opens the lobby but the garage rejects it, ask whether parking access was transferred. Once you reach your apartment, check whether the lease includes an after-hours key service and what it costs."],
       ["At work, check who can authorize entry", "Call the shift lead or building security. Ask whether a supervisor can meet you with a spare and whether your badge works outside normal hours. If the building is open but your suite is locked, confirm who can approve a locksmith visit and be present to show authorization."],
-      ["Before a locksmith heads out", "Name the exact door and say what you need afterward. For example, “My car is in the garage on level two. I have access to the garage, but my only key is in the trunk.” Ask what proof to have ready, whether that access is possible for your vehicle and what the quoted amount covers. If roadside assistance is already sending someone, confirm cancellation before booking a second visit."],
+      ["Before a locksmith heads out", "Name the exact door and say what you need afterward. For example, “My car is in the garage on level two. I have access to the garage, but my only key is in the trunk.” If roadside assistance is already sending someone, confirm cancellation before booking a second visit."],
     ],
     es: {
       title: "¿A quién llamar si se quedó afuera?",
@@ -121,8 +110,8 @@ export const LOCKSMITH_TIPS_DATA: LocksmithGuide[] = [
       related: [['Factores que afectan el precio', '/tips/locksmith-pricing-factors'], ['Contacto de servicio móvil', '/contact']],
       sections: [
         ["Distinga la entrada común de la privada", "Si la tarjeta no abre el portón del garaje, consulte al administrador antes de pedir que le abran el apartamento. Una tarjeta desactivada y una cerradura dañada se resuelven de manera distinta."],
-        ["Revise la asistencia disponible", "En un auto alquilado, consulte las instrucciones de la agencia. Si está frente al negocio, localice al encargado de las llaves. En una vivienda alquilada, pregunte si hay servicio de apertura y cuánto cuesta."],
-        ["Piense en lo que necesitará al entrar", "Si dejó una copia adentro, puede bastar con abrir. Si perdió la única llave del auto, también necesitará arrancarlo. Aclare qué resultado necesita para que le indiquen qué cubre la visita."],
+        ["Revise la asistencia disponible", "En un auto alquilado, consulte las instrucciones de la agencia. Si está frente al negocio, localice al encargado de las llaves. En una vivienda alquilada, la administración puede tener una copia de emergencia."],
+        ["Piense en lo que necesitará al entrar", "Si dejó una copia adentro, puede bastar con abrir. Si perdió la única llave del auto, también necesitará arrancarlo."],
       ],
     },
   },
@@ -163,7 +152,7 @@ export const LOCKSMITH_TIPS_DATA: LocksmithGuide[] = [
     slug: 'transponder-car-key-programming-guide',
     title: "What does the chip in a car key actually do?",
     summary: "A transponder helps the vehicle recognize an authorized key. The blade, door buttons and starting authorization can work independently.",
-    category: 'Automotive', service: auto, related: [compatibility, ['What affects car key programming cost?', '/blog/how-much-does-car-key-programming-cost']], sources: [ford, toyota],
+    category: 'Automotive', service: auto, related: [compatibility, ['How car key programming works', '/blog/how-much-does-car-key-programming-cost']], sources: [ford, toyota],
     sections: [
       ["Read the three results separately", "A correctly cut blade may turn the door cylinder. A radio remote may operate the central locks. Neither result proves the vehicle has accepted the starting credential. Note the exact security indicator or message if one appears."],
       ["Compare with a recognized key", "If a known working key starts the same vehicle normally, the new key deserves a compatibility and enrollment check. If both fail together, avoid buying a third key until the vehicle side has been assessed."],

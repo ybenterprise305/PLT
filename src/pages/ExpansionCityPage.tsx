@@ -46,8 +46,8 @@ export function ExpansionCityPage({ slug, path }: RouteProps) {
       <section className="plt-paper rounded-xl border p-6 sm:p-8">
         <h2 className="font-heading text-2xl font-bold text-white">{es ? 'Qué pasa al llamar' : 'What happens when you call'}</h2>
         <p className="mt-3 max-w-3xl leading-7 text-slate-300">{es
-          ? 'Confirma si hay servicio para tu dirección en ' + name + ' y pide un presupuesto y una hora estimada de llegada antes de reservar.'
-          : 'Call to confirm coverage at your address in ' + name + ' and ask for an estimate and arrival window before booking.'}</p>
+          ? 'Llámenos para confirmar la disponibilidad en ' + name + '.'
+          : 'Call to confirm coverage at your address in ' + name + '.'}</p>
       </section>
       <LocalizedA href="/service-areas" className="inline-flex min-h-11 items-center font-semibold text-amber-300 underline">
         {es ? 'Ver todas las áreas de servicio' : 'See all Florida service areas'}
