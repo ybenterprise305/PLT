@@ -103,6 +103,14 @@ export const COUNTIES_DATA: CountyLocation[] = [
         zipCodes: ['33066', '33073'],
       },
       {
+        id: 'north-lauderdale', slug: 'north-lauderdale', name: 'North Lauderdale',
+        priorityTier: 1, placeType: 'city', zipCodes: [],
+      },
+      {
+        id: 'parkland', slug: 'parkland', name: 'Parkland',
+        priorityTier: 1, placeType: 'city', zipCodes: [],
+      },
+      {
         id: 'margate',
         slug: 'margate',
         priorityTier: 1,

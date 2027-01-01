@@ -1,3 +1,8 @@
+import { localReading } from '../data/localReading';
+import { SpanishDriverBlog } from './SpanishDriverBlog';
+import { useLanguage } from '../context/LanguageContext';
+import { doorGuides } from '../data/doorPosts';
+import { cityDriverPosts } from '../data/cityDriverPosts';
 import { PhoneText } from '../components/WebsitePhone';
 import { ResourceLinks } from '../components/ResourceLinks';
 const reading: Record<string, [string, string][]> = {
@@ -39,7 +44,7 @@ const reading: Record<string, [string, string][]> = {
   ],
   "how-much-does-car-key-programming-cost": [
     [
-      "What affects a mobile locksmith estimate?",
+      "How a mobile service visit works",
       "/tips/locksmith-pricing-factors"
     ]
   ],
@@ -81,7 +86,7 @@ const reading: Record<string, [string, string][]> = {
   ],
   "what-information-needed-before-calling-mobile-locksmith": [
     [
-      "What affects a mobile locksmith estimate?",
+      "How a mobile service visit works",
       "/tips/locksmith-pricing-factors"
     ]
   ]
@@ -116,6 +121,7 @@ interface BlogPostPageProps {
 }
 
 export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
+  if (useLanguage().isSpanish) return <SpanishDriverBlog slug={slug} />;
   const post = BLOG_POSTS.find(p => p.slug === slug);
   if (!post) return <NotFoundPage onNavigate={onNavigate} />;
 
@@ -123,7 +129,7 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
   const articleHelp: Record<string, [string, string]> = {
     "mobile-locksmith-parking-garage-condo-south-florida": [
         "Can someone find your parking space?",
-        "Check the nearest elevator sign for the level and building number. A map pin can point to the roof of a garage. If you call, tell us which entrance visitors can use."
+        "Check the nearest elevator sign for the level and building number. If you call, tell us which entrance visitors can use."
     ],
     "spare-car-key-vs-all-keys-lost": [
         "Do you already have a usable spare?",
@@ -146,8 +152,8 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
         "Compare the battery number and the plus sign with the diagram in the manual. A reversed cell can look like a programming failure. Call if the buttons still won’t respond."
     ],
     "how-much-does-car-key-programming-cost": [
-        "What does the quote include?",
-        "Check whether the quote includes the remote, blade cutting, pairing and travel. Ask us for the same breakdown so you can compare totals."
+        "The remote unlocks the door but the engine won’t start?",
+        "We can check whether your vehicle recognizes the chip in the key."
     ],
     "rekeying-vs-changing-locks-difference": [
         "Does the inside turn move freely?",
@@ -174,11 +180,20 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
         "With the car parked and parking brake set, follow the manual’s steering lock instructions. Never twist a resisting key harder. Call if the key still binds."
     ],
     "what-information-needed-before-calling-mobile-locksmith": [
-        "Does your map pin lead to the right gate?",
-        "Zoom in on the street entrance. If directions end at a residents-only gate, note the visitor entrance or cross street for your call."
+        "Is your car in a gated garage?",
+        "A building manager can authorize access for a mobile technician if needed."
     ]
 };
-  const articleCall = articleHelp[post.slug];
+  const door = doorGuides.find(item => item.english.slug === slug);
+  const local = door?.english ?? cityDriverPosts.find(entry => entry.slug === slug);
+  const area = local?.relatedAreas?.[0];
+  const companion = door ? doorGuides.find(item => item.area.name === door.area.name &&
+    item.topic === ({home:'rekey',business:'change',rekey:'change',change:'rekey'} as Record<string,string>)[door.topic])?.english : area && cityDriverPosts.find(entry => entry.slug !== slug && entry.relatedAreas?.[0]?.name === area.name);
+  const urgent = slug === 'parkland-child-locked-in-car';
+  const articleCall = door ? [door.english.relatedServices[0].name + ' in ' + door.area.name, 'Call Pro Locksmith Tech for mobile service at your home or business.'] : area
+    ? [local?.category === 'Emergency' ? 'Need your car opened in ' + area.name + '?' : 'Need a replacement key in ' + area.name + '?',
+       'Our mobile locksmiths come to your vehicle. Call Pro Locksmith Tech for help in ' + area.name + '.']
+    : articleHelp[post.slug];
   const otherPosts = BLOG_POSTS.filter(p => p.slug !== post.slug);
   const relatedPosts = [
     ...otherPosts.filter(p => p.category === post.category),
@@ -189,15 +204,15 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
   return (
     <div className="min-h-screen bg-slate-900 text-slate-100 py-10">
       <SEOHead
-        title={`${post.title} | Pro Locksmith Tech Blog`}
+        title={localReading.find(item => item.slug === slug)?.en ?? `${post.title} | Pro Locksmith Tech Blog`}
         description={post.metaDescription}
         keywords={post.keywords.join(', ')}
         ogType="article"
       />
       <StructuredData data={articleData({
         type: 'BlogPosting', path: `/blog/${post.slug}`, language: 'en',
-        headline: post.title, description: post.excerpt,
-        author: post.author, datePublished: published, dateModified: post.dateModified, image: post.image,
+        headline: post.title, description: local ? post.quickAnswer : post.excerpt,
+        author: 'PLT LLC', datePublished: published, dateModified: post.dateModified, image: post.image,
       })} />
 
       {/* Main Container */}
@@ -237,16 +252,24 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
             </span>
             <span className="flex items-center gap-1.5">
               <User className="w-3.5 h-3.5 text-amber-400" />
-              <span className="article-byline">{post.author}</span>
+              <span className="article-byline">PLT LLC</span>
             </span>
             <span className="flex items-center gap-1.5 text-emerald-400 font-semibold">
               <Truck className="w-3.5 h-3.5" />
-              <span>Mobile Service Across South Florida</span>
+              <span>Mobile service based in Coral Springs · Technicians across South Florida</span>
             </span>
           </div>
         </header>
 
-        <p className="mb-6 text-sm leading-relaxed text-slate-300">{post.excerpt}</p>
+        <p className="mb-6 text-base leading-relaxed text-slate-200">{local ? post.quickAnswer : post.excerpt}</p>
+        {post.slug === 'can-locksmith-make-car-key-without-original' && <p className="mb-6">
+          <LocalizedA className="text-amber-300 underline" href="/services/key-replacement/">Mobile car key replacement</LocalizedA>
+          {' · '}<a className="text-amber-300 underline" lang="es" href="/es/services/key-replacement/">Servicio en español para llaves de auto</a>
+        </p>}
+        {['condo-lock-change-south-florida-checklist', 'rekeying-vs-changing-locks-difference'].includes(post.slug) && <p className="mb-6">
+          For a working lock, ask about <LocalizedA className="text-amber-300 underline" href="/services/lock-rekeying/">rekeying</LocalizedA>. For worn hardware, compare
+          {' '}<LocalizedA className="text-amber-300 underline" href="/services/lock-replacement/">lock replacement</LocalizedA> options.
+        </p>}
 
         {post.relatedAreas && (
           <nav aria-label="Related service areas" className="mb-6 flex flex-wrap items-center gap-3 text-sm">
@@ -299,7 +322,7 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
           ))}
         </div>
 
-        {/* Urgent In-Article Callout Box */}
+        {!urgent && (
         <div className="bg-gradient-to-r from-amber-500/20 to-slate-950 border-2 border-amber-500/40 rounded-2xl p-6 sm:p-7 mb-10 shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-amber-400">
@@ -327,8 +350,10 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
           </div>
         </div>
 
+        )}
         <div className="my-8 space-y-6">
-          <ResourceLinks title="Related guides" links={reading[post.slug]} />
+          {companion && <ResourceLinks title={door ? 'Related reading' : 'More for local drivers'} links={[[companion.title, '/blog/' + companion.slug + '/']]} />}
+          {reading[post.slug] && <ResourceLinks title="Related guides" links={reading[post.slug]} />}
           {post.sources && <ResourceLinks title="Sources" links={post.sources} />}
         </div>
 
@@ -353,6 +378,7 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
         )}
 
         {/* Service Coverage Footer Callout */}
+        {!urgent && (
         <div className="mt-12 bg-slate-950 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-4 text-center sm:text-left sm:flex sm:items-center sm:justify-between">
           <div>
             <span className="text-xs font-black uppercase tracking-wider text-amber-400">
@@ -375,6 +401,7 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
             <span><PhoneText>Call +1 754-261-6528</PhoneText></span>
           </LocalizedA>
         </div>
+        )}
 
         {/* More Articles Section */}
         <div className="mt-14 pt-10 border-t border-slate-800 space-y-6">

@@ -71,7 +71,7 @@ export const NEW_BLOG_POSTS: BlogPost[] = [
   {
     id: 'condo-lock-change',
     slug: 'condo-lock-change-south-florida-checklist',
-    title: "Changing a condo lock in South Florida",
+    title: "Changing a condo lock in South Florida — rekey or replace?",
     excerpt: 'Your condo association may have rules about the hardware facing the hallway. Check those rules before you buy a lock or schedule an installer.',
     category: 'Residential',
     date: 'November 26, 2026',

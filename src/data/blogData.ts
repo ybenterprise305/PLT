@@ -1,3 +1,5 @@
+import { cityDriverPosts } from './cityDriverPosts';
+import { doorGuides } from '../data/doorPosts';
 import { NEW_BLOG_POSTS } from './newBlogPosts';
 import { carKeyProgImg, techRekeyingImg, keyMachineImg, locksmithVanImg, mobileWorkshopImg } from '../assets/images';
 
@@ -30,6 +32,8 @@ export interface BlogPost {
 }
 
 export const BLOG_POSTS: BlogPost[] = [
+  ...cityDriverPosts,
+  ...doorGuides.map(item => item.english),
   ...NEW_BLOG_POSTS,
   {
     id: '1',
@@ -40,7 +44,7 @@ export const BLOG_POSTS: BlogPost[] = [
     imageAlt: 'Automotive key cutting machine used by Pro Locksmith Tech',
     readTime: '2 min read',
     slug: "can-locksmith-make-car-key-without-original",
-    title: "Can you get a car key made without the original?",
+    title: "Can a locksmith make a car key without the original?",
     excerpt: 'Often, yes. A locksmith can cut a key without copying the old one. Whether it will start your car also depends on the chip and the vehicle’s security system.',
     dateModified: "2026-11-27",
     metaDescription: "Often, yes. With no original to copy, the next question is whether a provider supports your exact vehicle with every key missing.",
@@ -94,15 +98,14 @@ export const BLOG_POSTS: BlogPost[] = [
     imageAlt: 'Automotive key cutting machine used by Pro Locksmith Tech',
     readTime: '2 min read',
     slug: "how-much-does-car-key-programming-cost",
-    title: "How to compare car key programming prices",
-    excerpt: 'Before comparing quotes, ask whether you’re paying for programming alone or for a new key that will unlock and start your car.',
-    dateModified: "2026-11-27",
-    metaDescription: "A programming-only price can leave out the most expensive part of the job. Compare two estimates for the same working result.",
-    quickAnswer: "A programming-only price can leave out the most expensive part of the job. Compare two estimates for the same working result.",
+    title: "How car key programming works",
+    excerpt: "Two identical remotes can require different programming procedures. The vehicle’s security system determines which one works.",
+    metaDescription: "Why adding a spare and replacing the last lost key can take different equipment and time, even on the same car.",
+    quickAnswer: "The main variables are the type of key, the security system and whether the vehicle can add a spare or needs its stored keys registered again. That changes the time and equipment involved.",
     content: [
-      {"heading": "Write down what you already own", "paragraphs": ["List the vehicle, the number of keys you want working afterward and whether you are supplying a remote. A quote for adding a second key can change if no recognized key is available at the appointment."]},
-      {"heading": "Ask for a total at your location", "paragraphs": ["On separate lines write down the remote, any emergency blade, cutting, electronic pairing, mobile visit and applicable taxes. Mark each item included, extra or unknown. Leave an unknown blank instead of counting it as zero."]},
-      {"heading": "Price the unsuccessful case too", "paragraphs": ["If you bring an online purchase, ask what you would owe if it cannot be paired and whether a second trip costs extra. Check the return policy before opening the package. The lower programming fee can be the more expensive choice if the part is unusable."]},
+      {heading: "Same buttons, different electronics", paragraphs: ["Two remotes may share a case but transmit different signals. A matching part number and the right vehicle configuration matter more than the layout of the buttons."]},
+      {heading: "When the last key disappears", paragraphs: ["Some vehicles allow a simple addition with an authorized key present. Losing every key can require a separate security procedure, which adds time. A few systems require manufacturer access."]},
+      {heading: "Testing outside the workshop", paragraphs: ["An unlock test alone can miss a problem with start authorization. Each key should start the parked car independently, with the other remotes well away from the vehicle."]},
     ],
     sources: [["Ford owner manual: replacing a lost key or remote", "https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2134031&Uid=G2309772&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G1405311&userMarket=USA&vFilteringEnabled=False&variantid=9379"]],
     keywords: ["car key programming cost factors"],
@@ -155,7 +158,7 @@ export const BLOG_POSTS: BlogPost[] = [
     quickAnswer: "For a routine lockout with everyone safely outside, check for an existing way back in before arranging a second service.",
     content: [
       {"heading": "Start with the doors you can reach safely", "paragraphs": ["If the car is parked away from traffic, try the normal handles once. Some vehicles unlock only the driver’s door on the first press. If you can see the keys in the trunk, mention that location when asking for help."]},
-      {"heading": "Check whether a ride or a benefit is faster", "paragraphs": ["Find out how soon a trusted person can bring a spare. If your insurance or vehicle plan includes lockout help, ask for the expected wait and any charge. Confirm whether a request is already active before booking another provider."]},
+      {"heading": "Check whether a ride or a benefit is faster", "paragraphs": ["Find out how soon a trusted person can bring a spare. If your insurance or vehicle plan includes lockout help, check whether a technician is already on the way."]},
       {"heading": "Avoid turning a lockout into a repair", "paragraphs": ["Leave the weather seals and window gap alone. Improvised wedges can deform the frame or damage wiring. If the keys are in a separate trunk, ask whether opening the passenger door will actually restore access on your model."]},
     ],
     keywords: ["what to do when locked out of your car"],

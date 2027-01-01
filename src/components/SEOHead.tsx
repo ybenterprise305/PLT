@@ -26,7 +26,8 @@ export const headCollector: { current: ResolvedHead | null } = { current: null }
 
 export function resolveHead(input: SEOHeadProps, language: 'en' | 'es', path: string): ResolvedHead {
   const title = tidyTitle(input.title);
-  const description = tidyDescription(input.description);
+  // Preserve the reviewed homepage description as written.
+  const description = input.canonicalPath === '/' ? input.description : tidyDescription(input.description);
   const base = stripLocale(input.canonicalPath || path).replace(/\/+$/, '') || '/';
   const translated = hasSpanishVersion(base);
   const canonical = base === '/404.html' ? null : SITE + canonicalSitePath(language === 'es' && translated ? localizePath(base, 'es') : base);

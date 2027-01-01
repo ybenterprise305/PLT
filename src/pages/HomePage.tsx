@@ -31,10 +31,10 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
   return (
     <div className="bg-slate-950 text-white">
       <SEOHead
-        title={isSpanish ? 'Cerrajero móvil en el sur de Florida | Pro Locksmith Tech' : 'South Florida Mobile Locksmith | Pro Locksmith Tech'}
+        title={isSpanish ? 'Cerrajero a domicilio en Coral Springs y alrededores | Pro Locksmith Tech' : 'Mobile Locksmith in Coral Springs & Nearby Cities | Pro Locksmith Tech'}
         description={isSpanish
-          ? '¿Perdió la llave del auto o se quedó afuera? Desde Coral Springs vamos a su auto, casa o negocio. Llame para consultar el costo y la disponibilidad.'
-          : 'Lost your car key or locked out? Pro Locksmith Tech comes to your car, home or business from Coral Springs. Call to check coverage, timing and cost.'}
+          ? '¿Perdió la llave del auto o se quedó afuera? Desde Coral Springs vamos a su auto, casa o negocio. Llámenos y le diremos en cuánto tiempo podríamos llegar.'
+          : 'Lost your car key or locked out? Pro Locksmith Tech comes to your car, home or business from Coral Springs. Call for mobile service and an estimated arrival time.'}
         canonicalPath="/"
       />
       {!isSpanish && <StructuredData data={siteIdentity} />}
@@ -49,23 +49,26 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
               {isSpanish ? 'Cerrajero móvil' : 'Mobile Locksmith'}{' '}
               <span className="mt-2 block text-amber-400">{isSpanish ? 'en el sur de Florida' : 'in South Florida'}</span>
             </h1>
-            <p className="max-w-xl text-base leading-7 text-slate-200 sm:text-lg">
+            <p className="max-w-xl text-base leading-7 text-slate-200 sm:text-lg min-h-[7rem] sm:min-h-0">
               {isSpanish
-                ? '¿Perdió la llave del auto o se quedó afuera? Díganos en qué ciudad está y qué pasó. Le explicamos qué podemos hacer allí y de qué depende el precio.'
-                : 'Lost your car key or locked out? Tell us your city and what happened. We’ll explain what we can do on site, when we can get there and what affects the price.'}
+                ? '¿Se quedó fuera de su auto, casa o negocio? Salimos de Coral Springs para realizar aperturas, reemplazar llaves y controles de auto y cambiar cerraduras o su combinación.'
+                : 'Locked out of your car, home or business? We come to you from Coral Springs for lockouts, replacement car keys and fobs, rekeying and lock changes.'}
             </p>
             <LocalizedA href={TEL} onClick={() => call('homepage_hero_call')}
               className="inline-flex min-h-[58px] w-full items-center justify-center gap-2 rounded-xl bg-amber-400 px-2 py-4 text-base sm:px-6 sm:text-lg font-extrabold text-slate-950 shadow-lg hover:bg-amber-300 sm:w-auto">
               <Phone className="h-6 w-6" aria-hidden="true" />
               {isSpanish ? 'LLAMAR' : 'CALL'} · <PhoneText />
             </LocalizedA>
+            <a href="#arrival-note" className="mb-4 inline-block text-base font-bold text-amber-300">
+              {isSpanish ? 'Llegada en 15 minutos*' : '15 mins arrival time*'}
+            </a>
             <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-300">
               <span className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-amber-400" />{isSpanish ? '25+ años de experiencia' : '25+ years of experience'}</span>
               <span className="flex items-center gap-2"><MapPin className="h-4 w-4 text-amber-400" />{isSpanish ? 'Con base en Coral Springs, FL' : 'Based in Coral Springs, FL'}</span>
               <span className="flex items-center gap-2"><Clock className="h-4 w-4 text-amber-400" />{isSpanish ? 'Consulta de disponibilidad' : 'Check Availability'}</span>
             </div>
             <p className="text-sm text-slate-300">
-              {isSpanish ? '¿Está cerca de nuestra zona base?' : 'Near our home base?'}{' '}
+              {isSpanish ? '¿Necesita ayuda en Coral Springs?' : 'Need help close to home?'}{' '}
               <CoralSpringsLink topic="home" />
             </p>
           </div>
@@ -77,6 +80,16 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
           </div>
         </div>
       </section>
+      <nav className="mx-auto max-w-6xl px-5 py-6" aria-label={isSpanish ? 'Ciudades cercanas' : 'Nearby cities'}>
+        <h2 className="font-heading text-xl font-bold">{isSpanish ? 'Servicio a domicilio cerca de Coral Springs' : 'Mobile service in and around Coral Springs'}</h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {[
+            ['Coral Springs', 'coral-springs/'], ['Margate', 'margate/'],
+            ['North Lauderdale', 'north-lauderdale/'], ['Coconut Creek', 'coconut-creek/'],
+            ['Tamarac', 'tamarac/'], ['Parkland', 'parkland/'],
+          ].map(([name, path]) => <LocalizedA key={name} className="inline-flex min-h-11 items-center rounded-lg bg-slate-900 px-4 text-amber-300 underline" href={'/service-areas/' + path}>{name}</LocalizedA>)}
+        </div>
+      </nav>
 
       <section className="below-fold-section plt-paper border-t py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-5">
@@ -283,6 +296,10 @@ export function HomePage({ onNavigate: _onNavigate }: HomePageProps) {
           <Phone className="h-6 w-6" /> <PhoneText />
         </LocalizedA>
       </section>
+      <small id="arrival-note" className="block scroll-mb-28 px-5 pb-8 text-center text-xs leading-5 text-slate-300">
+        {isSpanish ? '*Tiempo estimado en las seis ciudades indicadas. Puede variar según la ubicación, el tráfico y la disponibilidad del técnico. No se garantiza.'
+          : '*Estimate for the six cities listed above. Actual arrival depends on location, traffic and technician availability. Not guaranteed.'}
+      </small>
     </div>
   );
 }

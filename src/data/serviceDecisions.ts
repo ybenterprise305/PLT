@@ -3,7 +3,7 @@ export const decisions: Record<string, Record<'en' | 'es', Decision> | undefined
   "emergency-lockout-service": {
     "en": {
       "name": "Car, Home and Business Lockouts",
-      "shortDescription": "Keys inside and the door locked behind you? Our mobile locksmith checks access options for your car, home or business in South Florida.",
+      "shortDescription": "Keys on the seat and the door locked? We come to your vehicle. Our mobile technicians also open homes, offices and shops when you’re locked out.",
       "heading": "Is the key still inside?",
       "fullDescription": "If you can see the keys on the seat, the immediate job is opening the car. A missing key is a separate problem. Getting inside alone won’t give you a way to drive home.",
       "tip": "From a safe spot, check whether someone nearby has a spare. For a car, look for remote unlock in the manufacturer’s app if you already set it up. You can also call us for entry help.",
@@ -11,7 +11,7 @@ export const decisions: Record<string, Record<'en' | 'es', Decision> | undefined
     },
     "es": {
       "name": "Apertura de autos, casas y negocios",
-      "shortDescription": "¿Se le quedaron las llaves adentro? Atendemos aperturas a domicilio en el sur de Florida para que pueda volver a entrar.",
+      "shortDescription": "¿Ve las llaves dentro del auto y no puede abrir la puerta? Vamos hasta donde está. También atendemos aperturas de casas, oficinas y locales.",
       "heading": "¿Dónde quedó la llave?",
       "fullDescription": "Si ve la llave en el asiento, puede bastar con abrir el auto. Si la perdió fuera del vehículo, avísenos para revisar también cómo podría volver a arrancarlo.",
       "tip": "Si está en un lugar seguro, consulte si alguien puede acercarle una copia. Algunos autos permiten abrir las puertas desde la aplicación de la marca si ya la tenía configurada. También puede llamarnos.",
@@ -39,7 +39,7 @@ export const decisions: Record<string, Record<'en' | 'es', Decision> | undefined
   "automotive-locksmith": {
     "en": {
       "name": "Automotive Locksmith for Fobs and Ignition Problems",
-      "shortDescription": "Does your remote unlock the car but fail to start it? We check key fob programming options and supported ignition issues by vehicle year, make and model.",
+      "shortDescription": "Lost your car key or having trouble with the remote? Our mobile technicians cut replacement keys, program compatible fobs and check ignition problems where you’re parked.",
       "heading": "Does the car recognize your key?",
       "fullDescription": "Remote buttons and engine authorization serve different functions. If the dash says “Key not detected,” tell us whether a second fob works. For a metal key, mention if the blade won’t turn at all.",
       "tip": "Check the owner’s manual for the backup fob reading position. If the car recognizes the fob there, check the specified battery type and polarity before paying for programming. Call us if you need help checking compatibility.",
@@ -47,7 +47,7 @@ export const decisions: Record<string, Record<'en' | 'es', Decision> | undefined
     },
     "es": {
       "name": "Cerrajero automotriz para controles y encendido",
-      "shortDescription": "¿El control abre el auto pero el motor no arranca? Revisamos opciones de programación y problemas de encendido según el año, la marca y el modelo.",
+      "shortDescription": "¿Perdió la llave o le falla el control? Nuestros técnicos cortan llaves, programan controles compatibles y revisan problemas de encendido donde está estacionado su auto.",
       "heading": "¿El auto detecta la llave?",
       "fullDescription": "Los botones del control y el sistema que autoriza el arranque cumplen funciones distintas. Díganos si aparece un aviso en el tablero o si la llave metálica ni siquiera gira.",
       "tip": "Busque en el manual dónde colocar el control cuando la pila está baja. Si el auto lo reconoce ahí, revise el tipo de pila y la posición de los polos. Puede llamarnos para consultar la compatibilidad.",
@@ -57,7 +57,7 @@ export const decisions: Record<string, Record<'en' | 'es', Decision> | undefined
   "residential-locksmith": {
     "en": {
       "name": "Residential Locksmith Services",
-      "shortDescription": "Moving in or sorting out several house keys? Plan access for your front, side and garage entry doors with a mobile residential locksmith.",
+      "shortDescription": "Locked out of your home or moving in? We open doors, rekey compatible locks and replace worn deadbolts at houses, apartments and condos.",
       "heading": "Which doors should share a key?",
       "fullDescription": "A side entrance used by a caregiver may need its own key. For doors the family uses together, a locksmith can check whether the cylinders will accept one common key.",
       "tip": "Label each key with a removable number and keep a separate list of the doors it opens. Test from inside with each door open. Call if you’d like to simplify the set.",
@@ -65,7 +65,7 @@ export const decisions: Record<string, Record<'en' | 'es', Decision> | undefined
     },
     "es": {
       "name": "Cerrajero para su hogar",
-      "shortDescription": "Al mudarse, revise quién tiene acceso por la entrada principal, la puerta lateral y la que comunica el garaje con la casa.",
+      "shortDescription": "¿Se quedó afuera o acaba de mudarse? Abrimos puertas, cambiamos la combinación de cerraduras compatibles y reemplazamos cerrojos en casas y apartamentos.",
       "heading": "¿Le conviene usar una sola llave?",
       "fullDescription": "Tal vez prefiera darle a quien cuida la casa acceso solo por una puerta. Para las demás, podemos revisar si los cilindros son compatibles con una misma llave.",
       "tip": "Numere las llaves con cinta y anote por separado qué puertas abre cada una. Haga la prueba con la puerta abierta desde adentro. Llámenos si quiere reducir la cantidad de llaves.",
@@ -75,7 +75,7 @@ export const decisions: Record<string, Record<'en' | 'es', Decision> | undefined
   "commercial-locksmith": {
     "en": {
       "name": "Commercial Locksmith for Storefronts and Offices",
-      "shortDescription": "Arrange mobile door service for a storefront, office or suite. We help separate staff access changes from problems with the entrance hardware.",
+      "shortDescription": "Can’t open the shop or secure it at closing time? We handle business lockouts, repair commercial locks and change key access for offices and storefronts.",
       "heading": "Is the problem at one door or across the suite?",
       "fullDescription": "If every employee struggles with the same storefront latch, start with the door. If a former employee still has keys, map which entrances those keys open before deciding which cylinders to change.",
       "tip": "Compare the key sign-out log with the closing manager’s set. Mark shared building entrances separately so management can coordinate them. Call us about the doors your business controls.",
@@ -83,7 +83,7 @@ export const decisions: Record<string, Record<'en' | 'es', Decision> | undefined
     },
     "es": {
       "name": "Cerrajero comercial para locales y oficinas",
-      "shortDescription": "Coordinamos servicio móvil para puertas de locales y oficinas, desde fallas al cerrar hasta cambios de acceso por rotación de personal.",
+      "shortDescription": "¿No puede abrir su negocio o cerrar bien la puerta al salir? Ofrecemos apertura de locales, reparación de cerraduras comerciales y cambio de combinación en oficinas y comercios.",
       "heading": "¿Falla una puerta o hay que cambiar los accesos?",
       "fullDescription": "Si a todo el equipo le cuesta cerrar la misma puerta de vidrio, conviene revisar el herraje. Si alguien se fue con una llave, primero identifique qué áreas podía abrir.",
       "tip": "Compare el registro de entrega de llaves con el juego del encargado de cierre. Separe las puertas comunes que administra el edificio. Puede llamarnos para revisar las entradas de su local.",

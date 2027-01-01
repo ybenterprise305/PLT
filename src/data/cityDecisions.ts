@@ -1,5 +1,13 @@
 type Decision = { topic: string; intro: string; question?: string; answer?: string };
 export const cityDecisions: Record<string, { en: Decision; es: Decision }> = {
+  'parkland': {
+    en: {topic:'matching entry locks',intro:'Moving into a Parkland home? If the front door and the garage entry use compatible cylinders, we can often rekey both for one new key.'},
+    es: {topic:'una llave para dos puertas',intro:'¿Se muda a Parkland? Si los cilindros son compatibles, podemos cambiar la combinación de la puerta principal y la del garaje para usar una sola llave.'},
+  },
+  'north-lauderdale': {
+    en: {topic:'shop door locks',intro:'Closing up a shop in North Lauderdale? A key that turns freely with the door open but binds when closed can point to alignment trouble. We can check the fit before replacing the lock.'},
+    es: {topic:'cerraduras comerciales',intro:'¿Le cuesta cerrar su local en North Lauderdale? Si la llave gira con la puerta abierta pero se traba al cerrarla, revisamos la alineación antes de cambiar la cerradura.'},
+  },
   "coral-springs": {
     "en": {
       "topic": "car keys that unlock but won’t start the engine",

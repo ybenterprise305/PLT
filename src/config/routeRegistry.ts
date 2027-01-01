@@ -1,3 +1,5 @@
+import { doorGuides } from '../data/doorPosts';
+import { spanishDriverPosts } from '../data/spanishDriverPosts';
 import { SITE } from './business';
 import { SERVICES_DATA } from '../data/servicesData';
 import { COUNTIES_DATA } from '../data/locationsData';
@@ -31,7 +33,7 @@ const core: RouteDefinition[] = [
   { path: '/contact', page: 'ContactPage', type: 'core', parent: '/', source: 'ContactPage', translate: true },
   { path: '/faq', page: 'FAQPage', type: 'core', parent: '/', source: 'faqData', translate: true },
   { path: '/reviews', page: 'ReviewsPage', type: 'core', parent: '/', source: 'customerReviews' },
-  { path: '/blog', page: 'BlogListPage', type: 'directory', parent: '/', source: 'blogData' },
+  { path: '/blog', page: 'BlogListPage', translate: true, type: 'directory', parent: '/', source: 'blogData' },
   { path: '/tips', page: 'LocksmithTipsPage', type: 'directory', parent: '/', source: 'locksmithTipsData', translate: true },
   { path: '/sitemap', page: 'SitemapPage', type: 'directory', parent: '/', source: 'SitemapPage' },
   { path: '/privacy', page: 'PrivacyPolicyPage', type: 'legal', parent: '/', source: 'PrivacyPolicyPage' },
@@ -61,7 +63,7 @@ export function getRouteRegistry() {
     }
   }
   for (const post of BLOG_POSTS) {
-    english.push({ path: '/blog/' + post.slug, slug: post.slug, page: 'BlogPostPage', type: 'article', parent: '/blog', source: 'blogData', lastModified: post.dateModified, related: post.relatedServices?.map(ref => service(ref.slug)) });
+    english.push({ path: '/blog/' + post.slug, slug: post.slug, page: 'BlogPostPage', translate: doorGuides.some(item => item.english.slug === post.slug) || spanishDriverPosts.some(entry => entry.slug === post.slug), type: 'article', parent: '/blog', source: 'blogData', lastModified: post.dateModified, related: post.relatedServices?.map(ref => service(ref.slug)) });
   }
   for (const tip of LOCKSMITH_TIPS_DATA) {
     english.push({ path: '/tips/' + tip.slug, slug: tip.slug, page: 'TipDetailPage', type: 'guide', parent: '/tips', source: 'locksmithTipsData', translate: Boolean(tip.es), related: [tip.service[1], ...tip.related.map(link => link[1])] });
@@ -73,7 +75,7 @@ export function getRouteRegistry() {
     const published = { ...route, language: 'en', indexable: true, sitemap: true, status: 200, canonical: SITE + canonicalSitePath(route.path), alternates };
     if (!route.translate) return [published];
     const parent = route.parent && localized.has(route.parent) ? es(route.parent) : route.parent;
-    const localizedPage = ['HomePage', 'LocksmithTipsPage', 'TipDetailPage', 'LocationDetailPage', 'ServiceAreasPage', 'CompletedWorkPage', 'RecentJobsPage', 'RecentJobDetailPage'].includes(route.page) ? route.page : 'SpanishContentPage';
+    const localizedPage = ['BlogPostPage', 'BlogListPage', 'HomePage', 'LocksmithTipsPage', 'TipDetailPage', 'LocationDetailPage', 'ServiceAreasPage', 'CompletedWorkPage', 'RecentJobsPage', 'RecentJobDetailPage'].includes(route.page) ? route.page : 'SpanishContentPage';
     return [published, {
       ...published, path: es(route.path), parent, language: 'es', canonical: SITE + canonicalSitePath(es(route.path)),
       page: localizedPage,

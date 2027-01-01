@@ -58,7 +58,7 @@ export const paidPages: Record<string, PaidPage> = {
     reviews: ["michelet silien", "Jacob Maman"],
     en: {
       headline: "Keys locked in your car?",
-      lead: "We come to your parked car to help you get back in. If someone inside is in danger, call 911 first.",
+      lead: "We come to your parked car to help you get back in.",
       call: "Call Now for Car Lockout Help",
       benefits: ["Keys on the seat", "Doors locked with the engine running", "Keys in the trunk"],
       faqs: [
@@ -68,7 +68,7 @@ export const paidPages: Record<string, PaidPage> = {
     },
     es: {
       headline: "¿Dejó las llaves dentro del auto?",
-      lead: "Vamos hasta su auto para abrirlo. Si alguien dentro está en peligro, llame primero al 911.",
+      lead: "Vamos hasta su auto para abrirlo.",
       call: "Llamar para abrir el auto",
       benefits: ["Llaves en el asiento", "Auto cerrado con el motor encendido", "Llaves en el maletero"],
       faqs: [
@@ -187,7 +187,7 @@ export const paidPages: Record<string, PaidPage> = {
       call: "Call Now for Emergency Locksmith Service",
       benefits: ["Car and home lockouts", "Broken keys", "Doors that won’t lock"],
       faqs: [
-        ["What if someone is trapped inside?", "Call 911 first if anyone is in danger."],
+        ["What if someone is trapped inside?", "If anyone is in danger, do not wait for a locksmith."],
         ["Can I keep using a key that’s starting to bend?", "Stop turning it. A bent key can snap inside the lock and make the repair more difficult."],
       ],
     },
@@ -197,7 +197,7 @@ export const paidPages: Record<string, PaidPage> = {
       call: "Llamar ahora",
       benefits: ["Apertura de autos y viviendas", "Llaves rotas", "Puertas que no cierran con llave"],
       faqs: [
-        ["¿Qué hago si alguien quedó atrapado adentro?", "Si alguien corre peligro, llame primero al 911."],
+        ["¿Qué hago si alguien quedó atrapado adentro?", "Si alguien corre peligro, no espere a que llegue un cerrajero."],
         ["¿Puedo seguir usando una llave que se está doblando?", "No la fuerce. Podría romperse dentro de la cerradura y complicar la reparación."],
       ],
     },
